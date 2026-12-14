@@ -1915,3 +1915,53 @@ html.modal-open { overflow: hidden; }
   .past-work-section .masonry-item { height: 176px; }
   .past-work-section .masonry-caption { font-size: 16px; }
 }
+
+/* ---------- Our past work: editorial collage ----------
+   Desktop: tall folder frames left and right, a wide featured frame in the centre,
+   three short frames along the bottom. Phones: compact 2-column version. */
+.pw-header { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.pw-header .section-heading { max-width: 720px; margin-inline: auto; }
+.pw-header .section-heading p { max-width: 520px; margin: 10px auto 0; font-size: 14px; }
+.past-work-section .pw-collage {
+  max-width: 1180px;
+  margin: 22px auto 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "feature feature"
+    "tall-l  tall-r"
+    "short-l short-r"
+    "short-c short-c";
+  grid-template-rows: 168px 188px 100px 100px;
+  gap: 8px;
+}
+.past-work-section .pw-collage .masonry-item { height: auto; min-height: 0; }
+.pw-slot-feature { grid-area: feature; }
+.pw-slot-tall-l { grid-area: tall-l; }
+.pw-slot-tall-r { grid-area: tall-r; }
+.pw-slot-short-l { grid-area: short-l; }
+.pw-slot-short-c { grid-area: short-c; }
+.pw-slot-short-r { grid-area: short-r; }
+.past-work-section .pw-collage .masonry-open { border-radius: 16px; }
+.past-work-section .pw-collage .masonry-caption { align-items: center; text-align: center; }
+.pw-slot-feature .play-badge { width: 52px; height: 52px; }
+.pw-slot-feature .play-badge svg { width: 22px; height: 22px; }
+
+@media (min-width: 640px) {
+  .past-work-section .pw-collage {
+    margin-top: 26px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas:
+      "tall-l  feature tall-r"
+      "tall-l  feature tall-r"
+      "short-l short-c short-r";
+    grid-template-rows: 150px 150px 128px;
+    gap: 14px;
+  }
+  .past-work-section .pw-collage .masonry-open { border-radius: 22px; }
+  .pw-slot-feature .play-badge { width: 64px; height: 64px; }
+  .pw-slot-feature .play-badge svg { width: 26px; height: 26px; }
+  .pw-slot-feature .masonry-caption { font-size: 19px; padding-bottom: 16px; }
+}
+@media (min-width: 1024px) {
+  .past-work-section .pw-collage { grid-template-rows: 168px 168px 140px; gap: 16px; }
+}

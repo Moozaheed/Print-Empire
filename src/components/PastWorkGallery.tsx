@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { GALLERY_UPLOAD_ENABLED } from "../config";
 import { pastWork, type GalleryItem } from "../data/gallery";
 import { deleteUpload, loadUploads, saveUpload } from "../lib/galleryStore";
@@ -79,6 +79,31 @@ function Uploader({ onFiles, error }: { onFiles: (files: FileList) => void; erro
 // gallery, then spring out to their places when the gallery scrolls into view.
 const CLUSTER_TILT = [-9, 7, -4, 10, -7, 5, -3, 8];
 const SETTLED_TILT = [-0.6, 0.5, -0.35, 0.7, -0.5, 0.4, -0.3, 0.55];
+// Where each job sits in the collage (by position in the list):
+// tall folder frames left and right, a wide featured frame in the centre, three short frames below.
+const COLLAGE_SLOTS = ["tall-l", "feature", "short-l", "short-c", "tall-r", "short-r"];
+
+/** Folder silhouette: rounded frame with a raised tab on the top-left. Sized in pixels for crisp curves. */
+function folderPath(w: number, h: number) {
+  const r = Math.min(22, w / 6);
+  const drop = Math.max(10, Math.min(16, h / 18));
+  const tab = w * 0.46;
+  const s = Math.min(16, w / 12);
+  return `path("M0 ${r} A${r} ${r} 0 0 1 ${r} 0 H${tab - s} C${tab} 0 ${tab} ${drop} ${tab + s} ${drop} H${w - r} A${r} ${r} 0 0 1 ${w} ${drop + r} V${h - r} A${r} ${r} 0 0 1 ${w - r} ${h} H${r} A${r} ${r} 0 0 1 0 ${h - r} Z")`;
+}
+
+function useFolderFrames(listRef: React.RefObject<HTMLUListElement | null>, count: number) {
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || typeof ResizeObserver === "undefined") return;
+    const frames = Array.from(list.querySelectorAll<HTMLElement>(".pw-slot-tall-l .masonry-open, .pw-slot-tall-r .masonry-open"));
+    const apply = (el: HTMLElement) => { el.style.clipPath = folderPath(el.offsetWidth, el.offsetHeight); };
+    const observer = new ResizeObserver((entries) => entries.forEach((entry) => apply(entry.target as HTMLElement)));
+    frames.forEach((el) => { apply(el); observer.observe(el); });
+    return () => observer.disconnect();
+  }, [listRef, count]);
+}
+
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function useScatterCluster(count: number) {
@@ -190,20 +215,26 @@ export function PastWorkGallery() {
   const move = useCallback((step: number) => setOpen((current) => (current === null ? current : (current + step + items.length) % items.length)), [items.length]);
   const close = useCallback(() => setOpen(null), []);
   const { listRef, phase, instant, replay } = useScatterCluster(items.length);
+  useFolderFrames(listRef, items.length);
 
   return (
     <section className="section past-work-section" id="past-work">
       <div className="section-inner">
-        <div className="heading-row">
-          <SectionHeading kicker="Completed jobs" title={<>Our <em>past work.</em></>} />
+        <div className="pw-header">
+          <SectionHeading
+            centered
+            kicker="Completed jobs"
+            title={<>Completed Our <em>Previous Work</em></>}
+            copy="A few recent jobs we designed, printed and installed for our clients."
+          />
           <button type="button" className="scatter-replay" onClick={replay} disabled={phase === "cluster"} aria-label="Replay the gallery animation">
             <Icon name="spark" size={16} /> Replay
           </button>
         </div>
         {GALLERY_UPLOAD_ENABLED && <Uploader onFiles={addFiles} error={error} />}
-        <ul ref={listRef} className={`masonry scatter ${phase === "cluster" ? "is-clustered" : "is-scattered"} ${instant ? "is-instant" : ""}`}>
+        <ul ref={listRef} className={`masonry pw-collage scatter ${phase === "cluster" ? "is-clustered" : "is-scattered"} ${instant ? "is-instant" : ""}`}>
           {items.map((item, index) => (
-            <li className="masonry-item" key={item.id}>
+            <li className={`masonry-item pw-slot-${COLLAGE_SLOTS[index] ?? "extra"}`} key={item.id}>
               <button className="masonry-open" tabIndex={phase === "cluster" ? -1 : undefined} onClick={() => setOpen(index)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.title}`}>
                 {item.type === "video" ? (
                   item.uploaded
