@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 .vscode/
+.vercel/
+.vercel
+.env*
