@@ -59,8 +59,10 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
                   </span>
                   <span className="all-product-info">
                     <small>{categoryById(item.categoryId).label}</small>
-                    <strong>{item.name}</strong>
-                    <span>Get a quote <Icon name="arrow" size={15} /></span>
+                    <span className="all-product-row">
+                      <strong>{item.name}</strong>
+                      <span className="all-product-get" aria-hidden="true">Get <Icon name="chevronRight" size={13} /></span>
+                    </span>
                   </span>
                 </a>
               </li>

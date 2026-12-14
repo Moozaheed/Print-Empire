@@ -1795,3 +1795,35 @@ html.modal-open { overflow: hidden; }
   /* The whole card stays the tap target (see .category-explore::before). */
   .category-explore::before { inset: -400px; }
 }
+
+/* All Products cards: product name with a compact "Get >" pill on the same row. */
+.all-product-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
+.all-product-row strong { min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
+.all-products-section .all-product-info > .all-product-row { min-height: 0; gap: 8px; margin-top: 2px; color: inherit; }
+.all-product-get {
+  flex-shrink: 0;
+  min-height: 26px;
+  padding: 0 8px 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: white;
+  border: 1px solid rgba(255,79,143,.45);
+  border-radius: 999px;
+  background: rgba(255,255,255,.03);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.all-product-get svg { transition: transform .2s ease; }
+.all-product-card:hover .all-product-get, .all-product-card:focus-visible .all-product-get {
+  border-color: rgba(255,79,143,.8);
+  background: rgba(219,39,119,.22);
+  box-shadow: 0 0 14px rgba(233,54,114,.35);
+}
+.all-product-card:hover .all-product-get svg { transform: translateX(2px); }
+@media (max-width: 639px) {
+  .all-product-row strong { font-size: 15px; }
+  .all-product-get { min-height: 24px; padding: 0 6px 0 9px; font-size: 11px; }
+}
