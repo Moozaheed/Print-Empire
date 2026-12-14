@@ -123,7 +123,7 @@ function useScatterCluster(count: number) {
       revealed.current = true;
       setPhase("scatter");
       observer.disconnect();
-    }, { threshold: 0.18, rootMargin: "0px 0px -12% 0px" });
+    }, { threshold: 0.45, rootMargin: "0px 0px -10% 0px" });
     observer.observe(list);
     return () => observer.disconnect();
   }, []);
