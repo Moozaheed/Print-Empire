@@ -1,0 +1,195 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AllProducts } from "./components/AllProducts";
+import { CategoryGrid } from "./components/CategoryGrid";
+import { FaqStack } from "./components/FaqStack";
+import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
+import { Header, navItems } from "./components/Header";
+import { HeroCarousel } from "./components/HeroCarousel";
+import { Icon, type IconName } from "./components/Icon";
+import { Logo } from "./components/Logo";
+import { PastWorkGallery } from "./components/PastWorkGallery";
+import { Photo } from "./components/Photo";
+import { PopularPicks } from "./components/PopularPicks";
+import { QuoteDialog } from "./components/QuoteDialog";
+import { SearchDialog } from "./components/SearchDialog";
+import { ServiceHighlights } from "./components/ServiceHighlights";
+import { CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
+import { sitePhotos } from "./data/catalog";
+import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
+
+const footerServices = navItems.filter((item) => !["#all-products", "#contact"].includes(item.href));
+const chatLink = whatsappLink("Hi Print Empire, I'd like to talk about a project.");
+
+function App() {
+  const [productFilter, setProductFilter] = useState("all");
+  const [productQuery, setProductQuery] = useState("");
+  const [quoteRequest, setQuoteRequest] = useState<QuoteRequest | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const appRef = useRef<HTMLDivElement>(null);
+
+  const showProducts = useCallback<SiteActions["showProducts"]>(({ category, query }) => {
+    setProductFilter(category ?? "all");
+    setProductQuery(query?.trim() ?? "");
+    requestAnimationFrame(() => scrollToId("all-products"));
+  }, []);
+
+  const actions = useMemo<SiteActions>(() => ({
+    openQuote: (request = {}) => setQuoteRequest(request),
+    openSearch: () => setSearchOpen(true),
+    showProducts,
+  }), [showProducts]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      { threshold: 0.12 },
+    );
+    const observeAll = () => appRef.current?.querySelectorAll(".reveal:not(.is-visible)").forEach((node) => observer.observe(node));
+    observeAll();
+    // Catch sections whose content renders later (filters, search results).
+    const mutations = new MutationObserver(observeAll);
+    if (appRef.current) mutations.observe(appRef.current, { childList: true, subtree: true });
+    return () => { observer.disconnect(); mutations.disconnect(); };
+  }, []);
+
+  // Keyboard shortcut: "/" or Ctrl/Cmd+K opens search.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const typing = (event.target as HTMLElement)?.closest?.("input, textarea, select, [contenteditable]");
+      if (typing || document.querySelector("dialog[open]")) return;
+      if (event.key === "/" || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k")) {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  const quote = (request?: QuoteRequest) => quoteClick(actions.openQuote, request);
+
+  return (
+    <SiteActionsContext.Provider value={actions}>
+    <div ref={appRef} className="app-shell" id="top">
+      <Header />
+
+      <main id="main" tabIndex={-1}>
+        <HeroCarousel />
+
+        <ServiceHighlights />
+
+        <CategoryGrid onExplore={(category) => showProducts({ category })} />
+
+        <PopularPicks />
+
+        <AllProducts
+          filter={productFilter}
+          query={productQuery}
+          onFilter={setProductFilter}
+          onClearQuery={() => setProductQuery("")}
+        />
+
+        <section className="signage-feature" id="signage">
+          <Photo className="signage-bg" src={sitePhotos.exhibitionStand} alt="" sizes="100vw" fallbackPosition="50%" />
+          <div className="signage-wash" />
+          <div className="feature-content reveal">
+            <span className="eyebrow eyebrow-light">Built to get you noticed</span>
+            <h2>Make your mark.<br /><em>Then make it massive.</em></h2>
+            <p>From a single fascia sign to a complete branded environment, we handle the details from concept to installation.</p>
+            <a href="#all-products" className="button button-white" onClick={(event) => { event.preventDefault(); showProducts({ category: "signage" }); }}>Explore signage <Icon name="arrow" /></a>
+          </div>
+          <div className="feature-note"><span>Dimensional signs</span><span>Vehicle graphics</span><span>Wayfinding</span></div>
+        </section>
+
+        <PastWorkGallery />
+
+        <FaqStack />
+
+        <section className="section support-section" aria-label="Artwork and bulk orders">
+          <div className="section-inner panel-grid">
+            <article className="action-panel upload-panel reveal">
+              <span className="panel-icon"><Icon name="upload" size={26} /></span>
+              <span className="eyebrow">Ready when you are</span>
+              <h2>Already have artwork?</h2>
+              <p>Send your files with a few project details and we'll check them before preparing your quote.</p>
+              <a href="#quote" className="button button-white" onClick={quote({ intent: "artwork" })}>Upload artwork <Icon name="arrow" /></a>
+            </article>
+            <article className="action-panel bulk-panel reveal">
+              <span className="panel-icon"><Icon name="package" size={26} /></span>
+              <span className="eyebrow">More volume, less friction</span>
+              <h2>Planning a bulk order?</h2>
+              <p>Talk to us about multi-item campaigns, repeat orders and coordinated rollouts.</p>
+              <a href="#quote" className="button button-dark" onClick={quote({ intent: "bulk" })}>Discuss bulk orders <Icon name="arrow" /></a>
+            </article>
+          </div>
+        </section>
+
+        <section className="final-cta" id="quote" aria-labelledby="quote-heading">
+          <div className="cta-glow" aria-hidden="true"><span /><span /></div>
+          <div className="final-cta-inner reveal">
+            <span className="eyebrow eyebrow-light">Let's make something brilliant</span>
+            <h2 id="quote-heading">Your next project starts with <em>a conversation.</em></h2>
+            <p>Tell us what you're planning. We'll help with the details, confirm the cost and make it happen.</p>
+            <div className="cta-buttons">
+              <button type="button" className="button button-pink" onClick={() => actions.openQuote()}>Request a quote <Icon name="arrow" /></button>
+              <a className="button button-whatsapp" href={chatLink} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer id="contact">
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <Logo light />
+            <p>Design, print and branding made to build your empire.</p>
+            <a className="footer-contact" href={chatLink} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {CONTACT.whatsappDisplay}</a>
+            <a className="footer-contact" href={emailLink()}><Icon name="quote" /> {CONTACT.emailDisplay}</a>
+          </div>
+          <nav className="footer-links" aria-label="Services"><h3>Services</h3>{footerServices.map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}</nav>
+          <nav className="footer-links" aria-label="Get started">
+            <h3>Get started</h3>
+            <a href="#quote" onClick={quote()}>Request a quote</a>
+            <a href="#all-products" onClick={(event) => { event.preventDefault(); showProducts({}); }}>Browse products</a>
+            <a href="#quote" onClick={quote({ intent: "artwork" })}>Upload artwork</a>
+            <a href="#quote" onClick={quote({ intent: "bulk" })}>Bulk orders</a>
+          </nav>
+          <div className="footer-links"><h3>Visit or call</h3><p>{CONTACT.address}</p><p>{CONTACT.hours}</p><a href={phoneLink}>{CONTACT.phoneDisplay}</a></div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Print Empire</span>
+          <span>Design • Print • Branding</span>
+          <a href="#top" className="back-to-top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <Icon name="chevronRight" size={14} /></a>
+        </div>
+      </footer>
+
+      <nav className="mobile-bottom-bar" aria-label="Quick actions">
+        {([
+          ["#top", "home", "Home", (event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }],
+          ["#all-products", "package", "Products", (event) => { event.preventDefault(); showProducts({}); }],
+          [chatLink, "whatsapp", "WhatsApp"],
+          [phoneLink, "phone", "Call"],
+          ["#quote", "quote", "Quote", quote()],
+        ] as [string, IconName, string, ((event: React.MouseEvent<HTMLAnchorElement>) => void)?][]).map(([href, icon, label, onClick]) => (
+          <a
+            href={href}
+            key={label}
+            onClick={onClick}
+            className={icon === "whatsapp" ? "wa-action" : ""}
+            {...(icon === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            <Icon name={icon} /><span>{label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <FloatingWhatsApp />
+      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <QuoteDialog request={quoteRequest} onClose={() => setQuoteRequest(null)} />
+    </div>
+    </SiteActionsContext.Provider>
+  );
+}
+
+export default App;
