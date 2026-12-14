@@ -1767,3 +1767,31 @@ html.modal-open { overflow: hidden; }
   .highlight-icon svg { width: 16px; height: 16px; }
   .highlight-card h3 { min-width: 0; font-size: 13px; line-height: 1.35; overflow-wrap: break-word; }
 }
+
+/* "Quality in Every Solution" categories: compact 2-column phone layout.
+   Tablet and desktop styles above are unchanged. */
+.category-explore-arrow { display: none; }
+@media (max-width: 639px) {
+  .categories-section { padding: 24px 12px; }
+  .categories-section .statement-heading { font-size: clamp(30px, 9vw, 40px); }
+  .category-grid { margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .category-card { min-height: 0; aspect-ratio: 4 / 3; border-radius: 12px; }
+  .category-card:hover { transform: none; box-shadow: none; }
+  .category-shade { background: linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.4) 55%, rgba(0,0,0,0) 100%); }
+  .category-copy { inset: auto 10px 38px; }
+  .category-copy h3 { margin: 0 0 2px; font-size: 15px; font-weight: 700; line-height: 1.15; letter-spacing: 0; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+  .category-copy p { overflow: hidden; color: rgba(255,255,255,.8); font-size: 10px; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
+  .category-explore {
+    left: 10px;
+    bottom: 10px;
+    min-width: 0;
+    min-height: 24px;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    transform: none;
+  }
+  .category-explore-arrow { display: inline; margin-left: 2px; }
+  /* The whole card stays the tap target (see .category-explore::before). */
+  .category-explore::before { inset: -400px; }
+}

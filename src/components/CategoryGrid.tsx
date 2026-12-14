@@ -21,7 +21,7 @@ export function CategoryGrid({ onExplore }: { onExplore: (categoryId: string) =>
                   <p>{items.map((item) => item.name).join(" · ")}</p>
                 </div>
                 <a className="category-explore" href="#all-products" onClick={(event) => { event.preventDefault(); onExplore(category.id); }} aria-label={`Explore ${category.label}`}>
-                  Explore
+                  Explore<span className="category-explore-arrow" aria-hidden="true"> →</span>
                 </a>
               </article>
             );
