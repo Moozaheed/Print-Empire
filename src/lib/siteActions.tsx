@@ -2,7 +2,7 @@ import { createContext, useContext, type MouseEvent } from "react";
 
 export type QuoteIntent = "quote" | "artwork" | "bulk";
 
-export type QuoteRequest = { product?: string; intent?: QuoteIntent; details?: string };
+export type QuoteRequest = { product?: string; intent?: QuoteIntent; details?: string; quantity?: string };
 
 export type SiteActions = {
   /** Open the quote form, optionally pre-filled with a product or request type. */

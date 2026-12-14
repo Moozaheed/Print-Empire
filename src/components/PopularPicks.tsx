@@ -3,6 +3,7 @@ import { Icon } from "./Icon";
 import { Photo } from "./Photo";
 import { SectionHeading } from "./SectionHeading";
 import { quoteClick, useSiteActions } from "../lib/siteActions";
+import { productHref } from "../lib/router";
 
 /** Popular picks as one continuous, horizontally moving row. Pauses on hover. */
 export function PopularPicks() {
@@ -24,7 +25,7 @@ export function PopularPicks() {
             const copy = index >= picks.length;
             return (
               <li className="marquee-item" key={`${product.id}-${index}`} aria-hidden={copy || undefined}>
-                <a className="product-card" href="#quote" tabIndex={copy ? -1 : undefined} onClick={quoteClick(openQuote, { product: product.name })} aria-label={copy ? undefined : `${product.name}: view options and get a quote`}>
+                <a className="product-card" href={productHref(product.id)} tabIndex={copy ? -1 : undefined} aria-label={copy ? undefined : `${product.name}: view options and get a quote`}>
                   <div className="product-visual">
                     <Photo src={product.image} alt={copy ? "" : `${product.name} example`} sizes="(min-width: 900px) 300px, 240px" fallbackPosition={product.position} loading="lazy" />
                   </div>

@@ -1,6 +1,7 @@
 import { useMemo, useState, type KeyboardEvent } from "react";
 import { categories, categoryById, products } from "../data/catalog";
 import { useSiteActions } from "../lib/siteActions";
+import { goToProduct } from "../lib/router";
 import { Icon } from "./Icon";
 import { Modal } from "./Modal";
 import { Photo } from "./Photo";
@@ -46,7 +47,8 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
       event.preventDefault();
       if (!query.trim()) return;
       const chosen = results[cursor];
-      pick(chosen && results.length <= 3 ? { category: chosen.categoryId, query: chosen.name } : { query });
+      if (chosen && results.length <= 3) { onClose(); goToProduct(chosen.id); }
+      else pick({ query });
     }
   };
 
@@ -87,7 +89,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           <ul className="search-results" id="search-results" role="listbox" aria-label="Matching products">
             {results.map((item, index) => (
               <li key={item.id} id={`search-option-${item.id}`} role="option" aria-selected={index === cursor}>
-                <button type="button" className={index === cursor ? "is-active" : ""} onMouseEnter={() => setCursor(index)} onClick={() => pick({ category: item.categoryId, query: item.name })}>
+                <button type="button" className={index === cursor ? "is-active" : ""} onMouseEnter={() => setCursor(index)} onClick={() => { onClose(); goToProduct(item.id); }}>
                   <Photo src={item.image} sizes="56px" loading="lazy" fallbackPosition={item.position} />
                   <span><strong>{item.name}</strong><small>{categoryById(item.categoryId).label}</small></span>
                   <Icon name="arrow" size={17} />

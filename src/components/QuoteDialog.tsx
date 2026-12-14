@@ -50,7 +50,7 @@ function QuoteForm({ request, onClose }: { request: QuoteRequest; onClose: () =>
   const intent = request.intent ?? "quote";
   const copy = titles[intent];
   const [fields, setFields] = useState<Fields>({
-    name: "", phone: "", quantity: "", date: "", details: request.details ?? "",
+    name: "", phone: "", quantity: request.quantity ?? "", date: "", details: request.details ?? "",
     product: request.product ?? (intent === "bulk" ? "Multiple products" : ""),
     artwork: intent === "artwork",
   });

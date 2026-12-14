@@ -1,5 +1,6 @@
 import { categories, categoryById } from "../data/catalog";
-import { quoteClick, useSiteActions } from "../lib/siteActions";
+import { productHref } from "../lib/router";
+import { useSiteActions } from "../lib/siteActions";
 import { Icon } from "./Icon";
 import { Photo } from "./Photo";
 import { searchProducts } from "./SearchDialog";
@@ -52,7 +53,7 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
           <ul className="all-product-grid">
             {visible.map((item) => (
               <li key={item.id}>
-                <a className="all-product-card" href="#quote" onClick={quoteClick(openQuote, { product: item.name })} aria-label={`Get a quote for ${item.name}`}>
+                <a className="all-product-card" href={productHref(item.id)} aria-label={`${item.name}: view details and get a quote`}>
                   <span className="all-product-visual">
                     <Photo src={item.image} alt="" sizes="(min-width: 900px) 18vw, (min-width: 640px) 31vw, 46vw" fallbackPosition={item.position} loading="lazy" />
                   </span>

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AllProducts } from "./components/AllProducts";
 import { CategoryGrid } from "./components/CategoryGrid";
 import { FaqStack } from "./components/FaqStack";
@@ -15,6 +15,8 @@ import { SearchDialog } from "./components/SearchDialog";
 import { ServiceHighlights } from "./components/ServiceHighlights";
 import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
 import { sitePhotos } from "./data/catalog";
+import { ProductPage } from "./pages/ProductPage";
+import { goHome, isProductRoute, parseHash, useHash } from "./lib/router";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
 
 const footerServices = navItems.filter((item) => !["#all-products", "#contact"].includes(item.href));
@@ -26,10 +28,47 @@ function App() {
   const [quoteRequest, setQuoteRequest] = useState<QuoteRequest | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const appRef = useRef<HTMLDivElement>(null);
+  const hash = useHash();
+  const route = parseHash(hash);
+
+  // Scroll handling between the homepage and product pages.
+  const homeScroll = useRef<{ hash: string; y: number } | null>(null);
+  const forceSection = useRef(false);
+  const previousPage = useRef(route.page);
+  useEffect(() => {
+    if (route.page !== "home") return;
+    const save = () => { homeScroll.current = { hash: window.location.hash, y: window.scrollY }; };
+    save();
+    window.addEventListener("scroll", save, { passive: true });
+    return () => window.removeEventListener("scroll", save);
+  }, [route.page]);
+  useLayoutEffect(() => {
+    const previous = previousPage.current;
+    previousPage.current = route.page;
+    const jump = (top: number) => window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+    if (route.page === "product") { jump(0); return; }
+    if (previous !== "product") return;
+    const saved = homeScroll.current;
+    if (!forceSection.current && saved && saved.hash === window.location.hash) {
+      jump(saved.y);
+    } else if (route.section) {
+      const toSection = () => document.getElementById(route.section!)?.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+      toSection();
+      window.setTimeout(toSection, 350); // again once images above have their size
+    } else {
+      jump(0);
+    }
+    forceSection.current = false;
+  }, [hash]);
 
   const showProducts = useCallback<SiteActions["showProducts"]>(({ category, query }) => {
     setProductFilter(category ?? "all");
     setProductQuery(query?.trim() ?? "");
+    if (isProductRoute()) {
+      forceSection.current = true;
+      goHome("all-products");
+      return;
+    }
     requestAnimationFrame(() => scrollToId("all-products"));
   }, []);
 
@@ -71,9 +110,11 @@ function App() {
   return (
     <SiteActionsContext.Provider value={actions}>
     <div ref={appRef} className="app-shell" id="top">
-      <Header />
+      <Header key={route.page} />
 
       <main id="main" tabIndex={-1}>
+        {route.page === "product" ? <ProductPage id={route.id} /> : (
+        <>
         <HeroCarousel />
 
         <ServiceHighlights />
@@ -137,6 +178,8 @@ function App() {
           </div>
         </section>
 
+        </>
+        )}
       </main>
 
       <footer id="contact">
