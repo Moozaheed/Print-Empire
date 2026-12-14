@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { GALLERY_UPLOAD_ENABLED } from "../config";
 import { pastWork, type GalleryItem } from "../data/gallery";
 import { deleteUpload, loadUploads, saveUpload } from "../lib/galleryStore";
@@ -75,6 +75,75 @@ function Uploader({ onFiles, error }: { onFiles: (files: FileList) => void; erro
   );
 }
 
+// Scatter-cluster reveal: cards start stacked in a tilted pile near the middle of the
+// gallery, then spring out to their places when the gallery scrolls into view.
+const CLUSTER_TILT = [-9, 7, -4, 10, -7, 5, -3, 8];
+const SETTLED_TILT = [-0.6, 0.5, -0.35, 0.7, -0.5, 0.4, -0.3, 0.55];
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function useScatterCluster(count: number) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [phase, setPhase] = useState<"cluster" | "scatter">(() => (reducedMotion() ? "scatter" : "cluster"));
+  const [instant, setInstant] = useState(true);
+  const revealed = useRef(phase === "scatter");
+
+  // Work out how far each card must move to sit in the pile. Uses layout offsets,
+  // which ignore transforms, so it can run while cards are already moved.
+  const measure = useCallback(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const items = Array.from(list.children) as HTMLElement[];
+    const cx = list.clientWidth / 2;
+    const cy = Math.min(list.clientHeight / 2, 240);
+    items.forEach((item, i) => {
+      const x = item.offsetLeft + item.offsetWidth / 2;
+      const y = item.offsetTop + item.offsetHeight / 2;
+      const jitterX = ((i % 3) - 1) * 22;
+      const jitterY = (((i * 7) % 5) - 2) * 12;
+      item.style.setProperty("--dx", `${Math.round(cx - x + jitterX)}px`);
+      item.style.setProperty("--dy", `${Math.round(cy - y + jitterY)}px`);
+      item.style.setProperty("--tilt", `${CLUSTER_TILT[i % CLUSTER_TILT.length]}deg`);
+      item.style.setProperty("--settle", `${SETTLED_TILT[i % SETTLED_TILT.length]}deg`);
+      item.style.setProperty("--delay", `${i * 75}ms`);
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+    const frame = requestAnimationFrame(() => setInstant(false));
+    return () => cancelAnimationFrame(frame);
+  }, [measure, count]);
+
+  // Open the pile once a good part of the gallery is on screen.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || revealed.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      revealed.current = true;
+      setPhase("scatter");
+      observer.disconnect();
+    }, { threshold: 0.18, rootMargin: "0px 0px -12% 0px" });
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onResize = () => measure();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [measure]);
+
+  const replay = () => {
+    if (reducedMotion()) return;
+    measure();
+    setPhase("cluster");
+    window.setTimeout(() => setPhase("scatter"), 650);
+  };
+
+  return { listRef, phase, instant, replay };
+}
+
 export function PastWorkGallery() {
   const [uploads, setUploads] = useState<GalleryItem[]>([]);
   const [open, setOpen] = useState<number | null>(null);
@@ -120,18 +189,22 @@ export function PastWorkGallery() {
 
   const move = useCallback((step: number) => setOpen((current) => (current === null ? current : (current + step + items.length) % items.length)), [items.length]);
   const close = useCallback(() => setOpen(null), []);
+  const { listRef, phase, instant, replay } = useScatterCluster(items.length);
 
   return (
     <section className="section past-work-section" id="past-work">
       <div className="section-inner">
         <div className="heading-row">
           <SectionHeading kicker="Completed jobs" title={<>Our <em>past work.</em></>} />
+          <button type="button" className="scatter-replay" onClick={replay} disabled={phase === "cluster"} aria-label="Replay the gallery animation">
+            <Icon name="spark" size={16} /> Replay
+          </button>
         </div>
         {GALLERY_UPLOAD_ENABLED && <Uploader onFiles={addFiles} error={error} />}
-        <ul className="masonry">
+        <ul ref={listRef} className={`masonry scatter ${phase === "cluster" ? "is-clustered" : "is-scattered"} ${instant ? "is-instant" : ""}`}>
           {items.map((item, index) => (
             <li className="masonry-item" key={item.id}>
-              <button className="masonry-open" onClick={() => setOpen(index)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.title}`}>
+              <button className="masonry-open" tabIndex={phase === "cluster" ? -1 : undefined} onClick={() => setOpen(index)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.title}`}>
                 {item.type === "video" ? (
                   item.uploaded
                     ? <video src={item.src} muted playsInline preload="metadata" />

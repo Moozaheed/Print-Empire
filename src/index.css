@@ -1830,3 +1830,52 @@ html.modal-open { overflow: hidden; }
 
 /* Mobile menu: active item gets the same pink accent as the desktop underline. */
 .mobile-menu a.is-active { box-shadow: inset 3px 0 0 var(--pink); padding-left: 14px; transition: padding .2s ease; }
+
+/* ---------- Our past work: scatter-cluster reveal ---------- */
+.past-work-section { overflow-x: clip; }
+.past-work-section .heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-direction: row; }
+.scatter-replay {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--black);
+  border: 1px solid #d8d2cb;
+  border-radius: 999px;
+  background: white;
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color .2s ease, color .2s ease, opacity .2s ease;
+}
+.scatter-replay svg { color: var(--pink); transition: transform .4s ease; }
+.scatter-replay:hover { color: var(--pink); border-color: var(--pink); }
+.scatter-replay:hover svg { transform: rotate(90deg); }
+.scatter-replay:disabled { opacity: .45; cursor: default; }
+
+.scatter { position: relative; }
+.scatter .masonry-item {
+  transform: translate(0, 0) rotate(var(--settle, 0deg));
+  transition: transform .95s cubic-bezier(.3, 1.35, .5, 1) var(--delay, 0ms), box-shadow .5s ease;
+  will-change: transform;
+}
+.scatter.is-clustered .masonry-item {
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--tilt, 0deg)) scale(.82);
+  transition: transform .55s cubic-bezier(.6, 0, .4, 1) calc(var(--delay, 0ms) / 3), box-shadow .5s ease;
+  box-shadow: 0 18px 40px rgba(5,5,3,.22);
+  pointer-events: none;
+}
+.scatter.is-instant .masonry-item { transition: none; }
+.scatter.is-scattered .masonry-item:hover { transform: translate(0, -6px) rotate(0deg); box-shadow: 0 22px 44px rgba(5,5,3,.18); transition-duration: .35s; transition-delay: 0ms; }
+.scatter.is-scattered .masonry-item:focus-within { transform: none; }
+/* Stronger shade so white tags and titles stay crisp on bright photos. */
+.past-work-section .masonry-caption { padding-top: 56px; background: linear-gradient(transparent, rgba(5,5,3,.55) 40%, rgba(5,5,3,.88)); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.past-work-section .masonry-caption small { color: rgba(255,255,255,.88); }
+@media (max-width: 639px) {
+  .scatter-replay { min-height: 36px; padding: 0 12px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scatter .masonry-item, .scatter.is-clustered .masonry-item { transform: none; transition: none; }
+  .scatter-replay { display: none; }
+}
