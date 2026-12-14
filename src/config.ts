@@ -6,16 +6,22 @@
  */
 export const CONTACT = {
   /** Country code + number, digits only (no +, spaces or dashes). Example for Bangladesh: "8801712345678". */
-  whatsappNumber: "8801000000000",
+  whatsappNumber: "971562277658",
   /** Shown in the footer next to the WhatsApp icon. */
-  whatsappDisplay: "[WhatsApp number]",
+  whatsappDisplay: "+971 56 227 7658",
   /** Phone number used by the Call buttons, in international format, e.g. "+8801712345678". */
   phone: "+8801000000000",
   phoneDisplay: "[Phone number]",
-  email: "hello@printempire.example",
-  emailDisplay: "[Email address]",
+  email: "info.printempireuae@gmail.com",
+  emailDisplay: "info.printempireuae@gmail.com",
   address: "[Business address]",
   hours: "[Opening hours]",
+};
+
+/** Company credited in the footer. Opens in a new tab. */
+export const COMPANY = {
+  name: "Craftsmen IT",
+  url: "https://craftsmenit.com/",
 };
 
 /** Kept for backwards compatibility with older components. */

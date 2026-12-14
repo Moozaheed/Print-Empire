@@ -13,7 +13,7 @@ import { PopularPicks } from "./components/PopularPicks";
 import { QuoteDialog } from "./components/QuoteDialog";
 import { SearchDialog } from "./components/SearchDialog";
 import { ServiceHighlights } from "./components/ServiceHighlights";
-import { CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
+import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
 import { sitePhotos } from "./data/catalog";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
 
@@ -144,7 +144,7 @@ function App() {
           <div className="footer-brand">
             <Logo light />
             <p>Design, print and branding made to build your empire.</p>
-            <a className="footer-contact" href={chatLink} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> {CONTACT.whatsappDisplay}</a>
+            <a className="footer-contact" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay} (opens in a new tab)`}><Icon name="whatsapp" /> {CONTACT.whatsappDisplay}</a>
             <a className="footer-contact" href={emailLink()}><Icon name="quote" /> {CONTACT.emailDisplay}</a>
           </div>
           <nav className="footer-links" aria-label="Services"><h3>Services</h3>{footerServices.map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}</nav>
@@ -158,7 +158,7 @@ function App() {
           <div className="footer-links"><h3>Visit or call</h3><p>{CONTACT.address}</p><p>{CONTACT.hours}</p><a href={phoneLink}>{CONTACT.phoneDisplay}</a></div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Print Empire</span>
+          <span>© {new Date().getFullYear()} Print Empire · <a className="footer-credit" href={COMPANY.url} target="_blank" rel="noopener noreferrer" aria-label={`${COMPANY.name} (opens in a new tab)`}>{COMPANY.name}</a></span>
           <span>Design • Print • Branding</span>
           <a href="#top" className="back-to-top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <Icon name="chevronRight" size={14} /></a>
         </div>

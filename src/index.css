@@ -1378,3 +1378,20 @@ html.modal-open { overflow: hidden; }
   .footer-links { gap: 5px; }
   .footer-links a { padding-block: 4px; }
 }
+
+/* Footer contact and credit links: subtle hover, same colours and type as before. */
+.footer-contact svg { transition: transform .2s ease; }
+.footer-contact:hover, .footer-contact:focus-visible { color: white; }
+.footer-contact:hover svg { transform: translateY(-1px); }
+.footer-credit {
+  color: rgba(255,255,255,.75);
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,.25);
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.footer-credit:hover, .footer-credit:focus-visible { color: white; text-decoration-color: var(--pink); }
+@media (pointer: coarse) {
+  .footer-credit { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.footer-bottom { align-items: center; }
