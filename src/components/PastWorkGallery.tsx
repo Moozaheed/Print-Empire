@@ -81,23 +81,34 @@ const CLUSTER_TILT = [-9, 7, -4, 10, -7, 5, -3, 8];
 const SETTLED_TILT = [-0.6, 0.5, -0.35, 0.7, -0.5, 0.4, -0.3, 0.55];
 // Where each job sits in the collage (by position in the list):
 // tall folder frames left and right, a wide featured frame in the centre, three short frames below.
-const COLLAGE_SLOTS = ["tall-l", "feature", "short-l", "short-c", "tall-r", "short-r"];
+// Where each job sits in the collage (by position in the list). Desktop columns, left to right:
+//   [a over b] [c tall] [hero + action row] [e tall] [f over g]
+// a, c, e and f are folder-tab frames (tabs face outwards: left on a/c, right on e/f).
+const COLLAGE_SLOTS = ["a", "hero", "b", "f", "e", "g", "c"];
+const FOLDER_SLOTS: Record<string, "left" | "right"> = { a: "left", c: "left", e: "right", f: "right" };
 
-/** Folder silhouette: rounded frame with a raised tab on the top-left. Sized in pixels for crisp curves. */
-function folderPath(w: number, h: number) {
-  const r = Math.min(22, w / 6);
-  const drop = Math.max(10, Math.min(16, h / 18));
+/** Folder silhouette: rounded frame with a raised tab on the top edge. Sized in pixels for crisp curves. */
+function folderPath(w: number, h: number, side: "left" | "right") {
+  const r = Math.min(20, w / 6, h / 5);
+  const drop = Math.max(9, Math.min(15, h / 16));
   const tab = w * 0.46;
-  const s = Math.min(16, w / 12);
-  return `path("M0 ${r} A${r} ${r} 0 0 1 ${r} 0 H${tab - s} C${tab} 0 ${tab} ${drop} ${tab + s} ${drop} H${w - r} A${r} ${r} 0 0 1 ${w} ${drop + r} V${h - r} A${r} ${r} 0 0 1 ${w - r} ${h} H${r} A${r} ${r} 0 0 1 0 ${h - r} Z")`;
+  const s = Math.min(15, w / 12);
+  if (side === "left") {
+    return `path("M0 ${r} A${r} ${r} 0 0 1 ${r} 0 H${tab - s} C${tab} 0 ${tab} ${drop} ${tab + s} ${drop} H${w - r} A${r} ${r} 0 0 1 ${w} ${drop + r} V${h - r} A${r} ${r} 0 0 1 ${w - r} ${h} H${r} A${r} ${r} 0 0 1 0 ${h - r} Z")`;
+  }
+  const x = w - tab;
+  return `path("M0 ${drop + r} A${r} ${r} 0 0 1 ${r} ${drop} H${x - s} C${x} ${drop} ${x} 0 ${x + s} 0 H${w - r} A${r} ${r} 0 0 1 ${w} ${r} V${h - r} A${r} ${r} 0 0 1 ${w - r} ${h} H${r} A${r} ${r} 0 0 1 0 ${h - r} Z")`;
 }
 
 function useFolderFrames(listRef: React.RefObject<HTMLUListElement | null>, count: number) {
   useEffect(() => {
     const list = listRef.current;
     if (!list || typeof ResizeObserver === "undefined") return;
-    const frames = Array.from(list.querySelectorAll<HTMLElement>(".pw-slot-tall-l .masonry-open, .pw-slot-tall-r .masonry-open"));
-    const apply = (el: HTMLElement) => { el.style.clipPath = folderPath(el.offsetWidth, el.offsetHeight); };
+    const frames = Array.from(list.querySelectorAll<HTMLElement>("[data-folder] > .masonry-open"));
+    const apply = (el: HTMLElement) => {
+      const side = (el.parentElement?.dataset.folder ?? "left") as "left" | "right";
+      el.style.clipPath = folderPath(el.offsetWidth, el.offsetHeight, side);
+    };
     const observer = new ResizeObserver((entries) => entries.forEach((entry) => apply(entry.target as HTMLElement)));
     frames.forEach((el) => { apply(el); observer.observe(el); });
     return () => observer.disconnect();
@@ -143,12 +154,17 @@ function useScatterCluster(count: number) {
   useEffect(() => {
     const list = listRef.current;
     if (!list || revealed.current) return;
+    // On short screens the whole collage can be taller than the viewport, so a
+    // ratio alone may never be reached: also open once it fills half the screen.
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
+      const rootH = entry.rootBounds?.height ?? window.innerHeight;
+      const enough = entry.intersectionRatio >= 0.45 || entry.intersectionRect.height >= rootH * 0.5;
+      if (!enough) return;
       revealed.current = true;
       setPhase("scatter");
       observer.disconnect();
-    }, { threshold: 0.45, rootMargin: "0px 0px -10% 0px" });
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20), rootMargin: "0px 0px -10% 0px" });
     observer.observe(list);
     return () => observer.disconnect();
   }, []);
@@ -234,8 +250,9 @@ export function PastWorkGallery() {
         {GALLERY_UPLOAD_ENABLED && <Uploader onFiles={addFiles} error={error} />}
         <ul ref={listRef} className={`masonry pw-collage scatter ${phase === "cluster" ? "is-clustered" : "is-scattered"} ${instant ? "is-instant" : ""}`}>
           {items.map((item, index) => (
-            <li className={`masonry-item pw-slot-${COLLAGE_SLOTS[index] ?? "extra"}`} key={item.id}>
-              <button className="masonry-open" tabIndex={phase === "cluster" ? -1 : undefined} onClick={() => setOpen(index)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.title}`}>
+            <li className={`masonry-item pw-slot-${COLLAGE_SLOTS[index] ?? "extra"}`} data-folder={FOLDER_SLOTS[COLLAGE_SLOTS[index]]} key={item.id}>
+              <button className="masonry-open" tabIndex={phase === "cluster" ? -1 : undefined} onClick={() => setOpen(index)}>
+                <span className="sr-only">Open {item.type === "video" ? "video" : "photo"}: </span>
                 {item.type === "video" ? (
                   item.uploaded
                     ? <video src={item.src} muted playsInline preload="metadata" />
@@ -246,6 +263,12 @@ export function PastWorkGallery() {
                 {item.type === "video" && <span className="play-badge" aria-hidden="true"><Icon name="play" size={26} /></span>}
                 <span className="masonry-caption">{item.tag && <small>{item.tag}</small>}{item.title}</span>
               </button>
+              {COLLAGE_SLOTS[index] === "hero" && (
+                <div className="pw-action">
+                  <span><strong>{items.length}</strong> recent projects</span>
+                  <a className="pw-action-link" href="#/contact">Start your project <Icon name="arrow" size={15} /></a>
+                </div>
+              )}
               {item.uploaded && (
                 <button className="masonry-delete" onClick={() => remove(item)} aria-label={`Delete ${item.title}`}><Icon name="trash" size={18} /></button>
               )}

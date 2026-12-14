@@ -31,4 +31,5 @@ export const pastWork: GalleryItem[] = [
   { id: "pw-4", type: "image", src: photo("gift-kits"), title: "Gift boxes", tag: "Corporate gifts", position: "80%", aspect: "3 / 4" },
   { id: "pw-5", type: "video", src: SAMPLE_VIDEO, poster: photo("uniforms"), title: "Event merch", tag: "Apparel", position: "95%", aspect: "4 / 5" },
   { id: "pw-6", type: "image", src: photo("brochures"), title: "Brochure run", tag: "Print", position: "22%", aspect: "16 / 11" },
+  { id: "pw-7", type: "image", src: photo("custom-boxes"), title: "Product packaging", tag: "Packaging", position: "82%", aspect: "3 / 4" },
 ];
