@@ -5,13 +5,15 @@ import { useSyncExternalStore } from "react";
  * and keep the homepage's section anchors (#printing, #all-products…) working.
  *
  *   #/product/<id>   → product details page
+ *   #/contact        → About & Contact page
  *   anything else    → homepage (an optional #section is scrolled into view)
  */
-export type Route = { page: "home"; section?: string } | { page: "product"; id: string };
+export type Route = { page: "home"; section?: string } | { page: "product"; id: string } | { page: "contact" };
 
 export function parseHash(hash: string): Route {
   const match = /^#\/product\/([\w-]+)/.exec(hash);
   if (match) return { page: "product", id: match[1] };
+  if (/^#\/(contact|about)\/?$/.test(hash)) return { page: "contact" };
   const section = hash.replace(/^#/, "");
   return section && !section.startsWith("/") ? { page: "home", section } : { page: "home" };
 }
@@ -30,7 +32,10 @@ export const useHash = () => useSyncExternalStore(subscribe, () => window.locati
 
 export const productHref = (id: string) => `#/product/${id}`;
 
-export const isProductRoute = () => parseHash(window.location.hash).page === "product";
+export const CONTACT_HREF = "#/contact";
+
+/** True on any page other than the homepage. */
+export const isProductRoute = () => parseHash(window.location.hash).page !== "home";
 
 /** Open a product page. */
 export function goToProduct(id: string) {

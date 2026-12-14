@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { quoteClick, useSiteActions } from "../lib/siteActions";
+import { CONTACT_HREF } from "../lib/router";
+import { useSiteActions } from "../lib/siteActions";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -11,7 +12,7 @@ export const navItems = [
   { label: "Packaging", href: "#packaging" },
   { label: "Apparel", href: "#apparel" },
   { label: "All Products", href: "#all-products" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "#/contact" },
 ];
 
 /** Highlights the nav item whose section is currently in view. */
@@ -38,13 +39,14 @@ function useActiveSection(hrefs: string[]) {
   return active;
 }
 
-export function Header() {
-  const { openQuote, openSearch } = useSiteActions();
+export function Header({ currentHref }: { currentHref?: string } = {}) {
+  const { openSearch } = useSiteActions();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const active = useActiveSection(navItems.map((item) => item.href));
+  const sectionActive = useActiveSection(navItems.map((item) => item.href).filter((href) => !href.startsWith("#/")));
+  const active = currentHref ?? sectionActive;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -90,7 +92,7 @@ export function Header() {
           <button type="button" className="icon-button search-button" aria-label="Search products" onClick={() => { setMenuOpen(false); openSearch(); }}>
             <Icon name="search" />
           </button>
-          <a className="button button-dark button-small header-quote" href="#quote" onClick={quoteClick(openQuote)}>Get a quote <Icon name="arrow" size={16} /></a>
+          <a className="button button-dark button-small header-quote" href={CONTACT_HREF}>Get a quote <Icon name="arrow" size={16} /></a>
           <button
             ref={menuButtonRef}
             type="button"
@@ -110,7 +112,7 @@ export function Header() {
             {item.label}<Icon name="arrow" size={17} />
           </a>
         ))}
-        <a className="button button-pink mobile-menu-quote" href="#quote" onClick={(event) => { setMenuOpen(false); quoteClick(openQuote)(event); }}>
+        <a className="button button-pink mobile-menu-quote" href={CONTACT_HREF} onClick={() => setMenuOpen(false)}>
           Get a quote <Icon name="arrow" />
         </a>
       </nav>

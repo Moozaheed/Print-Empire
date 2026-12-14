@@ -25,6 +25,7 @@ WhatsApp button and the Call buttons. Values in `[brackets]` are shown to visito
 | --- | --- |
 | Products, categories, Popular picks | `src/data/catalog.ts` |
 | Product page options, prices, specs, FAQs (prices are samples, except brochures) | `src/data/productDetails.ts` |
+| About & Contact page (`#/contact`), contact form | `src/pages/ContactPage.tsx` (form target: `CONTACT_FORM_ENDPOINT` in `src/config.ts`) |
 | Product Details page (`#/product/<id>`) | `src/pages/ProductPage.tsx`, `src/lib/router.ts` |
 | Past work gallery items | `src/data/gallery.ts` |
 | Quote form (sends to WhatsApp or email, no server needed) | `src/components/QuoteDialog.tsx` |

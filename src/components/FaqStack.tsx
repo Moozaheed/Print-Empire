@@ -57,7 +57,7 @@ export function FaqStack() {
         <div className="section-inner faq-grid">
           <div className="faq-intro">
             <SectionHeading kicker="Questions, answered" title={<>Good to know <em>before we begin.</em></>} copy="Can't find what you need? Send us a message and we'll point you in the right direction." />
-            <a href="#contact" className="text-link">Ask us anything <Icon name="arrow" /></a>
+            <a href="#/contact" className="text-link">Ask us anything <Icon name="arrow" /></a>
             <div className="faq-progress" aria-hidden="true">
               {faqs.map((_, index) => <span key={index} className={index <= active ? "on" : ""} />)}
             </div>

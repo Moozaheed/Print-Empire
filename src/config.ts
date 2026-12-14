@@ -10,13 +10,30 @@ export const CONTACT = {
   /** Shown in the footer next to the WhatsApp icon. */
   whatsappDisplay: "+971 56 227 7658",
   /** Phone number used by the Call buttons, in international format, e.g. "+8801712345678". */
-  phone: "+8801000000000",
-  phoneDisplay: "[Phone number]",
+  phone: "+971562277658",
+  phoneDisplay: "+971 56 227 7658",
   email: "info.printempireuae@gmail.com",
   emailDisplay: "info.printempireuae@gmail.com",
-  address: "[Business address]",
-  hours: "[Opening hours]",
+  /** Second address shown on the Contact page. */
+  supportEmail: "support@printempire.ae",
+  address: "128 Print Empire Plaza, Suite 400, Dubai, UAE 10001",
+  /** Opens in Google Maps. Replace with your Google Maps share link for an exact pin. */
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("128 Print Empire Plaza, Suite 400, Dubai, UAE"),
+  /** SAMPLE hours: confirm before going live. Shown on the Contact page and in the footer. */
+  hours: [
+    { days: "Monday – Friday", time: "9:00 AM – 7:00 PM" },
+    { days: "Saturday", time: "10:00 AM – 4:00 PM" },
+    { days: "Sunday", time: "Closed" },
+  ],
 };
+
+/**
+ * Where the Contact page form sends messages.
+ * Leave empty to open the visitor's email app with the message filled in.
+ * To receive messages directly, create a free form endpoint (e.g. Formspree, Getform)
+ * and paste its URL here; the form then POSTs JSON to it.
+ */
+export const CONTACT_FORM_ENDPOINT = "";
 
 /** Company credited in the footer. Opens in a new tab. */
 export const COMPANY = {

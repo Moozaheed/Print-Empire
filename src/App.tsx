@@ -15,11 +15,12 @@ import { SearchDialog } from "./components/SearchDialog";
 import { ServiceHighlights } from "./components/ServiceHighlights";
 import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
 import { sitePhotos } from "./data/catalog";
+import { ContactPage } from "./pages/ContactPage";
 import { ProductPage } from "./pages/ProductPage";
 import { goHome, isProductRoute, parseHash, useHash } from "./lib/router";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
 
-const footerServices = navItems.filter((item) => !["#all-products", "#contact"].includes(item.href));
+const footerServices = navItems.filter((item) => !["#all-products", "#/contact"].includes(item.href));
 const chatLink = whatsappLink("Hi Print Empire, I'd like to talk about a project.");
 
 function App() {
@@ -46,8 +47,8 @@ function App() {
     const previous = previousPage.current;
     previousPage.current = route.page;
     const jump = (top: number) => window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
-    if (route.page === "product") { jump(0); return; }
-    if (previous !== "product") return;
+    if (route.page !== "home") { jump(0); return; }
+    if (previous === "home") return;
     const saved = homeScroll.current;
     if (!forceSection.current && saved && saved.hash === window.location.hash) {
       jump(saved.y);
@@ -110,10 +111,10 @@ function App() {
   return (
     <SiteActionsContext.Provider value={actions}>
     <div ref={appRef} className="app-shell" id="top">
-      <Header key={route.page} />
+      <Header key={route.page} currentHref={route.page === "contact" ? "#/contact" : route.page === "product" ? "#all-products" : undefined} />
 
       <main id="main" tabIndex={-1}>
-        {route.page === "product" ? <ProductPage id={route.id} /> : (
+        {route.page === "product" ? <ProductPage id={route.id} /> : route.page === "contact" ? <ContactPage /> : (
         <>
         <HeroCarousel />
 
@@ -198,7 +199,7 @@ function App() {
             <a href="#quote" onClick={quote({ intent: "artwork" })}>Upload artwork</a>
             <a href="#quote" onClick={quote({ intent: "bulk" })}>Bulk orders</a>
           </nav>
-          <div className="footer-links"><h3>Visit or call</h3><p>{CONTACT.address}</p><p>{CONTACT.hours}</p><a href={phoneLink}>{CONTACT.phoneDisplay}</a></div>
+          <div className="footer-links"><h3>Visit or call</h3><p>{CONTACT.address}</p>{CONTACT.hours.map((line) => <p key={line.days}>{line.days}: {line.time}</p>)}<a href={phoneLink}>{CONTACT.phoneDisplay}</a></div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Print Empire · <a className="footer-credit" href={COMPANY.url} target="_blank" rel="noopener noreferrer" aria-label={`${COMPANY.name} (opens in a new tab)`}>{COMPANY.name}</a></span>
