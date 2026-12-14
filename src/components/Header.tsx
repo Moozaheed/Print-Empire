@@ -1,52 +1,53 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CONTACT_HREF } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
-export const navItems = [
-  { label: "Printing", href: "#printing" },
-  { label: "Signage", href: "#signage" },
-  { label: "Branding", href: "#branding" },
-  { label: "Gifts", href: "#gifts" },
-  { label: "Packaging", href: "#packaging" },
-  { label: "Apparel", href: "#apparel" },
-  { label: "All Products", href: "#all-products" },
-  { label: "Contact", href: "#/contact" },
+/**
+ * Top navigation. Category items open the All Products catalogue filtered to that
+ * category; `category` matches the ids in src/data/catalog.ts.
+ */
+export type NavItem = { key: string; label: string; href: string; category?: string };
+
+export const navItems: NavItem[] = [
+  { key: "printing", label: "Printing", href: "#all-products", category: "printing" },
+  { key: "signage", label: "Signage", href: "#all-products", category: "signage" },
+  { key: "branding", label: "Branding", href: "#all-products", category: "branding" },
+  { key: "gifts", label: "Gifts", href: "#all-products", category: "gifts" },
+  { key: "packaging", label: "Packaging", href: "#all-products", category: "packaging" },
+  { key: "apparel", label: "Apparel", href: "#all-products", category: "apparel" },
+  { key: "all", label: "All Products", href: "#all-products", category: "all" },
+  { key: "contact", label: "Contact", href: "#/contact" },
 ];
 
-/** Highlights the nav item whose section is currently in view. */
-function useActiveSection(hrefs: string[]) {
-  const [active, setActive] = useState("");
-  useEffect(() => {
-    const targets = hrefs.map((href) => document.querySelector(href)).filter((el): el is Element => !!el);
-    const visible = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => visible.set(`#${entry.target.id}`, entry.isIntersecting ? entry.intersectionRatio : 0));
-        let best = "";
-        let bestRatio = 0;
-        visible.forEach((ratio, id) => {
-          if (ratio > bestRatio) { best = id; bestRatio = ratio; }
-        });
-        setActive(best);
-      },
-      { rootMargin: "-80px 0px -45% 0px", threshold: [0, 0.15, 0.35, 0.6] },
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [hrefs.join("|")]);
-  return active;
-}
-
-export function Header({ currentHref }: { currentHref?: string } = {}) {
-  const { openSearch } = useSiteActions();
+/** `activeKey` is the nav item to underline (one at a time), worked out by App from the page and catalogue filter. */
+export function Header({ activeKey }: { activeKey?: string | null } = {}) {
+  const { openSearch, showProducts } = useSiteActions();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const sectionActive = useActiveSection(navItems.map((item) => item.href).filter((href) => !href.startsWith("#/")));
-  const active = currentHref ?? sectionActive;
+
+  // Any navigation (logo, links, back button) closes the mobile menu.
+  useEffect(() => {
+    const close = () => setMenuOpen(false);
+    window.addEventListener("hashchange", close);
+    return () => window.removeEventListener("hashchange", close);
+  }, []);
+
+  const go = (item: NavItem) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setMenuOpen(false);
+    if (!item.category || event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+    event.preventDefault();
+    showProducts({ category: item.category === "all" ? undefined : item.category });
+  };
+  const linkProps = (item: NavItem) => ({
+    href: item.href,
+    onClick: go(item),
+    className: activeKey === item.key ? "is-active" : "",
+    "aria-current": activeKey === item.key ? ("page" as const) : undefined,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -83,7 +84,7 @@ export function Header({ currentHref }: { currentHref?: string } = {}) {
         <Logo />
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className={active === item.href ? "is-active" : ""} aria-current={active === item.href ? "location" : undefined}>
+            <a key={item.key} {...linkProps(item)}>
               {item.label}
             </a>
           ))}
@@ -108,7 +109,7 @@ export function Header({ currentHref }: { currentHref?: string } = {}) {
       </div>
       <nav id="mobile-menu" className={`mobile-menu ${menuOpen ? "is-open" : ""}`} aria-label="Mobile navigation" inert={!menuOpen}>
         {navItems.map((item) => (
-          <a onClick={() => setMenuOpen(false)} key={item.href} href={item.href} className={active === item.href ? "is-active" : ""}>
+          <a key={item.key} {...linkProps(item)}>
             {item.label}<Icon name="arrow" size={17} />
           </a>
         ))}

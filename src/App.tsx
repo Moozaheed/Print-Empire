@@ -14,13 +14,13 @@ import { QuoteDialog } from "./components/QuoteDialog";
 import { SearchDialog } from "./components/SearchDialog";
 import { ServiceHighlights } from "./components/ServiceHighlights";
 import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
-import { sitePhotos } from "./data/catalog";
+import { productById, sitePhotos } from "./data/catalog";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductPage } from "./pages/ProductPage";
 import { goHome, isProductRoute, parseHash, useHash } from "./lib/router";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
 
-const footerServices = navItems.filter((item) => !["#all-products", "#/contact"].includes(item.href));
+const footerServices = navItems.filter((item) => item.category && item.category !== "all");
 const chatLink = whatsappLink("Hi Print Empire, I'd like to talk about a project.");
 
 function App() {
@@ -62,7 +62,24 @@ function App() {
     forceSection.current = false;
   }, [hash]);
 
+  // Navbar highlight follows the catalogue filter while the catalogue is in view,
+  // or right after a nav / filter action that is taking the visitor there.
+  const [catalogInView, setCatalogInView] = useState(false);
+  const [navRequested, setNavRequested] = useState(false);
+  useEffect(() => {
+    if (route.page !== "home") { setCatalogInView(false); return; }
+    const catalog = document.getElementById("all-products");
+    if (!catalog) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setCatalogInView(entry.isIntersecting);
+      if (!entry.isIntersecting) setNavRequested(false);
+    }, { rootMargin: "-80px 0px -35% 0px" });
+    observer.observe(catalog);
+    return () => observer.disconnect();
+  }, [route.page]);
+
   const showProducts = useCallback<SiteActions["showProducts"]>(({ category, query }) => {
+    setNavRequested(true);
     setProductFilter(category ?? "all");
     setProductQuery(query?.trim() ?? "");
     if (isProductRoute()) {
@@ -111,7 +128,14 @@ function App() {
   return (
     <SiteActionsContext.Provider value={actions}>
     <div ref={appRef} className="app-shell" id="top">
-      <Header key={route.page} currentHref={route.page === "contact" ? "#/contact" : route.page === "product" ? "#all-products" : undefined} />
+      <Header
+        key={route.page}
+        activeKey={
+          route.page === "contact" ? "contact"
+            : route.page === "product" ? (productById(route.id)?.categoryId ?? "all")
+            : catalogInView || navRequested ? productFilter : null
+        }
+      />
 
       <main id="main" tabIndex={-1}>
         {route.page === "product" ? <ProductPage id={route.id} /> : route.page === "contact" ? <ContactPage /> : (
@@ -127,7 +151,7 @@ function App() {
         <AllProducts
           filter={productFilter}
           query={productQuery}
-          onFilter={setProductFilter}
+          onFilter={(category) => { setNavRequested(true); setProductFilter(category); }}
           onClearQuery={() => setProductQuery("")}
         />
 
@@ -191,7 +215,7 @@ function App() {
             <a className="footer-contact" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay} (opens in a new tab)`}><Icon name="whatsapp" /> {CONTACT.whatsappDisplay}</a>
             <a className="footer-contact" href={emailLink()}><Icon name="quote" /> {CONTACT.emailDisplay}</a>
           </div>
-          <nav className="footer-links" aria-label="Services"><h3>Services</h3>{footerServices.map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}</nav>
+          <nav className="footer-links" aria-label="Services"><h3>Services</h3>{footerServices.map((item) => <a href={item.href} key={item.key} onClick={(event) => { event.preventDefault(); showProducts({ category: item.category }); }}>{item.label}</a>)}</nav>
           <nav className="footer-links" aria-label="Get started">
             <h3>Get started</h3>
             <a href="#quote" onClick={quote()}>Request a quote</a>
