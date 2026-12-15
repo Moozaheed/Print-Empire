@@ -1,4 +1,4 @@
-import { categories, categoryById } from "../data/catalog";
+import { categoryById } from "../data/catalog";
 import { productHref } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { Icon } from "./Icon";
@@ -21,13 +21,6 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
       <div className="section-inner">
         <div className="heading-row">
           <SectionHeading kicker="All products" title={<span id="all-products-title">Every product, <em>in one place.</em></span>} />
-          <div className="filters" role="group" aria-label="Filter products by category">
-            {[{ id: "all", label: "All" }, ...categories].map((item) => (
-              <button type="button" className={filter === item.id ? "active" : ""} aria-pressed={filter === item.id} onClick={() => onFilter(item.id)} key={item.id}>
-                {item.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {query && (

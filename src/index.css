@@ -2033,3 +2033,7 @@ html.modal-open { overflow: hidden; }
   .all-products-section .all-product-info { padding-top: 10px; }
   .all-products-section .all-product-info strong { font-size: 15px; }
 }
+
+/* All Products: names centred under each image (no category filter row). */
+.all-products-section .all-product-info { align-items: center; text-align: center; }
+.all-products-section .all-product-info strong { overflow-wrap: anywhere; line-height: 1.25; text-wrap: balance; }
