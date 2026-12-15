@@ -2035,3 +2035,30 @@ html.modal-open { overflow: hidden; }
   .footer-links { gap: 0; }
   .footer-services-grid { row-gap: 0; }
 }
+
+/* Phone only (< 640px): a little more room between the hero image and its buttons,
+   and title-only "Quality in Every Solution" cards (centred, no list, no Explore pill).
+   The whole card stays the link, so tapping a card still opens its products. */
+@media (max-width: 639px) {
+  /* The stage follows the card height so the gap above the buttons is the same on every phone. */
+  .arc-stage { height: calc(min(72vw, 310px) + 10px); }
+  .carousel-bottom { margin-top: 58px; }
+
+  .category-copy { inset: auto 10px 12px; text-align: center; }
+  .category-copy h3 { margin: 0; }
+  .category-copy p { display: none; }
+  .category-explore {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    color: transparent;
+    background: transparent;
+    font-size: 0;
+    border-radius: inherit;
+  }
+  .category-explore:hover { color: transparent; background: transparent; }
+  .category-explore-arrow { display: none; }
+  .category-explore::before { inset: 0; }
+}
