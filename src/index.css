@@ -2105,21 +2105,13 @@ html.modal-open { overflow: hidden; }
 }
 
 /* =====================================================================
-   All Products on phones (< 640px): serif heading + fanned "wheel" carousel.
+   All Products on phones (< 640px): centred heading + fanned "wheel" carousel.
    The wheel component only renders on phones; tablet and desktop keep the grid.
    ===================================================================== */
 @media (max-width: 639px) {
   .all-products-section { overflow-x: clip; }
   .all-products-section .heading-row { align-items: center; gap: 0; text-align: center; }
   .all-products-section .section-heading { margin-inline: auto; text-align: center; }
-  .all-products-section .section-heading h2 {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-    font-size: clamp(30px, 8.8vw, 38px);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -.01em;
-  }
-  .all-products-section .section-heading h2 em { font-style: italic; }
 }
 
 .wheel { --cw: min(64vw, 268px); margin-top: 14px; }
@@ -2189,35 +2181,13 @@ html.modal-open { overflow: hidden; }
 .wheel-image img { width: 100%; height: 100%; display: block; object-fit: cover; -webkit-user-drag: none; }
 .wheel-link:focus-visible { outline: 3px solid #ff4f8f; outline-offset: 2px; }
 
-.wheel-heart {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  color: #1b1624;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255,255,255,.9);
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
-  cursor: pointer;
-  transition: transform .2s ease, color .2s ease;
-}
-.wheel-heart svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.wheel-heart.is-liked { color: #e93672; }
-.wheel-heart.is-liked svg { fill: currentColor; }
-.wheel-heart:active { transform: scale(.9); }
-
 .wheel-footer {
   position: absolute;
   left: 18px;
   right: 18px;
   bottom: 18px;
-  min-height: 60px;
-  padding: 9px 9px 9px 14px;
+  min-height: 58px;
+  padding: 8px 8px 8px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2229,9 +2199,7 @@ html.modal-open { overflow: hidden; }
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
-.wheel-text { display: grid; gap: 2px; min-width: 0; }
-.wheel-text strong { display: -webkit-box; overflow: hidden; font-family: "Outfit"; font-size: clamp(14px, 4vw, 15.5px); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-.wheel-text span { color: #d4d4d4; font-size: 12.5px; }
+.wheel-name { flex: 1; min-width: 0; display: -webkit-box; overflow: hidden; font-family: "Outfit"; font-size: clamp(15px, 4.2vw, 17px); font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .wheel-cart {
   width: 42px;
   height: 42px;

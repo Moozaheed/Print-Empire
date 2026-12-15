@@ -1,43 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { Product } from "../data/catalog";
-import { formatNumber, getProductDetails } from "../data/productDetails";
 import { goToProduct, productHref } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { Photo } from "./Photo";
 
 // Mobile-only "wheel" carousel for the All Products section.
 // The active card sits upright in the middle; neighbours fan out along an arc.
-// Prices are the lowest tier already listed in src/data/productDetails.ts.
 
 const VISIBLE = 2; // cards drawn on each side of the active one
 const SWIPE_PX = 40; // drag distance that counts as a swipe
 const LOCK_MS = 280; // ignore repeat taps on the arrows for this long
-
-const WISHLIST_KEY = "pe-wishlist";
-
-function readWishlist(): string[] {
-  try {
-    const raw = window.localStorage.getItem(WISHLIST_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveWishlist(ids: string[]) {
-  try {
-    window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(ids));
-  } catch {
-    /* storage unavailable: keep the in-memory list */
-  }
-}
-
-function startingPrice(id: string) {
-  const details = getProductDetails(id);
-  const first = details?.tiers[0];
-  return first ? `From AED ${formatNumber(first.price)}` : "Price on request";
-}
 
 /** Shortest signed distance from the active index, wrapping around the list. */
 function offsetOf(index: number, active: number, count: number) {
@@ -53,7 +25,6 @@ export function ProductWheel({ items }: { items: Product[] }) {
   const [active, setActive] = useState(0);
   const [drag, setDrag] = useState(0); // live drag in "cards" (fraction of one step)
   const [dragging, setDragging] = useState(false);
-  const [wishlist, setWishlist] = useState<string[]>(readWishlist);
   const stageRef = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ id: number; x: number; y: number; moved: boolean; horizontal: boolean | null } | null>(null);
   const suppressClick = useRef(false);
@@ -124,14 +95,6 @@ export function ProductWheel({ items }: { items: Product[] }) {
     if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
   };
 
-  const toggleWish = (id: string) => {
-    setWishlist((current) => {
-      const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
-      saveWishlist(next);
-      return next;
-    });
-  };
-
   if (!count) return null;
   const current = items[active] ?? items[0];
 
@@ -172,7 +135,6 @@ export function ProductWheel({ items }: { items: Product[] }) {
           const offset = offsetOf(index, active, count);
           const hidden = Math.abs(offset) > VISIBLE;
           const isActive = offset === 0;
-          const liked = wishlist.includes(item.id);
           return (
             <article
               key={item.id}
@@ -193,21 +155,8 @@ export function ProductWheel({ items }: { items: Product[] }) {
                   <Photo src={item.image} alt="" sizes="(max-width: 639px) 70vw, 1px" fallbackPosition={item.position} loading={Math.abs(offset) <= VISIBLE ? "eager" : "lazy"} draggable={false} />
                 </span>
               </a>
-              <button
-                type="button"
-                className={`wheel-heart ${liked ? "is-liked" : ""}`}
-                tabIndex={isActive ? undefined : -1}
-                aria-pressed={liked}
-                aria-label={liked ? `Remove ${item.name} from wishlist` : `Save ${item.name} to wishlist`}
-                onClick={() => toggleWish(item.id)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.3-4.4-9.2-9A5.1 5.1 0 0 1 12 6.6a5.1 5.1 0 0 1 9.2 4.7c-1.9 4.6-9.2 9-9.2 9Z" /></svg>
-              </button>
               <div className="wheel-footer">
-                <span className="wheel-text">
-                  <strong>{item.name}</strong>
-                  <span>{startingPrice(item.id)}</span>
-                </span>
+                <strong className="wheel-name">{item.name}</strong>
                 <button type="button" className="wheel-cart" tabIndex={isActive ? undefined : -1} aria-label={`Get a quote for ${item.name}`} onClick={() => openQuote({ product: item.name })}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.2l1.6-6.3H7" /><circle cx="10" cy="19.6" r="1.3" /><circle cx="17" cy="19.6" r="1.3" /></svg>
                 </button>
