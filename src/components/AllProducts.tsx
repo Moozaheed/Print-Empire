@@ -58,11 +58,7 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
                     <Photo src={item.image} alt="" sizes="(min-width: 900px) 18vw, (min-width: 640px) 31vw, 46vw" fallbackPosition={item.position} loading="lazy" />
                   </span>
                   <span className="all-product-info">
-                    <small>{categoryById(item.categoryId).label}</small>
-                    <span className="all-product-row">
-                      <strong>{item.name}</strong>
-                      <span className="all-product-get" aria-hidden="true">Get <Icon name="chevronRight" size={13} /></span>
-                    </span>
+                    <strong>{item.name}</strong>
                   </span>
                 </a>
               </li>

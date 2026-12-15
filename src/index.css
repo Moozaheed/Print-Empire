@@ -2023,3 +2023,13 @@ html.modal-open { overflow: hidden; }
   .category-copy { inset: auto 24px 80px; }
   .category-copy h3 { margin: 0; line-height: 1.2; }
 }
+
+/* All Products cards: image and product name only (no category label or Get pill). */
+.all-products-section .all-product-info { padding-top: 14px; gap: 0; }
+.all-products-section .all-product-info strong { line-height: 1.25; overflow-wrap: anywhere; transition: color .2s ease; }
+.all-products-section .all-product-card:hover .all-product-info strong,
+.all-products-section .all-product-card:focus-visible .all-product-info strong { color: #ff7aa8; }
+@media (max-width: 639px) {
+  .all-products-section .all-product-info { padding-top: 10px; }
+  .all-products-section .all-product-info strong { font-size: 15px; }
+}
