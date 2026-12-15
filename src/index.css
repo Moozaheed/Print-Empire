@@ -9,7 +9,7 @@
   --line: #dedbd6;
   --ink-soft: #5c5b58;
   --whatsapp: #25d366;
-  --bottom-bar: 68px;
+  --bottom-bar: 60px;
 }
 
 @layer base {
@@ -977,16 +977,46 @@ footer { padding: 75px 6vw 100px; color: white; background: var(--black); border
   z-index: 60;
   inset: auto 0 0;
   height: calc(var(--bottom-bar) + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
+  padding: 0 8px env(safe-area-inset-bottom);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  background: rgba(255,255,255,.97);
-  border-top: 1px solid #ddd;
-  box-shadow: 0 -5px 25px rgba(5,5,3,.08);
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255,255,255,.1);
+  background: rgba(20,17,26,.95);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.25);
 }
-.mobile-bottom-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 600; }
-.mobile-bottom-bar svg { width: 19px; height: 19px; }
-.mobile-bottom-bar .wa-action { color: white; background: #1f9d55; }
+.mobile-bottom-bar a {
+  position: relative;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #a3a3a3;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-bottom-bar svg { width: 21px; height: 21px; }
+/* Small pink line above the active tab. */
+.mobile-bottom-bar a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: #f472b6;
+  transform: translateX(-50%) scaleX(0);
+  transition: transform .25s ease;
+}
+.mobile-bottom-bar a.is-active { color: #f472b6; }
+.mobile-bottom-bar a.is-active::before { transform: translateX(-50%) scaleX(1); }
+.mobile-bottom-bar a:focus-visible { outline: 2px solid #f472b6; outline-offset: -4px; border-radius: 10px; }
 
 /* ---------- Floating WhatsApp button ---------- */
 
@@ -1115,7 +1145,8 @@ footer { padding: 75px 6vw 100px; color: white; background: var(--black); border
 
 /* Phones and tablets: room for the bottom bar, bigger tap targets. */
 @media (max-width: 899px) {
-  body { padding-bottom: var(--bottom-bar); }
+  /* Keep the last content clear of the fixed bar (bar + breathing room + iPhone home indicator). */
+  body { padding-bottom: calc(var(--bottom-bar) + 16px + env(safe-area-inset-bottom)); }
   .filters button { min-height: 44px; padding-inline: 16px; font-size: 12px; }
   .footer-links a { min-height: 44px; display: flex; align-items: center; }
   .footer-links { gap: 4px; }
@@ -1333,8 +1364,10 @@ html.modal-open { overflow: hidden; }
 .back-to-top { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: rgba(255,255,255,.6); transition: color .2s ease; }
 .back-to-top:hover { color: white; }
 .footer-links a, .footer-contact { transition: color .2s ease; }
-.mobile-bottom-bar a { transition: color .2s ease, background .2s ease; }
-.mobile-bottom-bar a:active { background: rgba(255,255,255,.08); }
+.mobile-bottom-bar a { transition: color .2s ease; }
+.mobile-bottom-bar a:hover { color: #e5e5e5; }
+.mobile-bottom-bar a.is-active:hover { color: #f472b6; }
+.mobile-bottom-bar a:active { color: #e5e5e5; }
 
 @media (min-width: 640px) {
   .modal { align-items: center; padding: 32px; }
@@ -1370,7 +1403,6 @@ html.modal-open { overflow: hidden; }
 .bulk-panel .eyebrow { color: #be1e55; }
 .product-info span { color: #6b6b6b; }
 .footer-bottom { color: rgba(255,255,255,.55); }
-.mobile-bottom-bar .wa-action { background: #167f43; }
 /* Bigger hit areas without moving anything visually. */
 .desktop-nav a { padding-block: 12px; }
 .desktop-nav a::after { bottom: 4px; }

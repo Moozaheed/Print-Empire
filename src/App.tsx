@@ -125,6 +125,12 @@ function App() {
 
   const quote = (request?: QuoteRequest) => quoteClick(actions.openQuote, request);
 
+  // Which bottom-bar tab to highlight on phones and tablets.
+  const bottomActive = quoteRequest ? "quote"
+    : route.page === "product" || (route.page === "home" && catalogInView) ? "products"
+    : route.page === "home" ? "home"
+    : null;
+
   return (
     <SiteActionsContext.Provider value={actions}>
     <div ref={appRef} className="app-shell" id="top">
@@ -243,22 +249,22 @@ function App() {
 
       <nav className="mobile-bottom-bar" aria-label="Quick actions">
         {([
-          ["#top", "home", "Home", (event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }],
-          ["#all-products", "package", "Products", (event) => { event.preventDefault(); showProducts({}); }],
-          [chatLink, "whatsapp", "WhatsApp"],
-          [phoneLink, "phone", "Call"],
-          ["#quote", "quote", "Quote", quote()],
-        ] as [string, IconName, string, ((event: React.MouseEvent<HTMLAnchorElement>) => void)?][]).map(([href, icon, label, onClick]) => (
-          <a
-            href={href}
-            key={label}
-            onClick={onClick}
-            className={icon === "whatsapp" ? "wa-action" : ""}
-            {...(icon === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            <Icon name={icon} /><span>{label}</span>
-          </a>
-        ))}
+          ["home", "#top", "home", "Home", (event) => {
+            event.preventDefault();
+            if (route.page !== "home") goHome();
+            else window.scrollTo({ top: 0, behavior: "smooth" });
+          }],
+          ["products", "#all-products", "package", "Products", (event) => { event.preventDefault(); showProducts({}); }],
+          ["call", phoneLink, "phone", "Call"],
+          ["quote", "#quote", "quote", "Quote", quote()],
+        ] as [string, string, IconName, string, ((event: React.MouseEvent<HTMLAnchorElement>) => void)?][]).map(([key, href, icon, label, onClick]) => {
+          const isActive = bottomActive === key;
+          return (
+            <a href={href} key={key} onClick={onClick} className={isActive ? "is-active" : ""} aria-current={isActive ? "page" : undefined}>
+              <Icon name={icon} /><span>{label}</span>
+            </a>
+          );
+        })}
       </nav>
 
       <FloatingWhatsApp />
