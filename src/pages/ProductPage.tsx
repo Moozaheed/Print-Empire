@@ -55,7 +55,6 @@ function ProductView({ details }: { details: ProductDetails }) {
           <Gallery views={details.gallery} />
 
           <div className="pd-info">
-            <span className="pd-tag">{details.tag}</span>
             <h1 id="pd-title" ref={headingRef} tabIndex={-1}>{details.title}</h1>
             <p className="pd-description">{details.description}</p>
 
