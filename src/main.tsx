@@ -7,6 +7,8 @@ import "@fontsource/outfit/latin-400.css";
 import "@fontsource/outfit/latin-500.css";
 import "@fontsource/outfit/latin-600.css";
 import "@fontsource/outfit/latin-700.css";
+import "@fontsource/playfair-display/latin-500.css";
+import "@fontsource/playfair-display/latin-500-italic.css";
 import App from "./App";
 import "./index.css";
 

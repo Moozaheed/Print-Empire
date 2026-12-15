@@ -1,8 +1,10 @@
 import { categoryById } from "../data/catalog";
 import { productHref } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
+import { PHONE_QUERY, useMediaQuery } from "../lib/useMediaQuery";
 import { Icon } from "./Icon";
 import { Photo } from "./Photo";
+import { ProductWheel } from "./ProductWheel";
 import { searchProducts } from "./SearchDialog";
 import { SectionHeading } from "./SectionHeading";
 
@@ -13,6 +15,7 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
   onClearQuery: () => void;
 }) {
   const { openQuote } = useSiteActions();
+  const isPhone = useMediaQuery(PHONE_QUERY);
   const visible = searchProducts(query).filter((item) => filter === "all" || item.categoryId === filter);
   const filterLabel = filter === "all" ? "" : categoryById(filter)?.label;
 
@@ -42,6 +45,8 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
               <button type="button" className="button button-pink button-small" onClick={() => openQuote({ product: "Something else", details: `Looking for: ${query}` })}>Ask us about it <Icon name="arrow" size={16} /></button>
             </div>
           </div>
+        ) : isPhone ? (
+          <ProductWheel items={visible} />
         ) : (
           <ul className="all-product-grid">
             {visible.map((item) => (

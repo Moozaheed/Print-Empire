@@ -2061,3 +2061,170 @@ html.modal-open { overflow: hidden; }
   .category-explore-arrow { display: none; }
   .category-explore::before { inset: 0; }
 }
+
+/* =====================================================================
+   All Products on phones (< 640px): serif heading + fanned "wheel" carousel.
+   The wheel component only renders on phones; tablet and desktop keep the grid.
+   ===================================================================== */
+@media (max-width: 639px) {
+  .all-products-section { overflow-x: clip; }
+  .all-products-section .heading-row { align-items: center; gap: 0; text-align: center; }
+  .all-products-section .section-heading { margin-inline: auto; text-align: center; }
+  .all-products-section .section-heading h2 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 8.8vw, 38px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+  }
+  .all-products-section .section-heading h2 em { font-style: italic; }
+}
+
+.wheel { --cw: min(64vw, 268px); margin-top: 14px; }
+
+.wheel-dots { max-width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; }
+.wheel-dot { position: relative; width: 12px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.wheel-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.28);
+  transform: translate(-50%, -50%);
+  transition: width .3s ease, background .3s ease;
+}
+.wheel-dot.is-active { width: 22px; }
+.wheel-dot.is-active::before { width: 16px; background: #ff4f8f; }
+.wheel-dot:focus-visible { outline: 2px solid #ff4f8f; outline-offset: -4px; border-radius: 8px; }
+
+.wheel-stage {
+  position: relative;
+  height: calc(var(--cw) * 4 / 3 + 64px);
+  /* Full-bleed so side cards run off the screen edge instead of a hard cut. */
+  width: 100vw;
+  margin: 10px calc(50% - 50vw) 0;
+  overflow-x: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.wheel-stage:focus-visible { box-shadow: inset 0 0 0 2px rgba(255,79,143,.6); border-radius: 18px; }
+
+.wheel-card {
+  --o: 0;
+  --abs: 0;
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: var(--cw);
+  height: calc(var(--cw) * 4 / 3);
+  padding: 10px;
+  border-radius: 24px;
+  background: #f6f3ee;
+  box-shadow: 0 18px 40px rgba(0,0,0,.38);
+  transform-origin: 50% 115%;
+  transform:
+    translateX(-50%)
+    translateX(calc(var(--o) * var(--cw) * .6))
+    translateY(calc(var(--abs) * 16px + var(--abs) * var(--abs) * 5px - 8px))
+    rotate(calc(var(--o) * 6deg))
+    scale(calc(1.03 - var(--abs) * .09));
+  filter: brightness(calc(1 - var(--abs) * .12));
+  transition: transform .55s cubic-bezier(.22, .8, .24, 1), opacity .35s ease, filter .35s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wheel-card.is-active { cursor: default; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+.wheel-card.is-hidden { opacity: 0; pointer-events: none; }
+.wheel-stage.is-dragging .wheel-card { transition: none; }
+
+.wheel-link { display: block; height: 100%; border-radius: 16px; overflow: hidden; -webkit-touch-callout: none; }
+.wheel-image { display: block; width: 100%; height: 100%; background: #e8e3dc; }
+.wheel-image img { width: 100%; height: 100%; display: block; object-fit: cover; -webkit-user-drag: none; }
+.wheel-link:focus-visible { outline: 3px solid #ff4f8f; outline-offset: 2px; }
+
+.wheel-heart {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #1b1624;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  cursor: pointer;
+  transition: transform .2s ease, color .2s ease;
+}
+.wheel-heart svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.wheel-heart.is-liked { color: #e93672; }
+.wheel-heart.is-liked svg { fill: currentColor; }
+.wheel-heart:active { transform: scale(.9); }
+
+.wheel-footer {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  min-height: 60px;
+  padding: 9px 9px 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: white;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px;
+  background: rgba(18,14,24,.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.wheel-text { display: grid; gap: 2px; min-width: 0; }
+.wheel-text strong { display: -webkit-box; overflow: hidden; font-family: "Outfit"; font-size: clamp(14px, 4vw, 15.5px); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.wheel-text span { color: #d4d4d4; font-size: 12.5px; }
+.wheel-cart {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #14111a;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.wheel-cart svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wheel-cart:active { color: white; background: #e93672; transform: scale(.94); }
+
+.wheel-controls { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.wheel-arrow {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: white;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: rgba(255,255,255,.05);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .15s ease;
+}
+.wheel-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wheel-arrow:active { transform: scale(.93); border-color: rgba(255,79,143,.7); background: rgba(255,79,143,.15); }
+.wheel-count { min-width: 64px; color: #a3a3a3; font-size: 13px; font-variant-numeric: tabular-nums; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-card, .wheel-dot::before { transition: none; }
+}
