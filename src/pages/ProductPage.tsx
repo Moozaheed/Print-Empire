@@ -6,6 +6,7 @@ import { categoryLabel, getProductDetails, relatedProducts, type GalleryView, ty
 import { reviewsFor } from "../data/reviews";
 import { goHome, productHref } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
+import { useMediaQuery } from "../lib/useMediaQuery";
 
 export function ProductPage({ id }: { id: string }) {
   const details = useMemo(() => getProductDetails(id), [id]);
@@ -34,6 +35,7 @@ function ProductView({ details }: { details: ProductDetails }) {
     return () => { document.title = "Print Empire | Design, Print and Branding"; };
   }, [details.title]);
 
+  const isDesktop = useMediaQuery("(min-width: 900px)");
   const whatsappMessage = `Hi Print Empire, I'd like a quote for ${details.title}.`;
 
   return (
@@ -57,7 +59,10 @@ function ProductView({ details }: { details: ProductDetails }) {
             <h1 id="pd-title" ref={headingRef} tabIndex={-1}>{details.title}</h1>
             <p className="pd-description">{details.description}</p>
 
-            <div className="pd-ctas">
+            {/* Desktop: dropdowns sit in this column with the two buttons side by side below them.
+                Phones and tablets: buttons first, dropdowns further down the page. */}
+            {isDesktop && <InfoAccordion details={details} />}
+            <div className={`pd-ctas ${isDesktop ? "pd-ctas-row" : ""}`}>
               <a className="button pd-whatsapp" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">
                 <Icon name="whatsapp" size={22} /> Instant Quote on WhatsApp
               </a>
@@ -71,7 +76,7 @@ function ProductView({ details }: { details: ProductDetails }) {
 
       <div className="pd-lower">
         <div className="pd-inner">
-          <InfoAccordion details={details} />
+          {!isDesktop && <InfoAccordion details={details} />}
 
           <section className="pd-related" aria-labelledby="pd-related-title">
             <h2 id="pd-related-title">You may also like</h2>

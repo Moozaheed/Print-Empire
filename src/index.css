@@ -1599,8 +1599,18 @@ html.modal-open { overflow: hidden; }
   .pd-related-grid { grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
   .pd-product { padding-bottom: 0; }
   .pd-lower { margin-top: 96px; padding: 72px 5vw 110px; }
-  .pd-specs { grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .pd-specs div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+  /* Right column: title, description, dropdowns, then the two buttons in one row. */
+  .pd-info .pd-accordion { margin-top: 26px; gap: 10px; }
+  .pd-info .pd-acc-heading button { min-height: 64px; padding: 14px 18px; }
+  .pd-info .pd-acc-title { font-size: 17px; }
+  .pd-info .pd-acc-item.is-open .pd-acc-body { padding: 0 18px 18px; }
+  .pd-ctas-row { margin-top: 18px; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pd-ctas-row .button { min-height: 56px; padding-inline: 14px; font-size: clamp(13px, 1.05vw, 15px); gap: 8px; }
+  .pd-lower .pd-related { margin-top: 0; }
+}
+@media (min-width: 1280px) {
+  .pd-info .pd-specs { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .pd-info .pd-specs div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 }
 @media (pointer: coarse) {
   .pd-breadcrumb a { min-height: 44px; }
