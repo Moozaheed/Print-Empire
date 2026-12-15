@@ -2015,3 +2015,11 @@ html.modal-open { overflow: hidden; }
   .past-work-section .pw-collage .masonry-caption { padding: 34px 10px 12px; font-size: 14px; }
   .pw-slot-hero .masonry-caption { font-size: 19px; padding-bottom: 16px; }
 }
+
+/* "Quality in Every Solution": desktop cards show the title only (no service list).
+   Phone and tablet layouts are unchanged. */
+@media (min-width: 1024px) {
+  .category-copy p { display: none; }
+  .category-copy { inset: auto 24px 80px; }
+  .category-copy h3 { margin: 0; line-height: 1.2; }
+}
