@@ -61,14 +61,9 @@ function ProductView({ details }: { details: ProductDetails }) {
               <a className="button pd-whatsapp" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">
                 <Icon name="whatsapp" size={22} /> Instant Quote on WhatsApp
               </a>
-              <div className="pd-cta-row">
-                <button type="button" className="button pd-gradient" onClick={() => openQuote({ product: product.name, details: details.title })}>
-                  Customize &amp; Get Quote <Icon name="arrow" />
-                </button>
-                <button type="button" className="button pd-outline" onClick={() => openQuote({ product: product.name, intent: "artwork", details: details.title })}>
-                  <Icon name="upload" /> Upload Artwork / Design Template
-                </button>
-              </div>
+              <button type="button" className="button pd-gradient" onClick={() => openQuote({ product: product.name, details: details.title })}>
+                Customize &amp; Get Quote <Icon name="arrow" />
+              </button>
             </div>
           </div>
         </div>
@@ -150,7 +145,7 @@ const paymentFaq = {
 
 /** Product Specifications, Review, and FAQs & Delivery as rows that open and close independently. */
 function InfoAccordion({ details }: { details: ProductDetails }) {
-  const [open, setOpen] = useState<Record<PanelId, boolean>>({ specs: true, review: false, faqs: false });
+  const [open, setOpen] = useState<Record<PanelId, boolean>>({ specs: true, review: true, faqs: true });
   const baseId = useId();
   const reviews = reviewsFor(details.product.id);
   const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;
@@ -225,7 +220,9 @@ function InfoAccordion({ details }: { details: ProductDetails }) {
                 onClick={() => setOpen((current) => ({ ...current, [row.id]: !current[row.id] }))}
               >
                 <span className="pd-acc-title">{row.title}<small>{row.meta}</small></span>
-                <span className="pd-acc-icon" aria-hidden="true" />
+                <span className="pd-acc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
               </button>
             </h2>
             <div className="pd-acc-panel" id={`${baseId}-${row.id}-panel`} role="region" aria-labelledby={`${baseId}-${row.id}-button`} inert={!isOpen}>

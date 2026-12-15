@@ -1465,12 +1465,11 @@ html.modal-open { overflow: hidden; }
 .pd-ctas { margin-top: 20px; display: grid; gap: 10px; }
 .pd-whatsapp { width: 100%; min-height: 58px; font-size: 15px; color: white; background: #167f43; border-color: transparent; box-shadow: 0 10px 30px rgba(31,157,85,.3); }
 .pd-whatsapp:hover { background: #126d39; box-shadow: 0 14px 34px rgba(31,157,85,.4); }
-.pd-cta-row { display: grid; gap: 10px; }
 .pd-gradient { color: white; border-color: transparent; background: linear-gradient(90deg, #d92d67, #6b34a3); box-shadow: 0 10px 28px rgba(233,54,114,.3); }
 .pd-gradient:hover { box-shadow: 0 14px 34px rgba(233,54,114,.45), 0 0 24px rgba(94,45,145,.4); }
 .pd-outline { color: white; border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.03); }
 .pd-outline:hover { border-color: rgba(255,79,143,.65); background: rgba(255,255,255,.06); }
-.pd-ctas .button { justify-content: center; text-align: center; }
+.pd-ctas .button { width: 100%; min-height: 58px; justify-content: center; font-size: 15px; text-align: center; }
 
 /* ---------- Lower half: calm studio surfaces ---------- */
 .pd-product { padding-bottom: 0; }
@@ -1507,11 +1506,11 @@ html.modal-open { overflow: hidden; }
 .pd-acc-heading button:focus-visible { outline: 2px solid #ff4f8f; outline-offset: 2px; }
 .pd-acc-title { display: grid; gap: 4px; min-width: 0; font-family: "Outfit"; font-size: 19px; font-weight: 500; letter-spacing: -.01em; transition: color .2s ease; }
 .pd-acc-title small { color: #a3a3a3; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0; }
-.pd-acc-icon { position: relative; width: 34px; height: 34px; flex-shrink: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; transition: border-color .2s ease, background .2s ease; }
-.pd-acc-icon::before, .pd-acc-icon::after { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 1.6px; border-radius: 2px; background: #e5e5e5; transform: translate(-50%, -50%); }
-.pd-acc-icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s ease; }
-.pd-acc-item.is-open .pd-acc-icon { border-color: rgba(255,79,143,.55); background: rgba(255,79,143,.1); }
-.pd-acc-item.is-open .pd-acc-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.pd-acc-icon { width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; color: #a3a3a3; transition: color .2s ease; }
+.pd-acc-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(0deg); transition: transform .3s cubic-bezier(.22, .8, .24, 1); }
+.pd-acc-heading button:hover .pd-acc-icon { color: #e5e5e5; }
+.pd-acc-item.is-open .pd-acc-icon { color: #ff4f8f; }
+.pd-acc-item.is-open .pd-acc-icon svg { transform: rotate(180deg); }
 .pd-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
 .pd-acc-item.is-open .pd-acc-panel { grid-template-rows: 1fr; }
 .pd-acc-body { min-height: 0; overflow: hidden; }
@@ -1557,9 +1556,6 @@ html.modal-open { overflow: hidden; }
 .pd-missing h1 { margin: 0; font-family: "Outfit"; font-size: 36px; font-weight: 500; }
 .pd-missing p { margin: 0 0 10px; color: rgba(255,255,255,.7); }
 
-@media (min-width: 640px) {
-  .pd-cta-row { grid-template-columns: 1fr 1fr; }
-}
 @media (min-width: 900px) {
   .pd-page { padding: 110px 5vw 110px; }
   .pd-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(36px, 4.5vw, 72px); align-items: start; }
@@ -1575,7 +1571,7 @@ html.modal-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pd-page, .pd-main-image img { animation: none; }
-  .pd-acc-panel, .pd-acc-icon::after, .pd-page .all-product-card .all-product-visual { transition: none; }
+  .pd-acc-panel, .pd-acc-icon svg, .pd-page .all-product-card .all-product-visual { transition: none; }
 }
 
 /* =====================================================================
