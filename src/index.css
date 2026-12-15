@@ -1986,8 +1986,52 @@ html.modal-open { overflow: hidden; }
    Phone and tablet layouts are unchanged. */
 @media (min-width: 1024px) {
   .category-copy p { display: none; }
-  .category-copy { inset: auto 24px 80px; }
-  .category-copy h3 { margin: 0; line-height: 1.2; }
+}
+
+/* Desktop: one glass bar along the bottom of each card, name left and Explore right.
+   Below 1024px the bar wrapper is ignored, so the tablet and phone layouts are unchanged. */
+.category-bar { display: contents; }
+@media (min-width: 1024px) {
+  .category-bar {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 20px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    background: rgba(12,10,14,.5);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .category-card:hover .category-bar { border-color: rgba(255,79,143,.55); background: rgba(12,10,14,.62); }
+  .category-bar .category-copy { position: static; inset: auto; min-width: 0; }
+  .category-bar .category-copy h3 { margin: 0; font-size: 21px; line-height: 1.15; overflow-wrap: anywhere; }
+  .category-bar .category-explore {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    flex-shrink: 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 18px;
+    gap: 6px;
+    transform: none;
+  }
+  .category-bar .category-explore-arrow { display: inline; transition: transform .2s ease; }
+  .category-card:hover .category-explore { color: white; background: var(--pink); }
+  .category-card:hover .category-explore-arrow { transform: translateX(3px); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .category-bar { left: 12px; right: 12px; bottom: 12px; padding-left: 16px; gap: 8px; }
+  .category-bar .category-copy h3 { font-size: 17px; }
+  .category-bar .category-explore { padding: 0 14px; font-size: 13px; }
 }
 
 /* All Products cards: image and product name only (no category label or Get pill). */

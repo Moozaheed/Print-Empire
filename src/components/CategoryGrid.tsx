@@ -15,6 +15,8 @@ export function CategoryGrid({ onExplore }: { onExplore: (categoryId: string) =>
               <article className="category-card reveal" id={anchoredOnCard.has(category.id) ? category.id : undefined} key={category.id} style={{ transitionDelay: `${index * 60}ms` }}>
                 <Photo src={category.image} sizes="(min-width: 900px) 30vw, (min-width: 640px) 46vw, 92vw" fallbackPosition={category.position} loading="lazy" />
                 <span className="category-shade" />
+                {/* Desktop shows name + Explore in one bar; smaller screens lay the two out separately. */}
+                <div className="category-bar">
                 <div className="category-copy">
                   <h3>{category.label}</h3>
                   <p>{category.description}</p>
@@ -22,6 +24,7 @@ export function CategoryGrid({ onExplore }: { onExplore: (categoryId: string) =>
                 <a className="category-explore" href="#all-products" onClick={(event) => { event.preventDefault(); onExplore(category.id); }} aria-label={`Explore ${category.label}`}>
                   Explore<span className="category-explore-arrow" aria-hidden="true"> →</span>
                 </a>
+                </div>
               </article>
             );
           })}
