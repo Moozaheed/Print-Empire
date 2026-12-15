@@ -12,6 +12,8 @@ export type Category = {
   label: string;
   headline: string;
   accent: string;
+  /** Short line shown under the title on the "Quality in Every Solution" cards. */
+  description: string;
   image: string;
   position: string;
 };
@@ -25,12 +27,12 @@ export type Product = {
 };
 
 export const categories: Category[] = [
-  { id: "printing", label: "Printing", headline: "Print that builds", accent: "your empire", image: photo("business-cards"), position: "11%" },
-  { id: "signage", label: "Signage", headline: "Signs people", accent: "can't miss", image: photo("cat-signage"), position: "43%" },
-  { id: "branding", label: "Branding", headline: "Brands that move", accent: "with you", image: photo("vehicle-graphics"), position: "51%" },
-  { id: "gifts", label: "Corporate Gifts", headline: "Gifts they", accent: "will keep", image: photo("gift-kits"), position: "73%" },
-  { id: "packaging", label: "Packaging", headline: "Packaging worth", accent: "keeping", image: photo("cat-packaging"), position: "88%" },
-  { id: "apparel", label: "Apparel", headline: "Wear your brand", accent: "proudly", image: photo("cat-apparel"), position: "96%" },
+  { id: "printing", description: "Crisp, full-colour print for cards, flyers, brochures and stickers.", label: "Printing", headline: "Print that builds", accent: "your empire", image: photo("business-cards"), position: "11%" },
+  { id: "signage", description: "Neon, 3D and illuminated signs that make your business stand out.", label: "Signage", headline: "Signs people", accent: "can't miss", image: photo("cat-signage"), position: "43%" },
+  { id: "branding", description: "Vehicle, wall and window graphics that carry your brand everywhere.", label: "Branding", headline: "Brands that move", accent: "with you", image: photo("vehicle-graphics"), position: "51%" },
+  { id: "gifts", description: "Branded gift kits, drinkware and engraving your clients will keep.", label: "Corporate Gifts", headline: "Gifts they", accent: "will keep", image: photo("gift-kits"), position: "73%" },
+  { id: "packaging", description: "Custom boxes, bags and labels that turn every unboxing into a moment.", label: "Packaging", headline: "Packaging worth", accent: "keeping", image: photo("cat-packaging"), position: "88%" },
+  { id: "apparel", description: "Branded tees, caps and uniforms that put your team on show.", label: "Apparel", headline: "Wear your brand", accent: "proudly", image: photo("cat-apparel"), position: "96%" },
 ];
 
 const p = (id: string, name: string, categoryId: string, image: string, position: string): Product => ({

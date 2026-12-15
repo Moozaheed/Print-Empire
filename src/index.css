@@ -567,7 +567,7 @@ h1 em, h2 em { color: var(--pink); font-style: normal; }
 }
 .category-copy { position: absolute; inset: auto 24px 84px; color: white; }
 .category-copy h3 { margin: 0 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
-.category-copy p { margin: 0; color: rgba(255,255,255,.75); font-size: 13px; line-height: 1.5; }
+.category-copy p { margin: 0; color: rgba(255,255,255,.75); font-size: 13px; line-height: 1.5; text-wrap: balance; }
 .category-explore {
   position: absolute;
   left: 50%;
