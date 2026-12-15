@@ -215,7 +215,18 @@ function App() {
             <a className="footer-contact" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay} (opens in a new tab)`}><Icon name="whatsapp" /> {CONTACT.whatsappDisplay}</a>
             <a className="footer-contact" href={emailLink()}><Icon name="quote" /> {CONTACT.emailDisplay}</a>
           </div>
-          <nav className="footer-links" aria-label="Services"><h3>Services</h3>{footerServices.map((item) => <a href={item.href} key={item.key} onClick={(event) => { event.preventDefault(); showProducts({ category: item.category }); }}>{item.label}</a>)}</nav>
+          <div className="footer-links footer-visit">
+            <h3>Visit or call</h3>
+            <p>{CONTACT.address}</p>
+            {CONTACT.hours.slice(0, 1).map((line) => <p key={line.days}>{line.days}: {line.time}</p>)}
+            <a href={phoneLink}>{CONTACT.phoneDisplay}</a>
+          </div>
+          <nav className="footer-links footer-services" aria-label="Services">
+            <h3>Services</h3>
+            <div className="footer-services-grid">
+              {footerServices.map((item) => <a href={item.href} key={item.key} onClick={(event) => { event.preventDefault(); showProducts({ category: item.category }); }}>{item.label}</a>)}
+            </div>
+          </nav>
           <nav className="footer-links" aria-label="Get started">
             <h3>Get started</h3>
             <a href="#quote" onClick={quote()}>Request a quote</a>
@@ -223,11 +234,9 @@ function App() {
             <a href="#quote" onClick={quote({ intent: "artwork" })}>Upload artwork</a>
             <a href="#quote" onClick={quote({ intent: "bulk" })}>Bulk orders</a>
           </nav>
-          <div className="footer-links"><h3>Visit or call</h3><p>{CONTACT.address}</p>{CONTACT.hours.map((line) => <p key={line.days}>{line.days}: {line.time}</p>)}<a href={phoneLink}>{CONTACT.phoneDisplay}</a></div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Print Empire · <a className="footer-credit" href={COMPANY.url} target="_blank" rel="noopener noreferrer" aria-label={`${COMPANY.name} (opens in a new tab)`}>{COMPANY.name}</a></span>
-          <span>Design • Print • Branding</span>
           <a href="#top" className="back-to-top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <Icon name="chevronRight" size={14} /></a>
         </div>
       </footer>
