@@ -1834,25 +1834,6 @@ html.modal-open { overflow: hidden; }
 /* ---------- Our past work: scatter-cluster reveal ---------- */
 .past-work-section { overflow-x: clip; }
 .past-work-section .heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-direction: row; }
-.scatter-replay {
-  flex-shrink: 0;
-  min-height: 40px;
-  padding: 0 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--black);
-  border: 1px solid #d8d2cb;
-  border-radius: 999px;
-  background: white;
-  font-size: 13px;
-  font-weight: 500;
-  transition: border-color .2s ease, color .2s ease, opacity .2s ease;
-}
-.scatter-replay svg { color: var(--pink); transition: transform .4s ease; }
-.scatter-replay:hover { color: var(--pink); border-color: var(--pink); }
-.scatter-replay:hover svg { transform: rotate(90deg); }
-.scatter-replay:disabled { opacity: .45; cursor: default; }
 
 .scatter { position: relative; }
 .scatter .masonry-item {
@@ -1872,12 +1853,8 @@ html.modal-open { overflow: hidden; }
 /* Stronger shade so white tags and titles stay crisp on bright photos. */
 .past-work-section .masonry-caption { padding-top: 56px; background: linear-gradient(transparent, rgba(5,5,3,.55) 40%, rgba(5,5,3,.88)); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
 .past-work-section .masonry-caption small { color: rgba(255,255,255,.88); }
-@media (max-width: 639px) {
-  .scatter-replay { min-height: 36px; padding: 0 12px; font-size: 12px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .scatter .masonry-item, .scatter.is-clustered .masonry-item { transform: none; transition: none; }
-  .scatter-replay { display: none; }
 }
 
 /* ---------- Our past work: compact showcase grid ----------
@@ -1916,104 +1893,93 @@ html.modal-open { overflow: hidden; }
   .past-work-section .masonry-caption { font-size: 16px; }
 }
 
-/* ---------- Our past work: staggered folder-tab collage ----------
-   Desktop (1024px+), five columns:  [a over b] [c tall] [hero + action row] [e tall] [f over g]
-   Tablet: hero across the top, four columns below. Phones: hero on top, 2-column bento below. */
+/* ---------- Our past work: justified-row gallery ----------
+   Every frame keeps its photo's natural shape (--ar = width / height), and each row
+   shares one height, so photos are shown whole: no cropping, no stretching.
+   Desktop (1024px+):  [a] [hero] [c]  /  [b] [d] [e] [f]
+   Tablet and phone:   [hero]  /  [a] [c]  /  [b] [d]  /  [e] [f]                    */
 .pw-header { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .pw-header .section-heading { max-width: 720px; margin-inline: auto; }
 .pw-header .section-heading p { max-width: 520px; margin: 10px auto 0; font-size: 14px; }
 
 .past-work-section .pw-collage {
-  max-width: 1240px;
-  margin: 22px auto 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas:
-    "hero hero"
-    "a    c"
-    "b    c"
-    "f    e"
-    "g    e";
-  grid-template-rows: auto 112px 92px 112px 92px;
-  gap: 8px;
-}
-.past-work-section .pw-collage .masonry-item { height: auto; min-height: 0; }
-.past-work-section .pw-collage .masonry-open { height: 100%; border-radius: 16px; }
-.pw-slot-a { grid-area: a; } .pw-slot-b { grid-area: b; } .pw-slot-c { grid-area: c; }
-.pw-slot-hero { grid-area: hero; display: flex; flex-direction: column; gap: 8px; }
-.pw-slot-e { grid-area: e; } .pw-slot-f { grid-area: f; } .pw-slot-g { grid-area: g; }
-.past-work-section .pw-collage .pw-slot-hero .masonry-open { height: 178px; flex: none; }
-
-.past-work-section .pw-collage .masonry-caption { align-items: center; text-align: center; }
-.pw-slot-hero .play-badge { width: 52px; height: 52px; }
-.pw-slot-hero .play-badge svg { width: 22px; height: 22px; }
-/* Folder frames: keep the caption clear of the tab and the image filling the silhouette. */
-[data-folder] .masonry-open { border-radius: 0; }
-
-.pw-action {
-  min-height: 40px;
-  padding: 4px 6px 4px 14px;
+  max-width: 1280px;
+  margin: 24px auto 0;
+  padding: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border: 1px solid #e3ded8;
-  border-radius: 999px;
-  background: white;
-  font-size: 12px;
-  color: var(--ink-soft);
+  flex-wrap: wrap;
+  --pw-gap: 10px;
+  column-gap: var(--pw-gap);
+  row-gap: 0;
+  columns: auto;
 }
-.pw-action strong { color: var(--black); font-family: "Outfit"; font-size: 15px; margin-right: 2px; }
+.past-work-section .pw-collage .masonry-item {
+  flex: var(--ar, 1) 1 0;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+}
+.past-work-section .pw-collage .masonry-open {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar, 1);
+  border-radius: 14px;
+}
+.past-work-section .pw-collage .masonry-open img,
+.past-work-section .pw-collage .masonry-open video { width: 100%; height: 100%; object-fit: cover; }
+[data-folder] .masonry-open { border-radius: 0; }
+.past-work-section .pw-collage .masonry-caption { display: none; }
+
+/* Row breaks: full-width spacer items that start a new row; their height is the row gap. */
+.pw-collage .pw-break { flex: 0 0 100%; height: var(--pw-gap); margin: 0; padding: 0; list-style: none; }
+
+/* Tablet and phone order */
+.pw-slot-hero { order: 1; flex-basis: 100% !important; }
+.pw-break-0 { order: 2; }
+.pw-slot-a { order: 3; } .pw-slot-c { order: 4; }
+.pw-break-1 { order: 5; }
+.pw-slot-b { order: 6; } .pw-slot-d { order: 7; }
+.pw-break-2 { order: 8; }
+.pw-slot-e { order: 9; } .pw-slot-f { order: 10; }
+.pw-slot-extra { order: 11; }
+
+.pw-slot-hero .play-badge { width: 60px; height: 60px; }
+.pw-slot-hero .play-badge svg { width: 24px; height: 24px; }
+
+.pw-cta { margin-top: 22px; display: flex; justify-content: center; }
 .pw-action-link {
-  min-height: 32px;
-  padding: 0 12px;
+  min-height: 46px;
+  padding: 0 22px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   color: white;
   border-radius: 999px;
   background: var(--black);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
   transition: background .2s ease;
 }
 .pw-action-link:hover { background: var(--pink); }
-/* The action row isn't part of the scatter pile until the cards land. */
-.scatter.is-clustered .pw-action { opacity: 0; }
-.pw-action { transition: opacity .4s ease .5s; }
 
 @media (min-width: 640px) {
-  .past-work-section .pw-collage {
-    margin-top: 26px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-areas:
-      "hero hero hero hero"
-      "a    c    e    f"
-      "b    c    e    g";
-    grid-template-rows: auto 150px 104px;
-    gap: 12px;
-  }
-  .past-work-section .pw-collage .pw-slot-hero .masonry-open { height: 230px; }
-  .past-work-section .pw-collage .masonry-open { border-radius: 20px; }
-  .pw-slot-hero .play-badge { width: 64px; height: 64px; }
-  .pw-slot-hero .play-badge svg { width: 26px; height: 26px; }
-  .pw-slot-hero .masonry-caption { font-size: 19px; }
-  .pw-action { font-size: 13px; }
+  .past-work-section .pw-collage { margin-top: 28px; --pw-gap: 14px; }
+  .past-work-section .pw-collage .masonry-open { border-radius: 18px; }
+  .pw-slot-hero .play-badge { width: 72px; height: 72px; }
+  .pw-slot-hero .play-badge svg { width: 28px; height: 28px; }
+  .pw-cta { margin-top: 28px; }
 }
 @media (min-width: 1024px) {
-  .past-work-section .pw-collage {
-    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.75fr) minmax(0, .9fr) minmax(0, 1fr);
-    grid-template-areas:
-      "a c hero e f"
-      "b c hero e g";
-    grid-template-rows: 206px 134px;
-    gap: 14px;
-  }
-  .pw-slot-hero { align-self: center; }
-  .past-work-section .pw-collage .pw-slot-hero .masonry-open { height: 250px; }
-  .past-work-section .pw-collage .masonry-caption { padding: 34px 10px 12px; font-size: 14px; }
-  .pw-slot-hero .masonry-caption { font-size: 19px; padding-bottom: 16px; }
+  .past-work-section .pw-collage { --pw-gap: 16px; }
+  /* Desktop rows: [a] [hero] [c]  /  [b] [d] [e] [f] */
+  .pw-slot-hero { flex-basis: 0 !important; }
+  .pw-slot-a { order: 1; } .pw-slot-hero { order: 2; } .pw-slot-c { order: 3; }
+  .pw-break-0 { order: 4; }
+  .pw-slot-b { order: 5; } .pw-slot-d { order: 6; } .pw-slot-e { order: 7; } .pw-slot-f { order: 8; }
+  .pw-break-1, .pw-break-2 { display: none; }
+  .pw-slot-hero .play-badge { width: 84px; height: 84px; }
+  .pw-slot-hero .play-badge svg { width: 32px; height: 32px; }
 }
 
 /* "Quality in Every Solution": desktop cards show the title only (no service list).

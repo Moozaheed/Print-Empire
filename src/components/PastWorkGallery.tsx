@@ -79,13 +79,19 @@ function Uploader({ onFiles, error }: { onFiles: (files: FileList) => void; erro
 // gallery, then spring out to their places when the gallery scrolls into view.
 const CLUSTER_TILT = [-9, 7, -4, 10, -7, 5, -3, 8];
 const SETTLED_TILT = [-0.6, 0.5, -0.35, 0.7, -0.5, 0.4, -0.3, 0.55];
-// Where each job sits in the collage (by position in the list):
-// tall folder frames left and right, a wide featured frame in the centre, three short frames below.
-// Where each job sits in the collage (by position in the list). Desktop columns, left to right:
-//   [a over b] [c tall] [hero + action row] [e tall] [f over g]
-// a, c, e and f are folder-tab frames (tabs face outwards: left on a/c, right on e/f).
-const COLLAGE_SLOTS = ["a", "hero", "b", "f", "e", "g", "c"];
-const FOLDER_SLOTS: Record<string, "left" | "right"> = { a: "left", c: "left", e: "right", f: "right" };
+// Where each job sits in the gallery (by position in the list). Frames keep each photo's
+// natural shape and are laid out in justified rows of equal height:
+//   desktop  [a] [hero] [c]  /  [b] [d] [e] [f]
+//   tablet and phone: hero across the top, then pairs a+c, b+d, e+f.
+// a, b, c and f are folder-tab frames (tabs face outwards).
+const COLLAGE_SLOTS = ["a", "hero", "b", "c", "d", "e", "f"];
+const FOLDER_SLOTS: Record<string, "left" | "right"> = { a: "left", b: "left", c: "right", f: "right" };
+
+/** "3 / 2" -> 1.5 */
+function ratio(aspect?: string) {
+  const [w, h] = (aspect ?? "1 / 1").split("/").map((part) => Number(part.trim()));
+  return w > 0 && h > 0 ? w / h : 1;
+}
 
 /** Folder silhouette: rounded frame with a raised tab on the top edge. Sized in pixels for crisp curves. */
 function folderPath(w: number, h: number, side: "left" | "right") {
@@ -128,7 +134,7 @@ function useScatterCluster(count: number) {
   const measure = useCallback(() => {
     const list = listRef.current;
     if (!list) return;
-    const items = Array.from(list.children) as HTMLElement[];
+    const items = Array.from(list.querySelectorAll<HTMLElement>(":scope > .masonry-item"));
     const cx = list.clientWidth / 2;
     const cy = Math.min(list.clientHeight / 2, 240);
     items.forEach((item, i) => {
@@ -175,14 +181,7 @@ function useScatterCluster(count: number) {
     return () => window.removeEventListener("resize", onResize);
   }, [measure]);
 
-  const replay = () => {
-    if (reducedMotion()) return;
-    measure();
-    setPhase("cluster");
-    window.setTimeout(() => setPhase("scatter"), 650);
-  };
-
-  return { listRef, phase, instant, replay };
+  return { listRef, phase, instant };
 }
 
 export function PastWorkGallery() {
@@ -230,7 +229,7 @@ export function PastWorkGallery() {
 
   const move = useCallback((step: number) => setOpen((current) => (current === null ? current : (current + step + items.length) % items.length)), [items.length]);
   const close = useCallback(() => setOpen(null), []);
-  const { listRef, phase, instant, replay } = useScatterCluster(items.length);
+  const { listRef, phase, instant } = useScatterCluster(items.length);
   useFolderFrames(listRef, items.length);
 
   return (
@@ -243,16 +242,22 @@ export function PastWorkGallery() {
             title={<>Completed Our <em>Previous Work</em></>}
             copy="A few recent jobs we designed, printed and installed for our clients."
           />
-          <button type="button" className="scatter-replay" onClick={replay} disabled={phase === "cluster"} aria-label="Replay the gallery animation">
-            <Icon name="spark" size={16} /> Replay
-          </button>
         </div>
         {GALLERY_UPLOAD_ENABLED && <Uploader onFiles={addFiles} error={error} />}
         <ul ref={listRef} className={`masonry pw-collage scatter ${phase === "cluster" ? "is-clustered" : "is-scattered"} ${instant ? "is-instant" : ""}`}>
           {items.map((item, index) => (
-            <li className={`masonry-item pw-slot-${COLLAGE_SLOTS[index] ?? "extra"}`} data-folder={FOLDER_SLOTS[COLLAGE_SLOTS[index]]} key={item.id}>
-              <button className="masonry-open" tabIndex={phase === "cluster" ? -1 : undefined} onClick={() => setOpen(index)}>
-                <span className="sr-only">Open {item.type === "video" ? "video" : "photo"}: </span>
+            <li
+              className={`masonry-item pw-slot-${COLLAGE_SLOTS[index] ?? "extra"}`}
+              data-folder={FOLDER_SLOTS[COLLAGE_SLOTS[index]]}
+              style={{ "--ar": ratio(item.aspect) } as React.CSSProperties}
+              key={item.id}
+            >
+              <button
+                className="masonry-open"
+                tabIndex={phase === "cluster" ? -1 : undefined}
+                onClick={() => setOpen(index)}
+                aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.title}${item.tag ? ` (${item.tag})` : ""}`}
+              >
                 {item.type === "video" ? (
                   item.uploaded
                     ? <video src={item.src} muted playsInline preload="metadata" />
@@ -261,20 +266,17 @@ export function PastWorkGallery() {
                   item.uploaded ? <img src={item.src} alt="" loading="lazy" /> : <Photo src={item.src} loading="lazy" fallbackPosition={item.position} style={{ aspectRatio: item.aspect }} />
                 )}
                 {item.type === "video" && <span className="play-badge" aria-hidden="true"><Icon name="play" size={26} /></span>}
-                <span className="masonry-caption">{item.tag && <small>{item.tag}</small>}{item.title}</span>
               </button>
-              {COLLAGE_SLOTS[index] === "hero" && (
-                <div className="pw-action">
-                  <span><strong>{items.length}</strong> recent projects</span>
-                  <a className="pw-action-link" href="#/contact">Start your project <Icon name="arrow" size={15} /></a>
-                </div>
-              )}
               {item.uploaded && (
                 <button className="masonry-delete" onClick={() => remove(item)} aria-label={`Delete ${item.title}`}><Icon name="trash" size={18} /></button>
               )}
             </li>
           ))}
+          {["pw-break-0", "pw-break-1", "pw-break-2"].map((name) => <li className={`pw-break ${name}`} aria-hidden="true" role="presentation" key={name} />)}
         </ul>
+        <div className="pw-cta">
+          <a className="pw-action-link" href="#/contact">Start your project <Icon name="arrow" size={15} /></a>
+        </div>
       </div>
       {open !== null && items[open] && <Lightbox items={items} index={open} onClose={close} onMove={move} />}
     </section>

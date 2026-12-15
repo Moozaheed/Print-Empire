@@ -15,7 +15,7 @@ export type GalleryItem = {
   poster?: string;
   /** Fallback crop of the local showcase image if a photo can't load. */
   position?: string;
-  /** Thumbnail shape in the masonry grid, e.g. "4 / 5". Uploaded items use their natural size. */
+  /** Natural shape of the photo or video poster, e.g. "3 / 2". The gallery frame uses it so nothing is cropped. */
   aspect?: string;
   /** True for items added through the Upload control (stored in this browser). */
   uploaded?: boolean;
@@ -25,11 +25,11 @@ export type GalleryItem = {
 const SAMPLE_VIDEO = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
 
 export const pastWork: GalleryItem[] = [
-  { id: "pw-1", type: "image", src: photo("stationery"), title: "Stationery set", tag: "Print", position: "10%", aspect: "4 / 5" },
-  { id: "pw-2", type: "video", src: SAMPLE_VIDEO, poster: sitePhotos.indoorSignage, title: "Shopfront install", tag: "Signage", position: "45%", aspect: "16 / 11" },
-  { id: "pw-3", type: "image", src: photo("vehicle-graphics"), title: "Fleet wrap", tag: "Branding", position: "55%", aspect: "1 / 1" },
-  { id: "pw-4", type: "image", src: photo("gift-kits"), title: "Gift boxes", tag: "Corporate gifts", position: "80%", aspect: "3 / 4" },
-  { id: "pw-5", type: "video", src: SAMPLE_VIDEO, poster: photo("uniforms"), title: "Event merch", tag: "Apparel", position: "95%", aspect: "4 / 5" },
-  { id: "pw-6", type: "image", src: photo("brochures"), title: "Brochure run", tag: "Print", position: "22%", aspect: "16 / 11" },
-  { id: "pw-7", type: "image", src: photo("custom-boxes"), title: "Product packaging", tag: "Packaging", position: "82%", aspect: "3 / 4" },
+  { id: "pw-1", type: "image", src: photo("stationery"), title: "Stationery set", tag: "Print", position: "10%", aspect: "1 / 1" },
+  { id: "pw-2", type: "video", src: SAMPLE_VIDEO, poster: sitePhotos.indoorSignage, title: "Shopfront install", tag: "Signage", position: "45%", aspect: "3 / 2" },
+  { id: "pw-3", type: "image", src: photo("vehicle-graphics"), title: "Fleet wrap", tag: "Branding", position: "55%", aspect: "4 / 3" },
+  { id: "pw-4", type: "image", src: photo("gift-kits"), title: "Gift boxes", tag: "Corporate gifts", position: "80%", aspect: "1 / 1" },
+  { id: "pw-5", type: "video", src: SAMPLE_VIDEO, poster: photo("uniforms"), title: "Event merch", tag: "Apparel", position: "95%", aspect: "3 / 2" },
+  { id: "pw-6", type: "image", src: photo("brochures"), title: "Brochure run", tag: "Print", position: "22%", aspect: "1 / 1" },
+  { id: "pw-7", type: "image", src: photo("custom-boxes"), title: "Product packaging", tag: "Packaging", position: "82%", aspect: "1 / 1" },
 ];
