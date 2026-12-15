@@ -61,7 +61,7 @@ function ProductView({ details }: { details: ProductDetails }) {
               <a className="button pd-whatsapp" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">
                 <Icon name="whatsapp" size={22} /> Instant Quote on WhatsApp
               </a>
-              <button type="button" className="button pd-gradient" onClick={() => openQuote({ product: product.name, details: details.title })}>
+              <button type="button" className="button pd-primary" onClick={() => openQuote({ product: product.name, details: details.title })}>
                 Customize &amp; Get Quote <Icon name="arrow" />
               </button>
             </div>
@@ -145,7 +145,7 @@ const paymentFaq = {
 
 /** Product Specifications, Review, and FAQs & Delivery as rows that open and close independently. */
 function InfoAccordion({ details }: { details: ProductDetails }) {
-  const [open, setOpen] = useState<Record<PanelId, boolean>>({ specs: true, review: true, faqs: true });
+  const [open, setOpen] = useState<Record<PanelId, boolean>>({ specs: false, review: false, faqs: false });
   const baseId = useId();
   const reviews = reviewsFor(details.product.id);
   const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;

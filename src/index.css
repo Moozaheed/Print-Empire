@@ -1467,6 +1467,10 @@ html.modal-open { overflow: hidden; }
 .pd-whatsapp:hover { background: #126d39; box-shadow: 0 14px 34px rgba(31,157,85,.4); }
 .pd-gradient { color: white; border-color: transparent; background: linear-gradient(90deg, #d92d67, #6b34a3); box-shadow: 0 10px 28px rgba(233,54,114,.3); }
 .pd-gradient:hover { box-shadow: 0 14px 34px rgba(233,54,114,.45), 0 0 24px rgba(94,45,145,.4); }
+.pd-primary { color: white; border-color: transparent; background: #db2777; box-shadow: 0 8px 22px rgba(219,39,119,.22); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+.pd-primary:hover { background: #be185d; box-shadow: 0 10px 26px rgba(190,24,93,.3); }
+.pd-primary:active { transform: translateY(1px); }
+.pd-primary:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .pd-outline { color: white; border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.03); }
 .pd-outline:hover { border-color: rgba(255,79,143,.65); background: rgba(255,255,255,.06); }
 .pd-ctas .button { width: 100%; min-height: 58px; justify-content: center; font-size: 15px; text-align: center; }
