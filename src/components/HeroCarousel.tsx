@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HERO_AUTOPLAY_MS } from "../config";
 import { categories, categoryById, products } from "../data/catalog";
+import { goToProduct, productHref } from "../lib/router";
 import { Icon } from "./Icon";
 import { Photo } from "./Photo";
 import { quoteClick, useSiteActions } from "../lib/siteActions";
@@ -99,7 +100,7 @@ export function HeroCarousel() {
           return (
             <button
               className={`arc-card ${positionClass(offset)} ${offset === 0 ? "is-active" : ""}`}
-              onClick={() => goTo(index)}
+              onClick={() => goToProduct(item.id)}
               aria-label={`${item.name}, ${categoryById(item.categoryId).label}${offset === 0 ? " (current)" : ""}`}
               aria-current={offset === 0 ? "true" : undefined}
               tabIndex={visible ? 0 : -1}
@@ -108,7 +109,7 @@ export function HeroCarousel() {
             >
               <Photo src={item.image} sizes="(min-width: 900px) 360px, 260px" fallbackPosition={item.position} loading={visible ? "eager" : "lazy"} />
               <span className="card-shade" />
-              <span className="card-copy"><strong>{item.name}</strong><small>{categoryById(item.categoryId).label}</small></span>
+              <span className="card-copy"><strong>{item.name}</strong></span>
             </button>
           );
         })}
@@ -119,8 +120,8 @@ export function HeroCarousel() {
 
       <div className="carousel-bottom">
         <div className="hero-buttons">
-          <a href="#quote" className="button button-pink" onClick={quoteClick(openQuote)}>Get a quote <Icon name="arrow" /></a>
-          <a href="#products" className="button button-glass">Browse products</a>
+          <a href="#quote" className="button button-pink" onClick={quoteClick(openQuote, { product: products[slide].name })}>Get a quote <Icon name="arrow" /></a>
+          <a href={productHref(products[slide].id)} className="button button-glass">Browse products</a>
         </div>
       </div>
     </section>

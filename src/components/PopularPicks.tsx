@@ -29,7 +29,7 @@ export function PopularPicks() {
                   <div className="product-visual">
                     <Photo src={product.image} alt={copy ? "" : `${product.name} example`} sizes="(min-width: 900px) 300px, 240px" fallbackPosition={product.position} loading="lazy" />
                   </div>
-                  <div className="product-info"><h3>{product.name}</h3><span>View options <Icon name="arrow" size={16} /></span></div>
+                  <div className="product-info"><h3>{product.name}</h3></div>
                 </a>
               </li>
             );

@@ -14,11 +14,11 @@ import { QuoteDialog } from "./components/QuoteDialog";
 import { SearchDialog } from "./components/SearchDialog";
 import { ServiceHighlights } from "./components/ServiceHighlights";
 import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
-import { productById, sitePhotos } from "./data/catalog";
+import { categories, productById, products, sitePhotos } from "./data/catalog";
 import { AllProductsPage } from "./pages/AllProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductPage } from "./pages/ProductPage";
-import { goHome, isProductRoute, parseHash, useHash } from "./lib/router";
+import { allProductsHref, goHome, isProductRoute, parseHash, productHref, useHash } from "./lib/router";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
 
 const footerServices = navItems.filter((item) => item.category && item.category !== "all");
@@ -29,6 +29,8 @@ function App() {
   const [productQuery, setProductQuery] = useState("");
   const [quoteRequest, setQuoteRequest] = useState<QuoteRequest | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [expandedBottomCat, setExpandedBottomCat] = useState<string | null>(null);
   const appRef = useRef<HTMLDivElement>(null);
   const hash = useHash();
   const route = parseHash(hash);
@@ -110,6 +112,25 @@ function App() {
     return () => { observer.disconnect(); mutations.disconnect(); };
   }, []);
 
+  useEffect(() => {
+    const closeBottom = () => setMobileProductsOpen(false);
+    window.addEventListener("hashchange", closeBottom);
+    window.addEventListener("pe:close-bottom-products", closeBottom);
+    return () => {
+      window.removeEventListener("hashchange", closeBottom);
+      window.removeEventListener("pe:close-bottom-products", closeBottom);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileProductsOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileProductsOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileProductsOpen]);
+
   // Keyboard shortcut: "/" or Ctrl/Cmd+K opens search.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -126,8 +147,9 @@ function App() {
 
   const quote = (request?: QuoteRequest) => quoteClick(actions.openQuote, request);
 
-  // Which bottom-bar tab to highlight on phones and tablets.
+  // Which bottom-bar tab to highlight on phones and tablets (only one active at a time).
   const bottomActive = quoteRequest ? "quote"
+    : mobileProductsOpen ? "products"
     : route.page === "product" || route.page === "all-products" || (route.page === "home" && catalogInView) ? "products"
     : route.page === "home" ? "home"
     : null;
@@ -252,16 +274,78 @@ function App() {
         </div>
       </footer>
 
+      {mobileProductsOpen && (
+        <>
+          <div className="bottom-products-backdrop" onClick={() => setMobileProductsOpen(false)} />
+          <nav className="bottom-products-sheet" aria-label="Product categories">
+            <div className="bottom-products-head">
+              <span>Categories</span>
+              <button type="button" className="icon-button" aria-label="Close categories" onClick={() => setMobileProductsOpen(false)}>
+                <Icon name="close" size={18} />
+              </button>
+            </div>
+            {categories.map((category) => {
+              const isExpanded = expandedBottomCat === category.id;
+              const categoryProducts = products.filter((item) => item.categoryId === category.id);
+              return (
+                <div key={category.id} className="bottom-products-group">
+                  <button
+                    type="button"
+                    className={`bottom-products-cat ${isExpanded ? "is-expanded" : ""}`}
+                    aria-expanded={isExpanded}
+                    onClick={() => setExpandedBottomCat(isExpanded ? null : category.id)}
+                  >
+                    <span>{category.label}</span>
+                    <span className="bottom-products-chevron">
+                      <Icon name="chevron" size={17} />
+                    </span>
+                  </button>
+                  {isExpanded && (
+                    <div className="bottom-products-sublist">
+                      {categoryProducts.map((item) => (
+                        <a
+                          key={item.id}
+                          href={productHref(item.id)}
+                          onClick={() => setMobileProductsOpen(false)}
+                        >
+                          <span className="bottom-products-dot" aria-hidden="true" />
+                          <span>{item.name}</span>
+                        </a>
+                      ))}
+                      <a
+                        className="bottom-products-viewall"
+                        href={allProductsHref(category.id)}
+                        onClick={() => setMobileProductsOpen(false)}
+                      >
+                        <span>View all {category.label}</span>
+                        <Icon name="arrow" size={15} />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+        </>
+      )}
+
       <nav className="mobile-bottom-bar" aria-label="Quick actions">
         {([
           ["home", "#top", "home", "Home", (event) => {
             event.preventDefault();
+            setMobileProductsOpen(false);
             if (route.page !== "home") goHome();
             else window.scrollTo({ top: 0, behavior: "smooth" });
           }],
-          ["products", "#all-products", "package", "Products", (event) => { event.preventDefault(); showProducts({}); }],
+          ["products", "#all-products", "package", "Products", (event) => {
+            event.preventDefault();
+            setMobileProductsOpen((open) => !open);
+          }],
           ["call", phoneLink, "phone", "Call"],
-          ["quote", "#quote", "quote", "Quote", quote()],
+          ["quote", "#quote", "quote", "Quote", (event) => {
+            setMobileProductsOpen(false);
+            quote()(event);
+          }],
         ] as [string, string, IconName, string, ((event: React.MouseEvent<HTMLAnchorElement>) => void)?][]).map(([key, href, icon, label, onClick]) => {
           const isActive = bottomActive === key;
           return (

@@ -44,10 +44,13 @@ export function FaqStack() {
 
   const focus = (index: number) => {
     const el = sectionRef.current;
-    if (!el) return;
-    const travel = el.offsetHeight - window.innerHeight;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((index + 0.5) / faqs.length) * travel, behavior: "smooth" });
+    if (el) {
+      const travel = el.offsetHeight - window.innerHeight;
+      if (travel > 0) {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: top + ((index + 0.5) / faqs.length) * travel, behavior: "smooth" });
+      }
+    }
     setActive(index);
   };
 

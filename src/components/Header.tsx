@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { categories, products } from "../data/catalog";
-import { ALL_PRODUCTS_HREF, CONTACT_HREF, goToProduct } from "../lib/router";
+import { ALL_PRODUCTS_HREF, allProductsHref, CONTACT_HREF, goToProduct } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
@@ -198,7 +198,11 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
             ref={menuButtonRef}
             type="button"
             className="icon-button menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => {
+              const next = !menuOpen;
+              setMenuOpen(next);
+              if (next) window.dispatchEvent(new CustomEvent("pe:close-bottom-products"));
+            }}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -260,7 +264,6 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
                   <div className="pe-submenu-head">
                     <div>
                       <h2 className="pe-submenu-title">{activeCategory.label}</h2>
-                      <p className="pe-submenu-tagline">{activeCategory.description}</p>
                     </div>
                     <button
                       type="button"
@@ -293,17 +296,6 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
                     ))}
                   </div>
                 </div>
-
-                <div className="pe-submenu-foot">
-                  <span>Need custom sizes, materials, or bulk pricing?</span>
-                  <a
-                    className="pe-submenu-cta"
-                    href={CONTACT_HREF}
-                    onClick={() => setProductsMenuOpen(false)}
-                  >
-                    Request a free quote <Icon name="arrow" size={14} />
-                  </a>
-                </div>
               </div>
             </section>
           </div>
@@ -320,15 +312,10 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
         {categories.map((category) => (
           <a
             key={category.id}
-            href="#all-products"
+            href={allProductsHref(category.id)}
             className={activeKey === category.id ? "is-active" : ""}
             aria-current={activeKey === category.id ? "page" : undefined}
-            onClick={(event: React.MouseEvent<HTMLAnchorElement>) => {
-              setMenuOpen(false);
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
-              event.preventDefault();
-              showProducts({ category: category.id });
-            }}
+            onClick={() => setMenuOpen(false)}
           >
             {category.label}<Icon name="arrow" size={17} />
           </a>
