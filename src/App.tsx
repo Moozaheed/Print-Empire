@@ -15,6 +15,7 @@ import { SearchDialog } from "./components/SearchDialog";
 import { ServiceHighlights } from "./components/ServiceHighlights";
 import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
 import { productById, sitePhotos } from "./data/catalog";
+import { AllProductsPage } from "./pages/AllProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductPage } from "./pages/ProductPage";
 import { goHome, isProductRoute, parseHash, useHash } from "./lib/router";
@@ -127,7 +128,7 @@ function App() {
 
   // Which bottom-bar tab to highlight on phones and tablets.
   const bottomActive = quoteRequest ? "quote"
-    : route.page === "product" || (route.page === "home" && catalogInView) ? "products"
+    : route.page === "product" || route.page === "all-products" || (route.page === "home" && catalogInView) ? "products"
     : route.page === "home" ? "home"
     : null;
 
@@ -138,13 +139,17 @@ function App() {
         key={route.page}
         activeKey={
           route.page === "contact" ? "contact"
+            : route.page === "all-products" ? (route.category ?? "all")
             : route.page === "product" ? (productById(route.id)?.categoryId ?? "all")
             : catalogInView || navRequested ? productFilter : null
         }
       />
 
       <main id="main" tabIndex={-1}>
-        {route.page === "product" ? <ProductPage id={route.id} /> : route.page === "contact" ? <ContactPage /> : (
+        {route.page === "product" ? <ProductPage id={route.id} />
+          : route.page === "all-products" ? <AllProductsPage key={route.category ?? "all"} initialCategory={route.category} />
+          : route.page === "contact" ? <ContactPage />
+          : (
         <>
         <HeroCarousel />
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { categories, products } from "../data/catalog";
-import { CONTACT_HREF, goToProduct } from "../lib/router";
+import { ALL_PRODUCTS_HREF, CONTACT_HREF, goToProduct } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
@@ -150,16 +150,10 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
           </button>
 
           <a
-            href="#all-products"
+            href={ALL_PRODUCTS_HREF}
             className={activeKey === "all" ? "is-active" : ""}
             aria-current={activeKey === "all" ? "page" : undefined}
             onMouseEnter={() => setProductsMenuOpen(false)}
-            onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
-              event.preventDefault();
-              setProductsMenuOpen(false);
-              showProducts({});
-            }}
           >
             All Products
           </a>

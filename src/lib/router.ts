@@ -8,11 +8,17 @@ import { useSyncExternalStore } from "react";
  *   #/contact        → About & Contact page
  *   anything else    → homepage (an optional #section is scrolled into view)
  */
-export type Route = { page: "home"; section?: string } | { page: "product"; id: string } | { page: "contact" };
+export type Route =
+  | { page: "home"; section?: string }
+  | { page: "product"; id: string }
+  | { page: "all-products"; category?: string }
+  | { page: "contact" };
 
 export function parseHash(hash: string): Route {
   const match = /^#\/product\/([\w-]+)/.exec(hash);
   if (match) return { page: "product", id: match[1] };
+  const allMatch = /^#\/all-products(?:\/([\w-]+))?\/?$/.exec(hash);
+  if (allMatch) return { page: "all-products", category: allMatch[1] };
   if (/^#\/(contact|about)\/?$/.test(hash)) return { page: "contact" };
   const section = hash.replace(/^#/, "");
   return section && !section.startsWith("/") ? { page: "home", section } : { page: "home" };
@@ -33,6 +39,11 @@ export const useHash = () => useSyncExternalStore(subscribe, () => window.locati
 export const productHref = (id: string) => `#/product/${id}`;
 
 export const CONTACT_HREF = "#/contact";
+
+export const ALL_PRODUCTS_HREF = "#/all-products";
+
+export const allProductsHref = (category?: string) =>
+  category && category !== "all" ? `#/all-products/${category}` : ALL_PRODUCTS_HREF;
 
 /** True on any page other than the homepage. */
 export const isProductRoute = () => parseHash(window.location.hash).page !== "home";

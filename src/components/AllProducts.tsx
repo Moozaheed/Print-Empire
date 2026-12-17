@@ -1,5 +1,5 @@
 import { categoryById } from "../data/catalog";
-import { productHref } from "../lib/router";
+import { allProductsHref, productHref } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { PHONE_QUERY, useMediaQuery } from "../lib/useMediaQuery";
 import { Icon } from "./Icon";
@@ -16,8 +16,12 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
 }) {
   const { openQuote } = useSiteActions();
   const isPhone = useMediaQuery(PHONE_QUERY);
+  const isDesktopGrid = useMediaQuery("(min-width: 900px)");
   const visible = searchProducts(query).filter((item) => filter === "all" || item.categoryId === filter);
   const filterLabel = filter === "all" ? "" : categoryById(filter)?.label;
+  // Homepage grid shows 2 rows (5x2 = 10 on desktop, 3x2 = 6 on tablet).
+  const twoRowLimit = isDesktopGrid ? 10 : 6;
+  const previewItems = visible.slice(0, twoRowLimit);
 
   return (
     <section className="section all-products-section" id="all-products" aria-labelledby="all-products-title">
@@ -35,7 +39,7 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
           </div>
         )}
 
-        <p className="sr-only" aria-live="polite">{`${visible.length} products shown${filterLabel ? ` in ${filterLabel}` : ""}${query ? ` matching ${query}` : ""}`}</p>
+        <p className="sr-only" aria-live="polite">{`${previewItems.length} of ${visible.length} products shown${filterLabel ? ` in ${filterLabel}` : ""}${query ? ` matching ${query}` : ""}`}</p>
 
         {visible.length === 0 ? (
           <div className="products-empty">
@@ -46,22 +50,36 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
             </div>
           </div>
         ) : isPhone ? (
-          <ProductWheel items={visible} />
+          <>
+            <ProductWheel items={previewItems} />
+            <div className="all-products-cta">
+              <a className="button button-pink" href={allProductsHref(filter)}>
+                View all products <Icon name="arrow" size={16} />
+              </a>
+            </div>
+          </>
         ) : (
-          <ul className="all-product-grid">
-            {visible.map((item) => (
-              <li key={item.id}>
-                <a className="all-product-card" href={productHref(item.id)} aria-label={`${item.name}: view details and get a quote`}>
-                  <span className="all-product-visual">
-                    <Photo src={item.image} alt="" sizes="(min-width: 900px) 18vw, (min-width: 640px) 31vw, 46vw" fallbackPosition={item.position} loading="lazy" />
-                  </span>
-                  <span className="all-product-info">
-                    <strong>{item.name}</strong>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="all-product-grid">
+              {previewItems.map((item) => (
+                <li key={item.id}>
+                  <a className="all-product-card" href={productHref(item.id)} aria-label={`${item.name}: view details and get a quote`}>
+                    <span className="all-product-visual">
+                      <Photo src={item.image} alt="" sizes="(min-width: 900px) 18vw, (min-width: 640px) 31vw, 46vw" fallbackPosition={item.position} loading="lazy" />
+                    </span>
+                    <span className="all-product-info">
+                      <strong>{item.name}</strong>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="all-products-cta">
+              <a className="button button-pink" href={allProductsHref(filter)}>
+                View all products <Icon name="arrow" size={16} />
+              </a>
+            </div>
+          </>
         )}
       </div>
     </section>
