@@ -2320,3 +2320,308 @@ html.modal-open { overflow: hidden; }
 @media (max-width: 639px) {
   footer { padding-bottom: calc(var(--bottom-bar) + 40px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- Split-Pane Products Mega-Menu (Header) ---------- */
+
+.pe-nav-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.pe-nav-trigger::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  inset: auto 100% -8px 0;
+  background: var(--pink);
+  transition: right .25s ease;
+}
+
+.pe-nav-trigger:hover::after,
+.pe-nav-trigger.is-open::after {
+  right: 0;
+}
+
+.pe-nav-trigger.is-open {
+  color: #f681ab;
+}
+
+.pe-chevron {
+  display: inline-flex;
+  transition: transform .2s ease;
+  opacity: .78;
+}
+
+.pe-nav-trigger.is-open .pe-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.pe-megamenu-backdrop {
+  position: fixed;
+  inset: 78px 0 0;
+  z-index: 48;
+  background: rgba(5, 5, 3, .44);
+  backdrop-filter: blur(3px);
+}
+
+.is-scrolled .pe-megamenu-backdrop {
+  top: 62px;
+}
+
+.pe-megamenu-wrap {
+  position: fixed;
+  top: 78px;
+  left: 0;
+  right: 0;
+  z-index: 49;
+  padding: 0 4vw;
+  pointer-events: none;
+  transition: top .3s ease;
+}
+
+.is-scrolled .pe-megamenu-wrap {
+  top: 62px;
+}
+
+.pe-megamenu {
+  pointer-events: auto;
+  max-width: 1240px;
+  margin: 0 auto;
+  background: #0b0b09;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 28px 64px rgba(5, 5, 3, .52);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.pe-cat-rail {
+  background: #060604;
+  border-right: 1px solid rgba(255, 255, 255, .09);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pe-cat-rail-label {
+  padding: 4px 12px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .42);
+}
+
+.pe-cat-rail-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: rgba(255, 255, 255, .82);
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+
+.pe-cat-rail-btn:hover,
+.pe-cat-rail-btn.is-active {
+  background: linear-gradient(90deg, rgba(233, 54, 114, .16), rgba(94, 45, 145, .14));
+  border-color: rgba(233, 54, 114, .38);
+  color: #ffffff;
+}
+
+.pe-cat-rail-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pe-cat-rail-icon {
+  color: rgba(255, 255, 255, .52);
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: color .16s ease;
+}
+
+.pe-cat-rail-btn:hover .pe-cat-rail-icon,
+.pe-cat-rail-btn.is-active .pe-cat-rail-icon {
+  color: #f681ab;
+}
+
+.pe-cat-rail-arrow {
+  opacity: 0;
+  color: #f681ab;
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: opacity .16s ease, transform .16s ease;
+}
+
+.pe-cat-rail-btn.is-active .pe-cat-rail-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.pe-submenu-pane {
+  padding: 22px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.pe-submenu-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+
+.pe-submenu-title {
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: #ffffff;
+}
+
+.pe-submenu-tagline {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .6);
+}
+
+.pe-megamenu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .04);
+  color: rgba(255, 255, 255, .78);
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: background .16s ease, color .16s ease;
+}
+
+.pe-megamenu-close:hover {
+  background: rgba(255, 255, 255, .12);
+  color: #ffffff;
+}
+
+.pe-submenu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin-top: 16px;
+}
+
+.pe-submenu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, .86);
+  font-size: 13.5px;
+  font-weight: 450;
+  text-align: left;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+.pe-submenu-item:hover {
+  background: rgba(233, 54, 114, .12);
+  border-color: rgba(233, 54, 114, .35);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.pe-submenu-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.pe-submenu-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .28);
+  flex-shrink: 0;
+  transition: background .16s ease;
+}
+
+.pe-submenu-item:hover .pe-submenu-dot {
+  background: var(--pink);
+}
+
+.pe-submenu-name {
+  line-height: 1.3;
+}
+
+.pe-submenu-arrow {
+  opacity: 0;
+  color: #f681ab;
+  flex-shrink: 0;
+  transition: opacity .16s ease;
+}
+
+.pe-submenu-item:hover .pe-submenu-arrow {
+  opacity: 1;
+}
+
+.pe-submenu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .62);
+}
+
+.pe-submenu-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f681ab;
+  font-weight: 600;
+}
+
+.pe-submenu-cta:hover {
+  color: #ffffff;
+}
