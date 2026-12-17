@@ -143,7 +143,7 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
               setProductsMenuOpen(true);
             }}
           >
-            <span>Products</span>
+            <span>Category</span>
             <span className="pe-chevron">
               <Icon name="chevron" size={14} />
             </span>

@@ -25,10 +25,10 @@ export type Product = {
 export const categories: Category[] = [
   { id: "signage-display", label: "Signage & Display", headline: "Signs people", accent: "can't miss", description: "3D signs, LED neon, exhibition stands, banners and nameplates built to stand out.", image: photo("exhibition-stands"), position: "43%" },
   { id: "printing-stationery", label: "Printing & Stationery", headline: "Print that builds", accent: "your empire", description: "Crisp business cards, flyers, catalogs, booklets and corporate stationery.", image: photo("business-cards"), position: "11%" },
-  { id: "stickers-labels-cards", label: "Stickers, Labels & Cards", headline: "Stick, tag and", accent: "connect fast", description: "Die-cut vinyl stickers, frosted window film, product labels, hang tags and NFC/PVC cards.", image: photo("stickers"), position: "29%" },
+  { id: "stickers-labels-cards", label: "Stickers & Cards", headline: "Stick, tag and", accent: "connect fast", description: "Die-cut vinyl stickers, frosted window film, product labels, hang tags and NFC/PVC cards.", image: photo("stickers"), position: "29%" },
   { id: "apparel-embroidery", label: "Apparel & Embroidery", headline: "Wear your brand", accent: "proudly", description: "Custom tees, hoodies, caps, sportswear, safety wear and precision embroidery.", image: photo("t-shirt-printing"), position: "96%" },
   { id: "branding-packaging", label: "Branding & Packaging", headline: "Packaging worth", accent: "keeping", description: "Vehicle wraps, wall branding, custom boxes, bags, patches and event textiles.", image: photo("custom-boxes"), position: "88%" },
-  { id: "corporate-gifts-engraving", label: "Corporate Gifts & Engraving", headline: "Gifts they", accent: "will keep", description: "Gift kits, drinkware, USBs, lanyards, notebooks and precision laser engraving.", image: photo("corporate-gift-kits"), position: "73%" },
+  { id: "corporate-gifts-engraving", label: "Corporate Gifts", headline: "Gifts they", accent: "will keep", description: "Gift kits, drinkware, USBs, lanyards, notebooks and precision laser engraving.", image: photo("corporate-gift-kits"), position: "73%" },
 ];
 
 const p = (id: string, name: string, categoryId: string, image: string, position: string): Product => ({

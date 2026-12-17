@@ -25,9 +25,13 @@ function ProductNotFound() {
 }
 
 function ProductView({ details }: { details: ProductDetails }) {
-  const { openQuote, showProducts } = useSiteActions();
+  const { showProducts } = useSiteActions();
   const { product } = details;
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const reviews = useMemo(() => reviewsFor(product.id), [product.id]);
+  const averageRating = (
+    reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+  ).toFixed(1);
 
   useEffect(() => {
     document.title = `${details.title} | Print Empire`;
@@ -56,18 +60,20 @@ function ProductView({ details }: { details: ProductDetails }) {
 
           <div className="pd-info">
             <h1 id="pd-title" ref={headingRef} tabIndex={-1}>{details.title}</h1>
+            <div className="pd-rating-summary" aria-label={`Rated ${averageRating} out of 5 from ${reviews.length} reviews`}>
+              <span className="pd-rating-stars" aria-hidden="true">★★★★★</span>
+              <strong>{averageRating}</strong>
+              <span>({reviews.length} reviews)</span>
+            </div>
             <p className="pd-description">{details.description}</p>
 
-            {/* Desktop: dropdowns sit in this column with the two buttons side by side below them.
-                Phones and tablets: buttons first, dropdowns further down the page. */}
+            {/* Desktop: dropdowns sit in this column with the WhatsApp button below them.
+                Phones and tablets: button first, dropdowns further down the page. */}
             {isDesktop && <InfoAccordion details={details} />}
-            <div className={`pd-ctas ${isDesktop ? "pd-ctas-row" : ""}`}>
+            <div className="pd-ctas">
               <a className="button pd-whatsapp" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">
                 <Icon name="whatsapp" size={22} /> Instant Quote on WhatsApp
               </a>
-              <button type="button" className="button pd-primary" onClick={() => openQuote({ product: product.name, details: details.title })}>
-                Customize &amp; Get Quote <Icon name="arrow" />
-              </button>
             </div>
           </div>
         </div>

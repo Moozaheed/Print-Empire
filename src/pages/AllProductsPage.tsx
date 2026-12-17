@@ -38,8 +38,6 @@ export function AllProductsPage({ initialCategory }: { initialCategory?: string 
       .filter((cat) => cat.items.length > 0);
   }, [selectedCategory, normalizedQuery]);
 
-  const totalVisible = filteredSections.reduce((sum, sec) => sum + sec.items.length, 0);
-
   return (
     <div className="ap-page">
       <section className="ap-hero" aria-labelledby="ap-page-title">
@@ -101,10 +99,6 @@ export function AllProductsPage({ initialCategory }: { initialCategory?: string 
                 </button>
               ))}
             </div>
-
-            <span className="ap-result-meta">
-              Showing {totalVisible} {totalVisible === 1 ? "product" : "products"}
-            </span>
           </div>
         </div>
       </section>
@@ -163,13 +157,7 @@ export function AllProductsPage({ initialCategory }: { initialCategory?: string 
                         />
                       </span>
                       <span className="ap-card-body">
-                        <span>
-                          <span className="ap-card-cat">{category.label}</span>
-                          <span className="ap-card-name">{item.name}</span>
-                        </span>
-                        <span className="ap-card-cta">
-                          View details <Icon name="arrow" size={14} />
-                        </span>
+                        <span className="ap-card-name">{item.name}</span>
                       </span>
                     </a>
                   </li>

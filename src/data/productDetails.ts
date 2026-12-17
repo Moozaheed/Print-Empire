@@ -89,7 +89,7 @@ const categoryDefaults: Record<string, CategoryDefaults> = {
     faqs: delivery,
   },
   "stickers-labels-cards": {
-    tag: "Stickers, Labels & Cards",
+    tag: "Stickers & Cards",
     lifestyle: photo("stickers"),
     lifestyleLabel: "Stickers, labels & cards range",
     first: g("cut", "Format / Cut", ["Die-Cut", "Kiss-Cut Sheet", "Roll", "Standard Card"]),
@@ -152,7 +152,7 @@ const categoryDefaults: Record<string, CategoryDefaults> = {
     faqs: [{ q: "Can you make a sample first?", a: "Yes. We can produce a prototype or test print before the full run." }, ...delivery],
   },
   "corporate-gifts-engraving": {
-    tag: "Corporate Gifts & Engraving",
+    tag: "Corporate Gifts",
     lifestyle: photo("corporate-gift-kits"),
     lifestyleLabel: "Corporate gifts & engraving range",
     first: g("branding", "Branding Method", ["UV Full-Colour Print", "Laser Engraving", "Screen Print", "Embossing"]),
