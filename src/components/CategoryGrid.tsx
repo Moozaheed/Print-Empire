@@ -2,11 +2,17 @@ import { categories } from "../data/catalog";
 import { Photo } from "./Photo";
 
 // Category ids that have no dedicated section get their nav anchor on the card itself.
-const anchoredOnCard = new Set(["branding", "gifts", "packaging", "apparel"]);
+const anchoredOnCard = new Set([
+  "printing-stationery",
+  "stickers-labels-cards",
+  "apparel-embroidery",
+  "branding-packaging",
+  "corporate-gifts-engraving",
+]);
 
 export function CategoryGrid({ onExplore }: { onExplore: (categoryId: string) => void }) {
   return (
-    <section className="section categories-section" id="printing">
+    <section className="section categories-section" id="signage-display">
       <div className="section-inner">
         <h2 className="statement-heading reveal">Quality in <em>Every Solution</em></h2>
         <div className="category-grid">

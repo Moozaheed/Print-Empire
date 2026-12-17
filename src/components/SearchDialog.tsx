@@ -6,7 +6,7 @@ import { Icon } from "./Icon";
 import { Modal } from "./Modal";
 import { Photo } from "./Photo";
 
-const suggestions = ["Business cards", "Banners", "Neon signs", "Custom boxes", "T-shirts"];
+const suggestions = ["Business Cards", "Banners", "LED Neon Signage", "Custom Boxes", "T-Shirt Printing"];
 
 export const normalize = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 

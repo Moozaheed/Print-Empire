@@ -12,12 +12,12 @@ export type NavItem = { key: string; label: string; href: string; category?: str
 
 export const navItems: NavItem[] = [
   { key: "all", label: "All Products", href: "#all-products", category: "all" },
-  { key: "printing", label: "Printing", href: "#all-products", category: "printing" },
-  { key: "signage", label: "Signage", href: "#all-products", category: "signage" },
-  { key: "branding", label: "Branding", href: "#all-products", category: "branding" },
-  { key: "gifts", label: "Gifts", href: "#all-products", category: "gifts" },
-  { key: "packaging", label: "Packaging", href: "#all-products", category: "packaging" },
-  { key: "apparel", label: "Apparel", href: "#all-products", category: "apparel" },
+  { key: "signage-display", label: "Signage", href: "#all-products", category: "signage-display" },
+  { key: "printing-stationery", label: "Printing", href: "#all-products", category: "printing-stationery" },
+  { key: "stickers-labels-cards", label: "Stickers & Cards", href: "#all-products", category: "stickers-labels-cards" },
+  { key: "apparel-embroidery", label: "Apparel", href: "#all-products", category: "apparel-embroidery" },
+  { key: "branding-packaging", label: "Branding & Boxes", href: "#all-products", category: "branding-packaging" },
+  { key: "corporate-gifts-engraving", label: "Gifts & Engraving", href: "#all-products", category: "corporate-gifts-engraving" },
   { key: "contact", label: "Contact", href: "#/contact" },
 ];
 
