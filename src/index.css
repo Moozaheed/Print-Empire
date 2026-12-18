@@ -3200,10 +3200,33 @@ html.modal-open { overflow: hidden; }
 body {
   color: #ffffff;
   background:
-    radial-gradient(circle at 50% 18%, rgba(141, 99, 170, .14), transparent 34%),
-    radial-gradient(circle at 22% 48%, rgba(233, 54, 114, .09), transparent 28%),
-    radial-gradient(circle at 80% 78%, rgba(94, 45, 145, .12), transparent 34%),
+    radial-gradient(circle at 50% 42%, rgba(141, 99, 170, .16), transparent 38%),
+    radial-gradient(circle at 28% 44%, rgba(233, 54, 114, .1), transparent 26%),
     var(--black);
+  background-attachment: fixed;
+}
+
+.section-heading h2,
+.feature-content h2,
+.final-cta h2,
+.faq-intro h2 {
+  color: #ffffff;
+}
+
+.signage-wash {
+  background: linear-gradient(90deg, rgba(5, 5, 3, .92) 0%, rgba(5, 5, 3, .66) 55%, rgba(5, 5, 3, .34) 100%);
+}
+
+.final-cta {
+  background: transparent;
+}
+
+.final-cta::after {
+  display: none;
+}
+
+.final-cta p {
+  color: rgba(255, 255, 255, .74);
 }
 
 .highlights-section,
