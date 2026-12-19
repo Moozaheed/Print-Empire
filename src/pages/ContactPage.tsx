@@ -3,6 +3,7 @@ import { Icon } from "../components/Icon";
 import { Photo } from "../components/Photo";
 import { CONTACT, CONTACT_FORM_ENDPOINT, emailLink, phoneLink, whatsappLink } from "../config";
 import { categories } from "../data/catalog";
+import { trackEvent } from "../lib/analytics";
 import { photo } from "../lib/images";
 
 // Team / studio photo. Swap the key for a real photo of the Print Empire team when you have one
@@ -71,9 +72,9 @@ export function ContactPage() {
             <li className="ct-card">
               <span className="ct-card-icon"><Icon name="phone" size={22} /></span>
               <h3>Call &amp; Email</h3>
-              <a className="ct-contact-line" href={phoneLink}>{CONTACT.phoneDisplay}</a>
-              <a className="ct-contact-line" href={emailLink()}>{CONTACT.emailDisplay}</a>
-              <a className="ct-contact-line" href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>
+              <a className="ct-contact-line" href={phoneLink} onClick={() => trackEvent("phone_click", { button_location: "contact_page", conversion_type: "primary_lead" })}>{CONTACT.phoneDisplay}</a>
+              <a className="ct-contact-line" href={emailLink()} onClick={() => trackEvent("email_click", { button_location: "contact_page", conversion_type: "primary_lead" })}>{CONTACT.emailDisplay}</a>
+              <a className="ct-contact-line" href={`mailto:${CONTACT.supportEmail}`} onClick={() => trackEvent("email_click", { button_location: "contact_page_support", conversion_type: "primary_lead" })}>{CONTACT.supportEmail}</a>
             </li>
             <li className="ct-card">
               <span className="ct-card-icon"><Icon name="clock" size={22} /></span>
@@ -158,12 +159,26 @@ function ContactForm() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ ...fields, message }),
         });
+        if (response.ok) {
+          trackEvent("form_submit", {
+            form_name: "contact_form",
+            form_channel: "endpoint",
+            service_name: fields.service,
+            conversion_type: "primary_lead",
+          });
+        }
         setStatus(response.ok ? "sent" : "failed");
       } catch {
         setStatus("failed");
       }
       return;
     }
+    trackEvent("form_submit", {
+      form_name: "contact_form",
+      form_channel: "email",
+      service_name: fields.service,
+      conversion_type: "primary_lead",
+    });
     window.location.href = emailLink(`Website enquiry: ${fields.service}`, message);
     setStatus("drafted");
   };
@@ -187,7 +202,19 @@ function ContactForm() {
               : `Thanks, ${fields.name.trim().split(" ")[0]}. Your email app has opened with your message filled in. Press send there and we'll reply within one working day.`}
           </p>
           {status === "drafted" && (
-            <a className="button pd-whatsapp ct-done-whatsapp" href={whatsappLink(compose(fields))} target="_blank" rel="noopener noreferrer">
+            <a
+              className="button pd-whatsapp ct-done-whatsapp"
+              href={whatsappLink(compose(fields))}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("whatsapp_click", {
+                  button_location: "contact_page_done",
+                  service_name: fields.service,
+                  conversion_type: "primary_lead",
+                })
+              }
+            >
               <Icon name="whatsapp" /> Or send it on WhatsApp
             </a>
           )}

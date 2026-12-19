@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { CONTACT, emailLink, whatsappLink } from "../config";
 import { products } from "../data/catalog";
+import { trackEvent } from "../lib/analytics";
 import type { QuoteRequest } from "../lib/siteActions";
 import { Icon } from "./Icon";
 import { Modal } from "./Modal";
@@ -72,8 +73,28 @@ function QuoteForm({ request, onClose }: { request: QuoteRequest; onClose: () =>
       return;
     }
     const message = compose(fields, intent);
-    if (channel === "whatsapp") window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
-    else window.location.href = emailLink(`Quote request: ${fields.product}`, message);
+    if (channel === "whatsapp") {
+      trackEvent("whatsapp_click", {
+        button_location: "quote_dialog_submit",
+        product_name: fields.product,
+        conversion_type: "primary_lead",
+      });
+      window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
+    } else {
+      trackEvent("email_click", {
+        button_location: "quote_dialog_submit",
+        product_name: fields.product,
+        conversion_type: "primary_lead",
+      });
+      window.location.href = emailLink(`Quote request: ${fields.product}`, message);
+    }
+    trackEvent("form_submit", {
+      form_name: "quote_dialog",
+      form_channel: channel,
+      product_name: fields.product,
+      intent,
+      conversion_type: "primary_lead",
+    });
     setSent(channel);
   };
 

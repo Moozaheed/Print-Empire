@@ -20,7 +20,7 @@ export function CategoryGrid({ onExplore }: { onExplore: (categoryId: string) =>
           {categories.map((category, index) => {
             return (
               <article className="category-card reveal" id={anchoredOnCard.has(category.id) ? category.id : undefined} key={category.id} style={{ transitionDelay: `${index * 60}ms` }}>
-                <Photo src={category.image} sizes="(min-width: 900px) 30vw, (min-width: 640px) 46vw, 92vw" fallbackPosition={category.position} loading="lazy" />
+                <Photo src={category.image} alt={`${category.label} — Print Empire Dubai`} sizes="(min-width: 900px) 30vw, (min-width: 640px) 46vw, 92vw" fallbackPosition={category.position} loading="lazy" />
                 <span className="category-shade" />
                 {/* Desktop shows name + Explore in one bar; smaller screens lay the two out separately. */}
                 <div className="category-bar">

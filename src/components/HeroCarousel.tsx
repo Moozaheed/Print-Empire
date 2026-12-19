@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HERO_AUTOPLAY_MS } from "../config";
 import { categories, categoryById, products } from "../data/catalog";
+import { trackEvent } from "../lib/analytics";
 import { goToProduct, productHref } from "../lib/router";
 import { Icon } from "./Icon";
 import { Photo } from "./Photo";
@@ -71,7 +72,11 @@ export function HeroCarousel() {
             aria-hidden={activeCategory !== item.id}
             key={item.id}
           >
-            <h1>{item.headline} <em>{item.accent}</em></h1>
+            {activeCategory === item.id ? (
+              <h1>{item.headline} <em>{item.accent}</em></h1>
+            ) : (
+              <h2 className="carousel-sub-heading">{item.headline} <em>{item.accent}</em></h2>
+            )}
           </div>
         ))}
       </div>
@@ -100,14 +105,30 @@ export function HeroCarousel() {
           return (
             <button
               className={`arc-card ${positionClass(offset)} ${offset === 0 ? "is-active" : ""}`}
-              onClick={() => goToProduct(item.id)}
+              onClick={() => {
+                trackEvent("product_click", {
+                  product_id: item.id,
+                  product_name: item.name,
+                  category_id: item.categoryId,
+                  list_location: "hero_carousel",
+                  conversion_type: "secondary_engagement",
+                });
+                goToProduct(item.id);
+              }}
               aria-label={`${item.name}, ${categoryById(item.categoryId).label}${offset === 0 ? " (current)" : ""}`}
               aria-current={offset === 0 ? "true" : undefined}
               tabIndex={visible ? 0 : -1}
               aria-hidden={!visible}
               key={item.id}
             >
-              <Photo src={item.image} sizes="(min-width: 900px) 360px, 260px" fallbackPosition={item.position} loading={visible ? "eager" : "lazy"} />
+              <Photo
+                src={item.image}
+                alt={`${item.name} — ${categoryById(item.categoryId).label} in Dubai`}
+                sizes="(min-width: 900px) 360px, 260px"
+                fallbackPosition={item.position}
+                loading={visible ? "eager" : "lazy"}
+                fetchPriority={offset === 0 ? "high" : undefined}
+              />
               <span className="card-shade" />
               <span className="card-copy"><strong>{item.name}</strong></span>
             </button>
@@ -120,8 +141,39 @@ export function HeroCarousel() {
 
       <div className="carousel-bottom">
         <div className="hero-buttons">
-          <a href="#quote" className="button button-pink" onClick={quoteClick(openQuote, { product: products[slide].name })}>Get a quote <Icon name="arrow" /></a>
-          <a href={productHref(products[slide].id)} className="button button-glass">Browse products</a>
+          <a
+            href="#quote"
+            className="button button-pink"
+            onClick={(event) => {
+              trackEvent("quote_click", {
+                button_location: "hero",
+                product_name: products[slide].name,
+                conversion_type: "secondary_engagement",
+              });
+              quoteClick(openQuote, { product: products[slide].name })(event);
+            }}
+          >
+            Get a quote <Icon name="arrow" />
+          </a>
+          <a
+            href={productHref(products[slide].id)}
+            className="button button-glass"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+              event.preventDefault();
+              const current = products[slide];
+              trackEvent("product_click", {
+                product_id: current.id,
+                product_name: current.name,
+                category_id: current.categoryId,
+                list_location: "hero_browse_button",
+                conversion_type: "secondary_engagement",
+              });
+              goToProduct(current.id);
+            }}
+          >
+            Browse products
+          </a>
         </div>
       </div>
     </section>

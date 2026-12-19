@@ -1,5 +1,6 @@
 import { useMemo, useState, type KeyboardEvent } from "react";
 import { categories, categoryById, products } from "../data/catalog";
+import { trackEvent } from "../lib/analytics";
 import { useSiteActions } from "../lib/siteActions";
 import { goToProduct } from "../lib/router";
 import { Icon } from "./Icon";
@@ -89,7 +90,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           <ul className="search-results" id="search-results" role="listbox" aria-label="Matching products">
             {results.map((item, index) => (
               <li key={item.id} id={`search-option-${item.id}`} role="option" aria-selected={index === cursor}>
-                <button type="button" className={index === cursor ? "is-active" : ""} onMouseEnter={() => setCursor(index)} onClick={() => { onClose(); goToProduct(item.id); }}>
+                <button type="button" className={index === cursor ? "is-active" : ""} onMouseEnter={() => setCursor(index)} onClick={() => { trackEvent("product_click", { product_id: item.id, product_name: item.name, category_id: item.categoryId, list_location: "search_dialog", conversion_type: "secondary_engagement" }); onClose(); goToProduct(item.id); }}>
                   <Photo src={item.image} sizes="56px" loading="lazy" fallbackPosition={item.position} />
                   <span><strong>{item.name}</strong><small>{categoryById(item.categoryId).label}</small></span>
                   <Icon name="arrow" size={17} />

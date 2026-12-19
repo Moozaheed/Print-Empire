@@ -18,6 +18,7 @@ import { categories, productById, products, sitePhotos } from "./data/catalog";
 import { AllProductsPage } from "./pages/AllProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductPage } from "./pages/ProductPage";
+import { trackEvent, trackPageView } from "./lib/analytics";
 import { allProductsHref, goHome, goToProducts, isProductRoute, parseLocation, productHref, useLocation } from "./lib/router";
 import { applySeo } from "./lib/headManager";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
@@ -45,7 +46,14 @@ function App() {
   const appRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const route = parseLocation(location);
-  useEffect(() => { applySeo(route); }, [location]);
+  useEffect(() => {
+    applySeo(route);
+    trackPageView(
+      typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` : location,
+      document.title,
+      route.page,
+    );
+  }, [location]);
 
   // Scroll handling between the homepage and product pages.
   const homeScroll = useRef<{ hash: string; y: number } | null>(null);

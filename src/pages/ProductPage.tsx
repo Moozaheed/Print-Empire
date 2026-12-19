@@ -4,7 +4,8 @@ import { Photo } from "../components/Photo";
 import { whatsappLink } from "../config";
 import { categoryLabel, getProductDetails, relatedProducts, type GalleryView, type ProductDetails } from "../data/productDetails";
 import { reviewsFor } from "../data/reviews";
-import { ALL_PRODUCTS_HREF, allProductsHref, goHome, productHref } from "../lib/router";
+import { trackEvent, trackProductView } from "../lib/analytics";
+import { ALL_PRODUCTS_HREF, allProductsHref, productHref } from "../lib/router";
 import { useMediaQuery } from "../lib/useMediaQuery";
 
 export function ProductPage({ id }: { id: string }) {
@@ -33,7 +34,8 @@ function ProductView({ details }: { details: ProductDetails }) {
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
-  }, [details.title]);
+    trackProductView(product.id, product.name, product.categoryId);
+  }, [product.id, product.name, product.categoryId]);
 
   const isDesktop = useMediaQuery("(min-width: 900px)");
   const whatsappMessage = `Hi Print Empire, I'd like a quote for ${details.title}.`;
@@ -67,7 +69,20 @@ function ProductView({ details }: { details: ProductDetails }) {
                 Phones and tablets: button first, dropdowns further down the page. */}
             {isDesktop && <InfoAccordion details={details} />}
             <div className="pd-ctas">
-              <a className="button pd-whatsapp" href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">
+              <a
+                className="button pd-whatsapp"
+                href={whatsappLink(whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("whatsapp_click", {
+                    button_location: "product_page",
+                    product_name: product.name,
+                    category_id: product.categoryId,
+                    conversion_type: "primary_lead",
+                  })
+                }
+              >
                 <Icon name="whatsapp" size={22} /> Instant Quote on WhatsApp
               </a>
             </div>
@@ -84,9 +99,21 @@ function ProductView({ details }: { details: ProductDetails }) {
             <ul className="all-product-grid pd-related-grid">
               {relatedProducts(product.id).map((item) => (
                 <li key={item.id}>
-                  <a className="all-product-card" href={productHref(item.id)}>
+                  <a
+                    className="all-product-card"
+                    href={productHref(item.id)}
+                    onClick={() =>
+                      trackEvent("product_click", {
+                        product_id: item.id,
+                        product_name: item.name,
+                        category_id: item.categoryId,
+                        list_location: "product_related",
+                        conversion_type: "secondary_engagement",
+                      })
+                    }
+                  >
                     <span className="all-product-visual">
-                      <Photo src={item.image} alt="" sizes="(min-width: 900px) 22vw, 46vw" fallbackPosition={item.position} loading="lazy" />
+                      <Photo src={item.image} alt={`${item.name} — Print Empire Dubai`} sizes="(min-width: 900px) 22vw, 46vw" fallbackPosition={item.position} loading="lazy" />
                     </span>
                     <span className="all-product-info">
                       <strong>{item.name}</strong>

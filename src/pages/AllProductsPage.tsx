@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "../components/Icon";
 import { Photo } from "../components/Photo";
 import { categories, products } from "../data/catalog";
-import { productHref } from "../lib/router";
+import { trackEvent } from "../lib/analytics";
+import { goToProduct, productHref } from "../lib/router";
 
 const categoryIcons: Record<string, IconName> = {
   "signage-display": "catSignage",
@@ -149,11 +150,23 @@ export function AllProductsPage({ initialCategory }: { initialCategory?: string 
                       className="ap-card"
                       href={productHref(item.id)}
                       aria-label={`${item.name}: view details and get a quote`}
+                      onClick={(event) => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+                        event.preventDefault();
+                        trackEvent("product_click", {
+                          product_id: item.id,
+                          product_name: item.name,
+                          category_id: item.categoryId,
+                          list_location: "all_products_page",
+                          conversion_type: "secondary_engagement",
+                        });
+                        goToProduct(item.id);
+                      }}
                     >
                       <span className="ap-card-visual">
                         <Photo
                           src={item.image}
-                          alt={item.name}
+                          alt={`${item.name} — ${category.label} in Dubai`}
                           sizes="(min-width: 1120px) 22vw, (min-width: 780px) 30vw, 46vw"
                           fallbackPosition={item.position}
                           loading="lazy"

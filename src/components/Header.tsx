@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { categories, products } from "../data/catalog";
-import { ALL_PRODUCTS_HREF, allProductsHref, CONTACT_HREF, goToProduct } from "../lib/router";
+import { trackEvent } from "../lib/analytics";
+import { ALL_PRODUCTS_HREF, allProductsHref, CONTACT_HREF, goToProduct, navigate } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
@@ -156,6 +157,12 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
             className={activeKey === "all" ? "is-active" : ""}
             aria-current={activeKey === "all" ? "page" : undefined}
             onMouseEnter={() => setProductsMenuOpen(false)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+              event.preventDefault();
+              setProductsMenuOpen(false);
+              navigate(ALL_PRODUCTS_HREF);
+            }}
           >
             All Products
           </a>
@@ -163,6 +170,12 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
           <a
             href="/#past-work"
             onMouseEnter={() => setProductsMenuOpen(false)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+              event.preventDefault();
+              setProductsMenuOpen(false);
+              showProducts({});
+            }}
           >
             Past Work
           </a>
@@ -172,6 +185,13 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
             className={activeKey === "contact" ? "is-active" : ""}
             aria-current={activeKey === "contact" ? "page" : undefined}
             onMouseEnter={() => setProductsMenuOpen(false)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+              event.preventDefault();
+              setProductsMenuOpen(false);
+              trackEvent("contact_click", { button_location: "header_nav", conversion_type: "secondary_engagement" });
+              navigate(CONTACT_HREF);
+            }}
           >
             Contact
           </a>
@@ -192,7 +212,13 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
           <a
             className="button button-dark button-small header-quote"
             href={CONTACT_HREF}
-            onClick={() => setProductsMenuOpen(false)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+              event.preventDefault();
+              setProductsMenuOpen(false);
+              trackEvent("quote_click", { button_location: "header_quote", conversion_type: "secondary_engagement" });
+              navigate(CONTACT_HREF);
+            }}
           >
             Get a quote <Icon name="arrow" size={16} />
           </a>
@@ -284,6 +310,13 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
                         className="pe-submenu-item"
                         onClick={() => {
                           setProductsMenuOpen(false);
+                          trackEvent("product_click", {
+                            product_id: item.id,
+                            product_name: item.name,
+                            category_id: item.categoryId,
+                            list_location: "header_mega_menu",
+                            conversion_type: "secondary_engagement",
+                          });
                           goToProduct(item.id);
                         }}
                       >
@@ -317,7 +350,12 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
             href={allProductsHref(category.id)}
             className={activeKey === category.id ? "is-active" : ""}
             aria-current={activeKey === category.id ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+              event.preventDefault();
+              setMenuOpen(false);
+              navigate(allProductsHref(category.id));
+            }}
           >
             {category.label}<Icon name="arrow" size={17} />
           </a>
@@ -325,7 +363,13 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
         <a
           className="button button-pink mobile-menu-quote"
           href={CONTACT_HREF}
-          onClick={() => setMenuOpen(false)}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+            event.preventDefault();
+            setMenuOpen(false);
+            trackEvent("quote_click", { button_location: "mobile_menu_quote", conversion_type: "secondary_engagement" });
+            navigate(CONTACT_HREF);
+          }}
         >
           Get a quote <Icon name="arrow" />
         </a>

@@ -1,5 +1,6 @@
 import { categories, categoryById, products } from "../data/catalog";
-import { allProductsHref, productHref } from "../lib/router";
+import { trackEvent } from "../lib/analytics";
+import { allProductsHref, goToProduct, productHref } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { PHONE_QUERY, useMediaQuery } from "../lib/useMediaQuery";
 import { Icon } from "./Icon";
@@ -69,9 +70,25 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
             <ul className="all-product-grid">
               {previewItems.map((item) => (
                 <li key={item.id}>
-                  <a className="all-product-card" href={productHref(item.id)} aria-label={`${item.name}: view details and get a quote`}>
+                  <a
+                    className="all-product-card"
+                    href={productHref(item.id)}
+                    aria-label={`${item.name}: view details and get a quote`}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+                      event.preventDefault();
+                      trackEvent("product_click", {
+                        product_id: item.id,
+                        product_name: item.name,
+                        category_id: item.categoryId,
+                        list_location: "homepage_all_products",
+                        conversion_type: "secondary_engagement",
+                      });
+                      goToProduct(item.id);
+                    }}
+                  >
                     <span className="all-product-visual">
-                      <Photo src={item.image} alt="" sizes="(min-width: 900px) 18vw, (min-width: 640px) 31vw, 46vw" fallbackPosition={item.position} loading="lazy" />
+                      <Photo src={item.image} alt={`${item.name} — Print Empire Dubai`} sizes="(min-width: 900px) 18vw, (min-width: 640px) 31vw, 46vw" fallbackPosition={item.position} loading="lazy" />
                     </span>
                     <span className="all-product-info">
                       <strong>{item.name}</strong>
