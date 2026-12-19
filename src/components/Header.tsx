@@ -12,14 +12,14 @@ import { Logo } from "./Logo";
 export type NavItem = { key: string; label: string; href: string; category?: string };
 
 export const navItems: NavItem[] = [
-  { key: "all", label: "All Products", href: "#all-products", category: "all" },
-  { key: "signage-display", label: "Signage", href: "#all-products", category: "signage-display" },
-  { key: "printing-stationery", label: "Printing", href: "#all-products", category: "printing-stationery" },
-  { key: "stickers-labels-cards", label: "Stickers & Cards", href: "#all-products", category: "stickers-labels-cards" },
-  { key: "apparel-embroidery", label: "Apparel", href: "#all-products", category: "apparel-embroidery" },
-  { key: "branding-packaging", label: "Branding & Boxes", href: "#all-products", category: "branding-packaging" },
-  { key: "corporate-gifts-engraving", label: "Gifts & Engraving", href: "#all-products", category: "corporate-gifts-engraving" },
-  { key: "contact", label: "Contact", href: "#/contact" },
+  { key: "all", label: "All Products", href: "/products", category: "all" },
+  { key: "signage-display", label: "Signage", href: "/products/signage-display", category: "signage-display" },
+  { key: "printing-stationery", label: "Printing", href: "/products/printing-stationery", category: "printing-stationery" },
+  { key: "stickers-labels-cards", label: "Stickers & Cards", href: "/products/stickers-labels-cards", category: "stickers-labels-cards" },
+  { key: "apparel-embroidery", label: "Apparel", href: "/products/apparel-embroidery", category: "apparel-embroidery" },
+  { key: "branding-packaging", label: "Branding & Boxes", href: "/products/branding-packaging", category: "branding-packaging" },
+  { key: "corporate-gifts-engraving", label: "Gifts & Engraving", href: "/products/corporate-gifts-engraving", category: "corporate-gifts-engraving" },
+  { key: "contact", label: "Contact", href: "/contact" },
 ];
 
 const categoryIcons: Record<string, IconName> = {
@@ -70,7 +70,9 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
       setProductsMenuOpen(false);
     };
     window.addEventListener("hashchange", close);
+    window.addEventListener("pe:navigate", close);
     return () => window.removeEventListener("hashchange", close);
+      window.removeEventListener("pe:navigate", close);
   }, []);
 
   useEffect(() => {
@@ -159,7 +161,7 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
           </a>
 
           <a
-            href="#past-work"
+            href="/#past-work"
             onMouseEnter={() => setProductsMenuOpen(false)}
           >
             Past Work

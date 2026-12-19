@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { SectionHeading } from "./SectionHeading";
 
-const faqs = [
+export const faqs = [
   ["What do you need to prepare a quote?", "Tell us what you need, the quantity, size, finish and your preferred delivery date. If you're unsure, share the goal and we'll help shape the specification."],
   ["Can you help with artwork?", "Yes. We can check supplied artwork, make production-ready adjustments or design your project from the beginning."],
   ["Will I approve the design before printing?", "Yes. You receive a digital proof to check and approve before anything goes into production."],
@@ -60,7 +60,7 @@ export function FaqStack() {
         <div className="section-inner faq-grid">
           <div className="faq-intro">
             <SectionHeading kicker="Questions, answered" title={<>Good to know <em>before we begin.</em></>} copy="Can't find what you need? Send us a message and we'll point you in the right direction." />
-            <a href="#/contact" className="text-link">Ask us anything <Icon name="arrow" /></a>
+            <a href="/contact" className="text-link">Ask us anything <Icon name="arrow" /></a>
             <div className="faq-progress" aria-hidden="true">
               {faqs.map((_, index) => <span key={index} className={index <= active ? "on" : ""} />)}
             </div>

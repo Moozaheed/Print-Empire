@@ -19,9 +19,7 @@ const stats = [
 export function ContactPage() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    document.title = "About & Contact | Print Empire";
     headingRef.current?.focus({ preventScroll: true });
-    return () => { document.title = "Print Empire | Design, Print and Branding"; };
   }, []);
 
   return (

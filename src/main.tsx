@@ -9,9 +9,19 @@ import "@fontsource/outfit/latin-600.css";
 import "@fontsource/outfit/latin-700.css";
 import App from "./App";
 import "./index.css";
+import { installLinkNavigation, redirectLegacyHash } from "./lib/router";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+redirectLegacyHash();
+window.addEventListener("hashchange", redirectLegacyHash); // an old #/product/x link opened while the site is already open
+installLinkNavigation();
+
+const root = document.getElementById("root")!;
+const app = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// Pages are pre-rendered at build time, so attach to the existing HTML. In dev there is none.
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app);
+else ReactDOM.createRoot(root).render(app);

@@ -18,7 +18,7 @@ function ProductNotFound() {
     <section className="pd-page pd-missing">
       <h1>We couldn't find that product.</h1>
       <p>It may have been renamed or removed.</p>
-      <a className="button button-pink" href="#all-products">See all products <Icon name="arrow" /></a>
+      <a className="button button-pink" href={ALL_PRODUCTS_HREF}>See all products <Icon name="arrow" /></a>
     </section>
   );
 }
@@ -32,9 +32,7 @@ function ProductView({ details }: { details: ProductDetails }) {
   ).toFixed(1);
 
   useEffect(() => {
-    document.title = `${details.title} | Print Empire`;
     headingRef.current?.focus({ preventScroll: true });
-    return () => { document.title = "Print Empire | Design, Print and Branding"; };
   }, [details.title]);
 
   const isDesktop = useMediaQuery("(min-width: 900px)");
@@ -46,7 +44,7 @@ function ProductView({ details }: { details: ProductDetails }) {
       <div className="pd-inner">
         <nav className="pd-breadcrumb" aria-label="Breadcrumb">
           <ol>
-            <li><a href="#" onClick={(event) => { event.preventDefault(); goHome(); }}>Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href={ALL_PRODUCTS_HREF}>All Products</a></li>
             <li><a href={allProductsHref(product.categoryId)}>{categoryLabel(product.categoryId)}</a></li>
             <li aria-current="page">{details.navName}</li>

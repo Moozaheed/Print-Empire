@@ -275,7 +275,7 @@ export function PastWorkGallery() {
           {["pw-break-0", "pw-break-1", "pw-break-2"].map((name) => <li className={`pw-break ${name}`} aria-hidden="true" role="presentation" key={name} />)}
         </ul>
         <div className="pw-cta">
-          <a className="pw-action-link" href="#/contact">Start your project <Icon name="arrow" size={15} /></a>
+          <a className="pw-action-link" href="/contact">Start your project <Icon name="arrow" size={15} /></a>
         </div>
       </div>
       {open !== null && items[open] && <Lightbox items={items} index={open} onClose={close} onMove={move} />}

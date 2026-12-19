@@ -18,11 +18,22 @@ import { categories, productById, products, sitePhotos } from "./data/catalog";
 import { AllProductsPage } from "./pages/AllProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductPage } from "./pages/ProductPage";
-import { allProductsHref, goHome, isProductRoute, parseHash, productHref, useHash } from "./lib/router";
+import { allProductsHref, goHome, goToProducts, isProductRoute, parseLocation, productHref, useLocation } from "./lib/router";
+import { applySeo } from "./lib/headManager";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
 
 const footerServices = navItems.filter((item) => item.category && item.category !== "all");
 const chatLink = whatsappLink("Hi Print Empire, I'd like to talk about a project.");
+
+function NotFoundPage() {
+  return (
+    <section className="pd-page pd-missing">
+      <h1>We couldn't find that page.</h1>
+      <p>The link may be old or mistyped. Browse our products or message us on WhatsApp.</p>
+      <a className="button button-pink" href="/products">See all products <Icon name="arrow" /></a>
+    </section>
+  );
+}
 
 function App() {
   const [productFilter, setProductFilter] = useState("all");
@@ -32,8 +43,9 @@ function App() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [expandedBottomCat, setExpandedBottomCat] = useState<string | null>(null);
   const appRef = useRef<HTMLDivElement>(null);
-  const hash = useHash();
-  const route = parseHash(hash);
+  const location = useLocation();
+  const route = parseLocation(location);
+  useEffect(() => { applySeo(route); }, [location]);
 
   // Scroll handling between the homepage and product pages.
   const homeScroll = useRef<{ hash: string; y: number } | null>(null);
@@ -63,7 +75,7 @@ function App() {
       jump(0);
     }
     forceSection.current = false;
-  }, [hash]);
+  }, [location]);
 
   // Navbar highlight follows the catalogue filter while the catalogue is in view,
   // or right after a nav / filter action that is taking the visitor there.
@@ -115,9 +127,11 @@ function App() {
   useEffect(() => {
     const closeBottom = () => setMobileProductsOpen(false);
     window.addEventListener("hashchange", closeBottom);
+    window.addEventListener("pe:navigate", closeBottom);
     window.addEventListener("pe:close-bottom-products", closeBottom);
     return () => {
       window.removeEventListener("hashchange", closeBottom);
+      window.removeEventListener("pe:navigate", closeBottom);
       window.removeEventListener("pe:close-bottom-products", closeBottom);
     };
   }, []);
@@ -171,13 +185,14 @@ function App() {
         {route.page === "product" ? <ProductPage id={route.id} />
           : route.page === "all-products" ? <AllProductsPage key={route.category ?? "all"} initialCategory={route.category} />
           : route.page === "contact" ? <ContactPage />
+          : route.page === "not-found" ? <NotFoundPage />
           : (
         <>
         <HeroCarousel />
 
         <ServiceHighlights />
 
-        <CategoryGrid onExplore={(category) => { window.location.hash = allProductsHref(category); }} />
+        <CategoryGrid onExplore={(category) => goToProducts(category)} />
 
         <PopularPicks />
 
