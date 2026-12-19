@@ -96,7 +96,6 @@ export function ProductWheel({ items }: { items: Product[] }) {
   };
 
   if (!count) return null;
-  const current = items[active] ?? items[0];
 
   return (
     <div className="wheel" aria-roledescription="carousel" aria-label="Products">
@@ -164,18 +163,6 @@ export function ProductWheel({ items }: { items: Product[] }) {
             </article>
           );
         })}
-      </div>
-
-      <div className="wheel-controls">
-        <button type="button" className="wheel-arrow" aria-label="Previous product" onClick={() => step(-1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" /></svg>
-        </button>
-        <span className="wheel-count" aria-live="polite">
-          <span className="sr-only">{current.name}, </span>{active + 1} / {count}
-        </span>
-        <button type="button" className="wheel-arrow" aria-label="Next product" onClick={() => step(1)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
-        </button>
       </div>
     </div>
   );

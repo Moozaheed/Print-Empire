@@ -31,6 +31,14 @@ const paths = {
   whatsapp: <><path d="M20 11.5a8.3 8.3 0 0 1-12.3 7.3L3 20l1.3-4.5A8.3 8.3 0 1 1 20 11.5Z" /><path d="M8.5 8.2c.6 3.2 2.3 4.9 5.5 5.6" /></>,
   wrench: <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z" />,
   zap: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />,
+  instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></>,
+  facebook: <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3.2l.8-4H12V7a1 1 0 0 1 1-1h2V3Z" />,
+  catSignage: <><rect x="3" y="4" width="18" height="11" rx="2" /><path d="M7 9h10M9 15v5M15 15v5M6 20h12" /></>,
+  catPrint: <><path d="M6 9V4h12v5" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M7 14h10v6H7z" /></>,
+  catStickers: <><path d="M12 3a9 9 0 1 0 9 9h-6a3 3 0 0 1-3-3V3Z" /><path d="M12 3l9 9" /></>,
+  catApparel: <><path d="M8 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4-3a4 4 0 0 1-8 0Z" /></>,
+  catPackaging: <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="M4 7.5 12 12l8-4.5M12 12v9M8 5.25l8 4.5" /></>,
+  catGifts: <><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13" /><path d="M12 8H8.5a2.5 2.5 0 0 1 0-5C10.8 3 12 8 12 8Zm0 0h3.5a2.5 2.5 0 0 0 0-5C13.2 3 12 8 12 8Z" /></>,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;

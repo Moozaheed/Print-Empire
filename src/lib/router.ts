@@ -17,9 +17,18 @@ export type Route =
 export function parseHash(hash: string): Route {
   const match = /^#\/product\/([\w-]+)/.exec(hash);
   if (match) return { page: "product", id: match[1] };
-  const allMatch = /^#\/all-products(?:\/([\w-]+))?\/?$/.exec(hash);
-  if (allMatch) return { page: "all-products", category: allMatch[1] };
+  const allMatch = /^#\/all-products(?:\/([\w-]+))?(?:\?([^#]*))?\/?$/.exec(hash);
+  if (allMatch) {
+    const queryCat = allMatch[2] ? new URLSearchParams(allMatch[2]).get("category") ?? undefined : undefined;
+    return { page: "all-products", category: allMatch[1] ?? queryCat };
+  }
   if (/^#\/(contact|about)\/?$/.test(hash)) return { page: "contact" };
+  if (typeof window !== "undefined") {
+    const searchCat = new URLSearchParams(window.location.search).get("category");
+    if (searchCat || /^\/products\/?$/.test(window.location.pathname)) {
+      return { page: "all-products", category: searchCat ?? undefined };
+    }
+  }
   const section = hash.replace(/^#/, "");
   return section && !section.startsWith("/") ? { page: "home", section } : { page: "home" };
 }

@@ -66,7 +66,7 @@ export function ContactPage() {
           <ul className="ct-cards">
             <li className="ct-card">
               <span className="ct-card-icon"><Icon name="pin" size={22} /></span>
-              <h3>Headquarters</h3>
+              <h3>Office</h3>
               <address>{CONTACT.address}</address>
               <a className="ct-link" href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer">View on Map <Icon name="arrow" size={15} /></a>
             </li>
@@ -89,7 +89,7 @@ export function ContactPage() {
             <li className="ct-card ct-map-card">
               <a href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" aria-label="Open our location in Google Maps (opens in a new tab)">
                 <MapArt />
-                <span className="ct-map-label"><Icon name="map" size={16} /> Dubai, UAE</span>
+                <span className="ct-map-label"><Icon name="map" size={16} /> Naif, Deira, Dubai, UAE</span>
               </a>
             </li>
           </ul>

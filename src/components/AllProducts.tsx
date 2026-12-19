@@ -1,4 +1,4 @@
-import { categoryById } from "../data/catalog";
+import { categories, categoryById, products } from "../data/catalog";
 import { allProductsHref, productHref } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { PHONE_QUERY, useMediaQuery } from "../lib/useMediaQuery";
@@ -19,9 +19,15 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
   const isDesktopGrid = useMediaQuery("(min-width: 900px)");
   const visible = searchProducts(query).filter((item) => filter === "all" || item.categoryId === filter);
   const filterLabel = filter === "all" ? "" : categoryById(filter)?.label;
-  // Homepage grid shows 2 rows (5x2 = 10 on desktop, 3x2 = 6 on tablet).
+  // Homepage grid shows 2 rows on desktop/tablet; mobile wheel shows 18 products (3 per category).
   const twoRowLimit = isDesktopGrid ? 10 : 6;
-  const previewItems = visible.slice(0, twoRowLimit);
+  const mobileWheelItems =
+    !query && filter === "all"
+      ? categories.flatMap((cat) =>
+          products.filter((item) => item.categoryId === cat.id).slice(0, 3),
+        )
+      : visible;
+  const previewItems = isPhone ? mobileWheelItems : visible.slice(0, twoRowLimit);
 
   return (
     <section className="section all-products-section" id="all-products" aria-labelledby="all-products-title">

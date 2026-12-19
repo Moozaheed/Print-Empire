@@ -177,7 +177,7 @@ function App() {
 
         <ServiceHighlights />
 
-        <CategoryGrid onExplore={(category) => showProducts({ category })} />
+        <CategoryGrid onExplore={(category) => { window.location.hash = allProductsHref(category); }} />
 
         <PopularPicks />
 
@@ -247,11 +247,21 @@ function App() {
             <p>Design, print and branding made to build your empire.</p>
             <a className="footer-contact" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay} (opens in a new tab)`}><Icon name="whatsapp" /> {CONTACT.whatsappDisplay}</a>
             <a className="footer-contact" href={emailLink()}><Icon name="quote" /> {CONTACT.emailDisplay}</a>
+            <div className="footer-socials" aria-label="Social media">
+              <a className="footer-social-link" href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+                <Icon name="instagram" size={18} />
+                <span>Instagram</span>
+              </a>
+              <a className="footer-social-link" href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+                <Icon name="facebook" size={18} />
+                <span>Facebook</span>
+              </a>
+            </div>
           </div>
           <div className="footer-links footer-visit">
-            <h3>Visit or call</h3>
+            <h3>Office</h3>
             <p>{CONTACT.address}</p>
-            {CONTACT.hours.slice(0, 1).map((line) => <p key={line.days}>{line.days}: {line.time}</p>)}
+            {CONTACT.hours.map((line) => <p key={line.days}>{line.days}: {line.time}</p>)}
             <a href={phoneLink}>{CONTACT.phoneDisplay}</a>
           </div>
           <nav className="footer-links footer-services" aria-label="Services">

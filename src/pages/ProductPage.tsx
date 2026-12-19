@@ -4,8 +4,7 @@ import { Photo } from "../components/Photo";
 import { whatsappLink } from "../config";
 import { categoryLabel, getProductDetails, relatedProducts, type GalleryView, type ProductDetails } from "../data/productDetails";
 import { reviewsFor } from "../data/reviews";
-import { goHome, productHref } from "../lib/router";
-import { useSiteActions } from "../lib/siteActions";
+import { ALL_PRODUCTS_HREF, allProductsHref, goHome, productHref } from "../lib/router";
 import { useMediaQuery } from "../lib/useMediaQuery";
 
 export function ProductPage({ id }: { id: string }) {
@@ -25,7 +24,6 @@ function ProductNotFound() {
 }
 
 function ProductView({ details }: { details: ProductDetails }) {
-  const { showProducts } = useSiteActions();
   const { product } = details;
   const headingRef = useRef<HTMLHeadingElement>(null);
   const reviews = useMemo(() => reviewsFor(product.id), [product.id]);
@@ -49,8 +47,8 @@ function ProductView({ details }: { details: ProductDetails }) {
         <nav className="pd-breadcrumb" aria-label="Breadcrumb">
           <ol>
             <li><a href="#" onClick={(event) => { event.preventDefault(); goHome(); }}>Home</a></li>
-            <li><a href="#all-products" onClick={(event) => { event.preventDefault(); showProducts({}); }}>All Products</a></li>
-            <li><a href="#all-products" onClick={(event) => { event.preventDefault(); showProducts({ category: product.categoryId }); }}>{categoryLabel(product.categoryId)}</a></li>
+            <li><a href={ALL_PRODUCTS_HREF}>All Products</a></li>
+            <li><a href={allProductsHref(product.categoryId)}>{categoryLabel(product.categoryId)}</a></li>
             <li aria-current="page">{details.navName}</li>
           </ol>
         </nav>

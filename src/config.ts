@@ -16,15 +16,17 @@ export const CONTACT = {
   emailDisplay: "info.printempireuae@gmail.com",
   /** Second address shown on the Contact page. */
   supportEmail: "support@printempire.ae",
-  address: "128 Print Empire Plaza, Suite 400, Dubai, UAE 10001",
+  address: "Naif, Deira, Dubai, UAE",
   /** Opens in Google Maps. Replace with your Google Maps share link for an exact pin. */
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("128 Print Empire Plaza, Suite 400, Dubai, UAE"),
-  /** SAMPLE hours: confirm before going live. Shown on the Contact page and in the footer. */
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Naif, Deira, Dubai, UAE"),
+  /** Shown on the Contact page and in the footer. */
   hours: [
-    { days: "Monday – Friday", time: "9:00 AM – 7:00 PM" },
-    { days: "Saturday", time: "10:00 AM – 4:00 PM" },
+    { days: "Monday – Saturday", time: "9:00 AM – 12:00 PM" },
     { days: "Sunday", time: "Closed" },
+    { days: "Online Order", time: "24/7" },
   ],
+  instagramUrl: "https://www.instagram.com/",
+  facebookUrl: "https://www.facebook.com/",
 };
 
 /**
@@ -58,7 +60,7 @@ export const emailLink = (subject?: string, body?: string) => {
 };
 
 /** Hero slideshow timing (ms). */
-export const HERO_AUTOPLAY_MS = 4000;
+export const HERO_AUTOPLAY_MS = 3200;
 
 /**
  * Shows the "Upload" control in the Our Past Work gallery.

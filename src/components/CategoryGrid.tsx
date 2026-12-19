@@ -1,4 +1,5 @@
 import { categories } from "../data/catalog";
+import { allProductsHref } from "../lib/router";
 import { Photo } from "./Photo";
 
 // Category ids that have no dedicated section get their nav anchor on the card itself.
@@ -27,7 +28,7 @@ export function CategoryGrid({ onExplore }: { onExplore: (categoryId: string) =>
                   <h3>{category.label}</h3>
                   <p>{category.description}</p>
                 </div>
-                <a className="category-explore" href="#all-products" onClick={(event) => { event.preventDefault(); onExplore(category.id); }} aria-label={`Explore ${category.label}`}>
+                <a className="category-explore" href={allProductsHref(category.id)} onClick={(event) => { event.preventDefault(); onExplore(category.id); }} aria-label={`Explore ${category.label}`}>
                   Explore<span className="category-explore-arrow" aria-hidden="true"> →</span>
                 </a>
                 </div>

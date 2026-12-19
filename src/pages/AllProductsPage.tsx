@@ -1,24 +1,31 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "../components/Icon";
 import { Photo } from "../components/Photo";
 import { categories, products } from "../data/catalog";
 import { productHref } from "../lib/router";
 
 const categoryIcons: Record<string, IconName> = {
-  "signage-display": "spark",
-  "printing-stationery": "file",
-  "stickers-labels-cards": "eye",
-  "apparel-embroidery": "shield",
-  "branding-packaging": "package",
-  "corporate-gifts-engraving": "cube",
+  "signage-display": "catSignage",
+  "printing-stationery": "catPrint",
+  "stickers-labels-cards": "catStickers",
+  "apparel-embroidery": "catApparel",
+  "branding-packaging": "catPackaging",
+  "corporate-gifts-engraving": "catGifts",
 };
 
 export function AllProductsPage({ initialCategory }: { initialCategory?: string }) {
-  const [selectedCategory, setSelectedCategory] = useState<string>(
-    initialCategory && categories.some((c) => c.id === initialCategory)
-      ? initialCategory
-      : "all",
-  );
+  const resolveCategory = (cat?: string) => {
+    const fromSearch =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("category") ?? undefined
+        : undefined;
+    const candidate = cat ?? fromSearch;
+    return candidate && categories.some((c) => c.id === candidate) ? candidate : "all";
+  };
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => resolveCategory(initialCategory));
+  useEffect(() => {
+    setSelectedCategory(resolveCategory(initialCategory));
+  }, [initialCategory]);
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -46,12 +53,8 @@ export function AllProductsPage({ initialCategory }: { initialCategory?: string 
             <div>
               <span className="ap-eyebrow">All Products</span>
               <h1 id="ap-page-title" className="ap-title">
-                Every product, <em>in one place.</em>
+                Every product <em>in one place</em>
               </h1>
-              <p className="ap-subtitle">
-                Browse our complete catalog across signage, printing, stickers,
-                apparel, packaging, and corporate gifts.
-              </p>
             </div>
 
             <div className="ap-search-wrap">

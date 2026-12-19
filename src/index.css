@@ -307,9 +307,9 @@ h1 em, h2 em { color: var(--pink); font-style: normal; }
   opacity: 0;
   transform: translateX(-50%) scale(.65);
   transition:
-    transform 1.1s cubic-bezier(.65, 0, .35, 1),
-    opacity 1.1s cubic-bezier(.65, 0, .35, 1),
-    filter 1.1s cubic-bezier(.65, 0, .35, 1);
+    transform .78s cubic-bezier(.65, 0, .35, 1),
+    opacity .78s cubic-bezier(.65, 0, .35, 1),
+    filter .78s cubic-bezier(.65, 0, .35, 1);
   will-change: transform;
 }
 
@@ -321,7 +321,7 @@ h1 em, h2 em { color: var(--pink); font-style: normal; }
   transform: scale(1);
 }
 
-.arc-card.is-active img { animation: card-ken-burns 4s linear forwards; }
+.arc-card.is-active img { animation: card-ken-burns 3.2s linear forwards; }
 .curved-hero.is-paused .arc-card.is-active img { animation-play-state: paused; }
 @keyframes card-ken-burns { to { transform: scale(1.12); } }
 
@@ -2090,8 +2090,24 @@ html.modal-open { overflow: hidden; }
   .arc-stage { height: calc(min(72vw, 310px) + 10px); }
   .carousel-bottom { margin-top: 58px; }
 
-  .category-copy { inset: auto 10px 12px; text-align: center; }
-  .category-copy h3 { margin: 0; }
+  .category-copy {
+    inset: auto 10px 12px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+  }
+  .category-copy h3 {
+    margin: 0;
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(12, 10, 14, .76);
+    border: 1px solid rgba(255, 255, 255, .16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
   .category-copy p { display: none; }
   .category-explore {
     inset: 0;
@@ -2114,9 +2130,12 @@ html.modal-open { overflow: hidden; }
    The wheel component only renders on phones; tablet and desktop keep the grid.
    ===================================================================== */
 @media (max-width: 639px) {
-  .all-products-section { overflow-x: clip; }
+  .all-products-section { overflow-x: clip; padding-block: 42px 36px; }
+  .all-products-section .eyebrow { display: none; }
   .all-products-section .heading-row { align-items: center; gap: 0; text-align: center; }
   .all-products-section .section-heading { margin-inline: auto; text-align: center; }
+  .all-products-section .section-heading h2 { font-size: clamp(25px, 6.8vw, 31px); }
+  .all-products-cta { margin-top: 22px; }
 }
 
 .wheel { --cw: min(64vw, 268px); margin-top: 14px; }
@@ -3368,5 +3387,34 @@ body {
 
 .bulk-panel .button-dark:hover {
   background: var(--pink);
+  color: #ffffff;
+}
+
+/* ---------- Footer Social Links ---------- */
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .04);
+  color: rgba(255, 255, 255, .88);
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+.footer-social-link:hover {
+  border-color: rgba(233, 54, 114, .6);
+  background: rgba(233, 54, 114, .12);
   color: #ffffff;
 }
