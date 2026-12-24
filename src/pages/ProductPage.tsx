@@ -27,10 +27,6 @@ function ProductNotFound() {
 function ProductView({ details }: { details: ProductDetails }) {
   const { product } = details;
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const reviews = useMemo(() => reviewsFor(product.id), [product.id]);
-  const averageRating = (
-    reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
-  ).toFixed(1);
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
@@ -58,11 +54,6 @@ function ProductView({ details }: { details: ProductDetails }) {
 
           <div className="pd-info">
             <h1 id="pd-title" ref={headingRef} tabIndex={-1}>{details.title}</h1>
-            <div className="pd-rating-summary" aria-label={`Rated ${averageRating} out of 5 from ${reviews.length} reviews`}>
-              <span className="pd-rating-stars" aria-hidden="true">★★★★★</span>
-              <strong>{averageRating}</strong>
-              <span>({reviews.length} reviews)</span>
-            </div>
             <p className="pd-description">{details.description}</p>
 
             {/* Desktop: dropdowns sit in this column with the WhatsApp button below them.
