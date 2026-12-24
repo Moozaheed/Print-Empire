@@ -4,6 +4,7 @@ import { trackEvent } from "../lib/analytics";
 import { ALL_PRODUCTS_HREF, allProductsHref, CONTACT_HREF, goToProduct, navigate } from "../lib/router";
 import { useSiteActions } from "../lib/siteActions";
 import { Icon, type IconName } from "./Icon";
+import { categoryIcons } from "../lib/categoryIcons";
 import { Logo } from "./Logo";
 import { SHOW_PAST_WORK } from "../config";
 
@@ -23,15 +24,6 @@ export const navItems: NavItem[] = [
   { key: "corporate-gifts-engraving", label: "Gifts & Engraving", href: "/products/corporate-gifts-engraving", category: "corporate-gifts-engraving" },
   { key: "contact", label: "Contact", href: "/contact" },
 ];
-
-const categoryIcons: Record<string, IconName> = {
-  "signage-display": "spark",
-  "printing-stationery": "file",
-  "stickers-labels-cards": "eye",
-  "apparel-embroidery": "shield",
-  "branding-packaging": "package",
-  "corporate-gifts-engraving": "cube",
-};
 
 /** `activeKey` is the nav item to underline (one at a time), worked out by App from the page and catalogue filter. */
 export function Header({ activeKey }: { activeKey?: string | null } = {}) {

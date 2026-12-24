@@ -3369,12 +3369,13 @@ body {
 .all-products-section .heading-row { flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .all-products-section .section-heading { max-width: none; margin-inline: auto; text-align: center; }
 
-/* Signage band headline: massive. */
-.signage-feature .feature-content { max-width: 1240px; }
+/* Signage band: big headline, left edge on the same line as the FAQ ("Questions, answered") text. */
+.signage-feature { padding-inline: 5vw; }
+.signage-feature .feature-content { max-width: 1000px; }
 .signage-feature .feature-content h2 {
-  font-size: clamp(52px, 11.5vw, 176px);
-  line-height: .9;
-  letter-spacing: -.055em;
+  font-size: clamp(40px, 6.6vw, 100px);
+  line-height: .95;
+  letter-spacing: -.05em;
   text-wrap: balance;
 }
-.signage-feature .feature-content p { margin-top: 32px; }
+.signage-feature .feature-content p { margin-top: 28px; }

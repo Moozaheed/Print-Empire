@@ -1,18 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "../components/Icon";
+import { categoryIcons } from "../lib/categoryIcons";
 import { Photo } from "../components/Photo";
 import { categories, products } from "../data/catalog";
 import { trackEvent } from "../lib/analytics";
 import { goToProduct, productHref } from "../lib/router";
-
-const categoryIcons: Record<string, IconName> = {
-  "signage-display": "catSignage",
-  "printing-stationery": "catPrint",
-  "stickers-labels-cards": "catStickers",
-  "apparel-embroidery": "catApparel",
-  "branding-packaging": "catPackaging",
-  "corporate-gifts-engraving": "catGifts",
-};
 
 export function AllProductsPage({ initialCategory }: { initialCategory?: string }) {
   const resolveCategory = (cat?: string) => {
