@@ -962,15 +962,6 @@ h1 em, h2 em { color: var(--pink); font-style: normal; }
 /* ---------- Footer ---------- */
 
 footer { padding: 75px 6vw 100px; color: white; background: var(--black); border-top: 1px solid rgba(255,255,255,.1); }
-.footer-inner { max-width: 1320px; margin: auto; display: grid; gap: 42px; }
-.footer-brand p { max-width: 280px; margin: 24px 0; color: rgba(255,255,255,.52); font-size: 13px; line-height: 1.7; }
-.footer-contact { min-height: 44px; display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.8); font-size: 12px; }
-.footer-contact svg { color: var(--pink); }
-.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
-.footer-links h3 { margin: 0 0 7px; color: #b18bc9; font-size: 11px; font-family: "Inter"; letter-spacing: .14em; text-transform: uppercase; }
-.footer-links a, .footer-links p { margin: 0; color: rgba(255,255,255,.58); font-size: 12px; line-height: 1.6; }
-.footer-links a:hover { color: white; }
-.footer-bottom { max-width: 1320px; margin: 55px auto 0; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: rgba(255,255,255,.35); border-top: 1px solid rgba(255,255,255,.1); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
 
 /* ---------- Mobile bottom bar ---------- */
 
@@ -1080,7 +1071,6 @@ footer { padding: 75px 6vw 100px; color: white; background: var(--black); border
   .category-grid { grid-template-columns: repeat(2, 1fr); }
   .all-product-grid { grid-template-columns: repeat(3, 1fr); gap: 24px 14px; }
   .masonry { columns: 2; }
-  .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; }
 }
 
 @media (min-width: 900px) {
@@ -1133,7 +1123,6 @@ footer { padding: 75px 6vw 100px; color: white; background: var(--black); border
   .faq-grid { grid-template-columns: .8fr 1.2fr; gap: 5vw; }
   .faq-sticky { padding-inline: 5vw; }
   .masonry { columns: 3; }
-  .footer-inner { grid-template-columns: 2fr repeat(3, 1fr); }
   .mobile-bottom-bar { display: none; }
   footer { padding-bottom: 42px; }
   .wa-float { right: 24px; bottom: 24px; width: 60px; height: 60px; }
@@ -1150,9 +1139,6 @@ footer { padding: 75px 6vw 100px; color: white; background: var(--black); border
   /* Keep the last content clear of the fixed bar (bar + breathing room + iPhone home indicator). */
   body { padding-bottom: calc(var(--bottom-bar) + 16px + env(safe-area-inset-bottom)); }
   .filters button { min-height: 44px; padding-inline: 16px; font-size: 12px; }
-  .footer-links a { min-height: 44px; display: flex; align-items: center; }
-  .footer-links { gap: 4px; }
-  .footer-links h3 { margin-bottom: 8px; }
   .category-explore { min-height: 44px; }
   .signage-feature { min-height: 560px; padding-block: 80px; }
   .final-cta { min-height: 520px; padding-block: 90px 130px; }
@@ -1179,7 +1165,6 @@ footer { padding: 75px 6vw 100px; color: white; background: var(--black); border
   .why-tip { min-width: 0; padding: 7px 9px; }
   .why-tip strong { font-size: 12px; }
   .why-tip span { font-size: 10px; }
-  .footer-inner { gap: 32px; }
 }
 
 @media (hover: none) {
@@ -1365,7 +1350,6 @@ html.modal-open { overflow: hidden; }
 
 .back-to-top { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: rgba(255,255,255,.6); transition: color .2s ease; }
 .back-to-top:hover { color: white; }
-.footer-links a, .footer-contact { transition: color .2s ease; }
 .mobile-bottom-bar a { transition: color .2s ease; }
 .mobile-bottom-bar a:hover { color: #e5e5e5; }
 .mobile-bottom-bar a.is-active:hover { color: #f472b6; }
@@ -1385,17 +1369,9 @@ html.modal-open { overflow: hidden; }
 /* Touch screens wider than the phone layout (tablets in landscape, touch laptops). */
 @media (pointer: coarse) {
   .filters button { min-height: 44px; padding-inline: 16px; }
-  .footer-links a { min-height: 44px; display: flex; align-items: center; }
   .back-to-top { min-height: 44px; }
 }
 .back-to-top svg { transform: rotate(-90deg); }
-
-/* Phones: two short link columns side by side keep the footer compact. */
-@media (max-width: 639px) {
-  .footer-inner { grid-template-columns: 1fr 1fr; column-gap: 20px; }
-  .footer-brand, .footer-inner > .footer-links:last-child { grid-column: 1 / -1; }
-}
-.footer-links a { min-width: 44px; }
 
 /* ---------- Final QA: WCAG AA contrast and target-size fixes ----------
    Same hues as the brand palette, a shade deeper only where small text or
@@ -1404,19 +1380,11 @@ html.modal-open { overflow: hidden; }
 .button-pink:hover { background: #c8215b; }
 .bulk-panel .eyebrow { color: #be1e55; }
 .product-info span { color: #6b6b6b; }
-.footer-bottom { color: rgba(255,255,255,.55); }
 /* Bigger hit areas without moving anything visually. */
 .desktop-nav a { padding-block: 12px; }
 .desktop-nav a::after { bottom: 4px; }
-@media (min-width: 900px) and (pointer: fine) {
-  .footer-links { gap: 5px; }
-  .footer-links a { padding-block: 4px; }
-}
 
-/* Footer contact and credit links: subtle hover, same colours and type as before. */
-.footer-contact svg { transition: transform .2s ease; }
-.footer-contact:hover, .footer-contact:focus-visible { color: white; }
-.footer-contact:hover svg { transform: translateY(-1px); }
+/* Footer credit link: subtle hover. */
 .footer-credit {
   color: rgba(255,255,255,.75);
   text-decoration: underline;
@@ -1425,10 +1393,6 @@ html.modal-open { overflow: hidden; }
   transition: color .2s ease, text-decoration-color .2s ease;
 }
 .footer-credit:hover, .footer-credit:focus-visible { color: white; text-decoration-color: var(--pink); }
-@media (pointer: coarse) {
-  .footer-credit { display: inline-flex; align-items: center; min-height: 44px; }
-}
-.footer-bottom { align-items: center; }
 
 /* =====================================================================
    Product Details page (#/product/<id>)
@@ -2057,35 +2021,11 @@ html.modal-open { overflow: hidden; }
 
 /* ---------- Footer: three compact, balanced columns ----------
    Visit or call (3 lines) · Services (2 × 3 grid) · Get started (4 lines). */
-.footer-inner { align-items: start; }
-.footer-links { gap: 6px; }
-.footer-links h3 { margin-bottom: 8px; }
-.footer-links p { max-width: 240px; }
-.footer-services-grid { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 28px; }
-.footer-services-grid a { margin: 0; }
 
 /* Phones: brand and address full width, Services and Get started side by side. */
-@media (max-width: 639px) {
-  .footer-inner { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 30px; }
-  .footer-inner > .footer-links:last-child { grid-column: auto; }
-  .footer-brand, .footer-visit { grid-column: 1 / -1; }
-  .footer-links p { max-width: none; }
-  .footer-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
-}
 /* Tablets: brand on its own row, the three columns below. */
-@media (min-width: 640px) and (max-width: 899px) {
-  .footer-inner { grid-template-columns: 1.25fr 1fr 1fr; }
-  .footer-brand { grid-column: 1 / -1; }
-}
 /* Desktop: brand plus three columns. */
-@media (min-width: 900px) {
-  .footer-inner { grid-template-columns: 1.5fr 1.15fr 1.1fr .9fr; column-gap: 48px; }
-}
 /* Touch screens keep 44px tap targets, so trim the vertical gaps between them. */
-@media (max-width: 899px), (pointer: coarse) {
-  .footer-links { gap: 0; }
-  .footer-services-grid { row-gap: 0; }
-}
 
 /* Phone only (< 640px): a little more room between the hero image and its buttons,
    and title-only "Quality in Every Solution" cards (centred, no list, no Explore pill).
@@ -2309,32 +2249,10 @@ html.modal-open { overflow: hidden; }
   .pd-ctas .button { min-height: 46px; }
 }
 
-/* ---------- Footer on phones (< 640px): even padding, lighter text, balanced link columns ---------- */
+/* ---------- Footer on phones (< 640px): even side padding ---------- */
 @media (max-width: 639px) {
   footer { padding: 44px 20px 40px; }
-  .footer-inner { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 24px; }
-  .footer-brand, .footer-visit { grid-column: 1 / -1; }
-  .footer-inner > .footer-links:last-child { grid-column: auto; }
 
-  .footer-brand p { max-width: 300px; margin: 12px 0 6px; color: #d4d4d4; font-size: 14px; line-height: 1.6; }
-  .footer-contact { min-height: 40px; gap: 12px; color: #e5e5e5; font-size: 14px; }
-  .footer-contact svg { flex-shrink: 0; }
-
-  .footer-links { gap: 12px; }
-  .footer-links h3 { margin: 0 0 2px; color: #c4a5d8; font-size: 11px; }
-  .footer-links p { color: #d4d4d4; font-size: 14px; line-height: 1.55; }
-  .footer-links a { min-height: 32px; padding-block: 0; color: #d4d4d4; font-size: 14px; line-height: 1.3; }
-  .footer-links a:hover, .footer-links a:focus-visible { color: white; }
-  .footer-visit { gap: 6px; }
-  .footer-visit h3 { margin-bottom: 4px; }
-  .footer-visit a { color: #e5e5e5; }
-
-  /* Services and Get started: one tidy list each, same row rhythm. */
-  .footer-services-grid { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-
-  .footer-bottom { margin-top: 32px; padding-top: 18px; align-items: center; gap: 4px 16px; color: #a3a3a3; font-size: 10.5px; }
-  .footer-bottom .back-to-top { color: #a3a3a3; }
-  .footer-bottom .back-to-top:hover { color: white; }
 }
 
 /* Phones and tablets: the space kept clear for the bottom bar belongs to the dark footer,
@@ -3395,105 +3313,58 @@ body {
   color: #ffffff;
 }
 
-/* ---------- Footer Social Links ---------- */
-
-.footer-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.footer-social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background: rgba(255, 255, 255, .04);
-  color: rgba(255, 255, 255, .88);
-  font-size: 13px;
-  font-weight: 500;
-  transition: border-color .18s ease, background .18s ease, color .18s ease;
-}
-
-.footer-social-link:hover {
-  border-color: rgba(233, 54, 114, .6);
-  background: rgba(233, 54, 114, .12);
-  color: #ffffff;
-}
-
 /* ======================================================================
-   Footer: single source of truth for layout and rhythm.
-   One container, one grid, one row height. Earlier footer rules above only
-   supply colours and type sizes; spacing and alignment are decided here.
+   Footer: centred, stacked layout (logo, tagline, link rows, contact,
+   social icons, copyright). Semantic <nav>/<address>/<ul> markup throughout.
    ====================================================================== */
-footer {
-  --footer-max: 1320px;
-  --footer-col-gap: 48px;
-  --footer-row: 28px;           /* every link row is this tall */
-  --footer-heading-gap: 16px;   /* heading to first row, in every column */
-  --footer-divider-space: 36px; /* equal space above and below the divider */
+.site-footer { --ft-max: 1200px; --ft-gap: 28px; text-align: center; }
+.ft-container { max-width: var(--ft-max); margin-inline: auto; display: flex; flex-direction: column; align-items: center; }
+
+/* Brand */
+.ft-brand { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: var(--ft-gap); }
+.ft-brand .wordmark img { height: 54px; }
+.ft-tagline { margin: 0; max-width: 46ch; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.7; }
+
+/* Link rows: the first one sits under a full-width divider. */
+.ft-nav { width: 100%; }
+.ft-nav:first-of-type { padding-top: var(--ft-gap); border-top: 1px solid rgba(255,255,255,.1); }
+.ft-nav ul, .ft-contact ul, .ft-socials { margin: 0; padding: 0; list-style: none; }
+.ft-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 36px; }
+.ft-nav a { display: inline-flex; align-items: center; min-height: 36px; color: rgba(255,255,255,.7); font-size: 13px; letter-spacing: .02em; transition: color .2s ease; }
+.ft-nav-primary a { color: rgba(255,255,255,.92); font-weight: 500; }
+.ft-nav a:hover, .ft-nav a:focus-visible, .ft-contact a:hover, .ft-contact a:focus-visible { color: #fff; }
+.ft-nav-primary a:hover { color: var(--pink); }
+.ft-nav a:focus-visible, .ft-contact a:focus-visible, .ft-socials a:focus-visible, .ft-bottom a:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+
+/* Address and contact */
+.ft-contact { margin-top: 18px; font-style: normal; width: 100%; }
+.ft-contact ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; }
+.ft-contact-item { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: rgba(255,255,255,.62); font-size: 12.5px; line-height: 1.4; transition: color .2s ease; }
+.ft-contact-item svg { flex: 0 0 16px; color: var(--pink); }
+
+/* Social icon tiles */
+.ft-socials { margin-top: var(--ft-gap); display: flex; justify-content: center; gap: 12px; }
+.ft-socials a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: rgba(255,255,255,.88); transition: border-color .18s ease, background .18s ease, color .18s ease; }
+.ft-socials a:hover { border-color: rgba(233,54,114,.6); background: rgba(233,54,114,.12); color: #fff; }
+
+/* Bottom row: copyright centred, Back to top at the right edge. */
+.ft-bottom { max-width: var(--ft-max); margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 16px; color: rgba(255,255,255,.55); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; }
+.ft-copy { grid-column: 2; font-size: inherit; text-align: center; }
+.ft-bottom .back-to-top { grid-column: 3; justify-self: end; min-height: 0; }
+
+@media (min-width: 900px) { .site-footer { padding-top: 64px; padding-bottom: 36px; } }
+@media (max-width: 719px) {
+  .ft-bottom { grid-template-columns: 1fr; justify-items: center; margin-top: 32px; padding-top: 20px; }
+  .ft-bottom-spacer { display: none; }
+  .ft-copy, .ft-bottom .back-to-top { grid-column: 1; justify-self: center; }
+  .ft-bottom .back-to-top { min-height: 40px; }
 }
-.footer-inner,
-.footer-bottom { width: 100%; max-width: var(--footer-max); margin-inline: auto; box-sizing: border-box; }
-
-/* Grid: brand + three columns; every column starts on the same line. */
-.footer-inner { display: grid; align-items: start; gap: 0 var(--footer-col-gap); }
-
-/* Brand column: one vertical rhythm for description, contacts and socials. */
-.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; }
-.footer-brand p { margin: 20px 0 14px; max-width: 280px; }
-.footer-contact { min-height: 36px; margin: 0; display: flex; align-items: center; gap: 12px; line-height: 1.2; }
-.footer-contact svg { flex: 0 0 18px; width: 18px; height: 18px; }
-.footer-socials { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 280px; }
-.footer-social-link { min-height: 40px; padding: 0 14px; box-sizing: border-box; justify-content: center; line-height: 1; }
-
-/* Link columns: heading, then evenly spaced rows. */
-.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; }
-.footer-links h3 { margin: 0 0 var(--footer-heading-gap); line-height: 1; min-height: 12px; }
-.footer-links a { display: flex; align-items: center; min-height: var(--footer-row); padding: 0; margin: 0; line-height: 1.3; }
-.footer-links p { margin: 0; max-width: 240px; line-height: 1.6; }
-.footer-links p + p { margin-top: 8px; }
-.footer-services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; width: 100%; }
-.footer-services-grid a { min-width: 0; }
-
-/* Bottom row: divider spans the container, equal space both sides, items centred. */
-.footer-bottom { margin-top: var(--footer-divider-space); padding-top: var(--footer-divider-space); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; line-height: 1.4; }
-.footer-bottom .footer-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .5ch; }
-.footer-bottom .footer-credit { min-height: 0; }
-.footer-bottom .back-to-top { display: inline-flex; align-items: center; gap: 6px; min-height: 0; }
-
-/* Desktop (>= 1100px): brand + Office + Services + Get started. */
-@media (min-width: 1100px) {
-  .footer-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.1fr) minmax(0, 1.55fr) minmax(0, .8fr); }
-  .footer-brand, .footer-inner > .footer-links { grid-column: auto; grid-row: auto; }
-}
-/* Tablet (640 to 1099px): a tidy 2 x 2 grid, Services wide enough for two columns. */
-@media (min-width: 640px) and (max-width: 1099px) {
-  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
-  .footer-brand, .footer-visit, .footer-services, .footer-inner > .footer-links:last-child { grid-column: auto; }
-  .footer-brand { grid-column: 1; grid-row: 1; }
-  .footer-visit { grid-column: 2; grid-row: 1; }
-  .footer-services { grid-column: 1; grid-row: 2; }
-  .footer-inner > .footer-links:last-child { grid-column: 2; grid-row: 2; }
-}
-/* Phones and touch screens: roomier rows for fingers, same rhythm everywhere. */
-@media (max-width: 899px), (pointer: coarse) { footer { --footer-row: 40px; } }
 @media (max-width: 639px) {
-  footer { --footer-col-gap: 20px; }
-  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-  .footer-brand, .footer-visit { grid-column: 1 / -1; }
-  .footer-services, .footer-inner > .footer-links:last-child { grid-column: auto; }
-  .footer-brand p { max-width: 320px; }
-  .footer-socials { max-width: none; }
-  .footer-services-grid { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
-  .footer-bottom { --footer-divider-space: 28px; flex-wrap: nowrap; gap: 12px; letter-spacing: .06em; font-size: 10px; }
-  .footer-bottom .footer-copy { min-width: 0; }
+  .site-footer { --ft-gap: 24px; }
+  .ft-tagline { color: #d4d4d4; font-size: 14px; max-width: 32ch; }
+  .ft-nav ul { gap: 0 24px; }
+  .ft-nav a { min-height: 40px; color: #d4d4d4; font-size: 14px; }
+  .ft-nav-primary a { color: #fff; }
+  .ft-contact ul { flex-direction: column; align-items: center; gap: 2px; }
+  .ft-contact-item { min-height: 36px; color: #e5e5e5; font-size: 14px; }
 }
-
-/* The logo artwork has ~15% empty space on its left; pull it back so the mark's edge
-   sits on the same line as the text and buttons below it. */
-.footer-brand .wordmark { --footer-logo-h: clamp(44px, 4.2vw, 54px); margin-left: calc(var(--footer-logo-h) * -.148); }
-.footer-brand .wordmark img { height: var(--footer-logo-h); }

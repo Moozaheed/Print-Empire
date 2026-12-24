@@ -19,7 +19,7 @@ import { AllProductsPage } from "./pages/AllProductsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductPage } from "./pages/ProductPage";
 import { trackEvent, trackPageView } from "./lib/analytics";
-import { allProductsHref, goHome, goToProducts, isProductRoute, parseLocation, productHref, useLocation } from "./lib/router";
+import { allProductsHref, CONTACT_HREF, goHome, navigate, goToProducts, isProductRoute, parseLocation, productHref, useLocation } from "./lib/router";
 import { applySeo } from "./lib/headManager";
 import { quoteClick, scrollToId, SiteActionsContext, type QuoteRequest, type SiteActions } from "./lib/siteActions";
 
@@ -244,43 +244,62 @@ function App() {
         )}
       </main>
 
-      <footer id="contact">
-        <div className="footer-inner">
-          <div className="footer-brand">
+      <footer id="contact" className="site-footer" aria-label="Print Empire site footer">
+        <div className="ft-container">
+          <div className="ft-brand">
             <Logo light />
-            <p>Design, print and branding made to build your empire.</p>
-            <a className="footer-contact" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay} (opens in a new tab)`}><Icon name="whatsapp" /> {CONTACT.whatsappDisplay}</a>
-            <a className="footer-contact" href={emailLink()}><Icon name="quote" /> {CONTACT.emailDisplay}</a>
-            <div className="footer-socials" aria-label="Social media">
-              <a className="footer-social-link" href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
-                <Icon name="instagram" size={18} />
-                <span>Instagram</span>
-              </a>
-              <a className="footer-social-link" href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
-                <Icon name="facebook" size={18} />
-                <span>Facebook</span>
-              </a>
-            </div>
+            <p className="ft-tagline">Design, print and branding made to build your empire.</p>
           </div>
-          <div className="footer-links footer-visit">
-            <h3>Office</h3>
-            <p>{CONTACT.address}</p>
-            {CONTACT.hours.map((line) => <p key={line.days}>{line.days}: {line.time}</p>)}
-          </div>
-          <nav className="footer-links footer-services" aria-label="Services">
-            <h3>Services</h3>
-            <div className="footer-services-grid">
-              {footerServices.map((item) => <a href={item.href} key={item.key} onClick={(event) => { event.preventDefault(); showProducts({ category: item.category }); }}>{item.label}</a>)}
-            </div>
+
+          <nav className="ft-nav" aria-labelledby="footer-services-title">
+            <h2 id="footer-services-title" className="sr-only">Printing services</h2>
+            <ul>
+              {footerServices.map((item) => (
+                <li key={item.key}>
+                  <a href={item.href} onClick={(event) => { event.preventDefault(); showProducts({ category: item.category }); }}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
           </nav>
-          <nav className="footer-links" aria-label="Get started">
-            <h3>Get started</h3>
-            <a href="#quote" onClick={quote()}>Request a quote</a>
-            <a href="#all-products" onClick={(event) => { event.preventDefault(); showProducts({}); }}>Browse products</a>
+
+          <nav className="ft-nav ft-nav-primary" aria-labelledby="footer-start-title">
+            <h2 id="footer-start-title" className="sr-only">Get started</h2>
+            <ul>
+              <li><a href="#quote" onClick={quote()}>Request a quote</a></li>
+              <li><a href="/products" onClick={(event) => { event.preventDefault(); showProducts({}); }}>Browse products</a></li>
+              <li><a href={CONTACT_HREF} onClick={(event) => { event.preventDefault(); navigate(CONTACT_HREF); }}>Contact us</a></li>
+            </ul>
           </nav>
+
+          <address className="ft-contact">
+            <h2 className="sr-only">Visit or contact Print Empire</h2>
+            <ul>
+              <li><span className="ft-contact-item"><Icon name="pin" size={16} /><span>{CONTACT.address}</span></span></li>
+              {CONTACT.hours.map((line) => (
+                <li key={line.days}><span className="ft-contact-item"><Icon name="clock" size={16} /><span>{line.days}: {line.time}</span></span></li>
+              ))}
+              <li><a className="ft-contact-item" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${CONTACT.whatsappDisplay} (opens in a new tab)`}><Icon name="whatsapp" size={16} /><span>{CONTACT.whatsappDisplay}</span></a></li>
+              <li><a className="ft-contact-item" href={emailLink()}><Icon name="quote" size={16} /><span>{CONTACT.emailDisplay}</span></a></li>
+            </ul>
+          </address>
+
+          <ul className="ft-socials" aria-label="Print Empire on social media">
+            <li>
+              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer me" aria-label="Instagram (opens in a new tab)">
+                <Icon name="instagram" size={18} /><span className="sr-only">Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer me" aria-label="Facebook (opens in a new tab)">
+                <Icon name="facebook" size={18} /><span className="sr-only">Facebook</span>
+              </a>
+            </li>
+          </ul>
         </div>
-        <div className="footer-bottom">
-          <span className="footer-copy">© {new Date().getFullYear()} Print Empire · <a className="footer-credit" href={COMPANY.url} target="_blank" rel="noopener noreferrer" aria-label={`${COMPANY.name} (opens in a new tab)`}>{COMPANY.name}</a></span>
+
+        <div className="ft-bottom">
+          <span className="ft-bottom-spacer" aria-hidden="true" />
+          <small className="ft-copy">© {new Date().getFullYear()} Print Empire. All rights reserved. · <a className="footer-credit" href={COMPANY.url} target="_blank" rel="noopener noreferrer" aria-label={`${COMPANY.name} (opens in a new tab)`}>{COMPANY.name}</a></small>
           <a href="#top" className="back-to-top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <Icon name="chevronRight" size={14} /></a>
         </div>
       </footer>
