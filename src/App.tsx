@@ -215,10 +215,9 @@ function App() {
           <Photo className="signage-bg" src={sitePhotos.exhibitionStand} alt="" sizes="100vw" fallbackPosition="50%" />
           <div className="signage-wash" />
           <div className="feature-content reveal">
-            <span className="eyebrow eyebrow-light">Built to get you noticed</span>
-            <h2>Make your mark.<br /><em>Then make it massive.</em></h2>
+            <h2>Built to get you <em>noticed</em></h2>
             <p>From a single fascia sign to a complete branded environment, we handle the details from concept to installation.</p>
-            <a href="#all-products" className="button button-white" onClick={(event) => { event.preventDefault(); showProducts({ category: "signage" }); }}>Explore signage <Icon name="arrow" /></a>
+            <a href={allProductsHref("signage-display")} className="button button-white" onClick={(event) => { event.preventDefault(); goToProducts("signage-display"); }}>Explore signage <Icon name="arrow" /></a>
           </div>
           <div className="feature-note"><span>Dimensional signs</span><span>Vehicle graphics</span><span>Wayfinding</span></div>
         </section>

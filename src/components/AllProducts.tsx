@@ -34,7 +34,7 @@ export function AllProducts({ filter, query, onFilter, onClearQuery }: {
     <section className="section all-products-section" id="all-products" aria-labelledby="all-products-title">
       <div className="section-inner">
         <div className="heading-row">
-          <SectionHeading kicker="All products" title={<span id="all-products-title">Every product, <em>in one place.</em></span>} />
+          <SectionHeading centered title={<span id="all-products-title">Every product <em>in one place</em></span>} />
         </div>
 
         {query && (

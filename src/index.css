@@ -3364,3 +3364,17 @@ body {
   .ft-contact ul { flex-direction: column; align-items: center; gap: 2px; }
   .ft-contact-item { min-height: 36px; color: #e5e5e5; font-size: 14px; }
 }
+
+/* Home "Every product in one place" heading: centred at every width. */
+.all-products-section .heading-row { flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.all-products-section .section-heading { max-width: none; margin-inline: auto; text-align: center; }
+
+/* Signage band headline: massive. */
+.signage-feature .feature-content { max-width: 1240px; }
+.signage-feature .feature-content h2 {
+  font-size: clamp(52px, 11.5vw, 176px);
+  line-height: .9;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.signage-feature .feature-content p { margin-top: 32px; }
