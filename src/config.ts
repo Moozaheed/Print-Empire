@@ -17,16 +17,14 @@ export const CONTACT = {
   /** Second address shown on the Contact page. */
   supportEmail: "support@printempire.ae",
   address: "Naif, Deira, Dubai, UAE",
-  /** Opens in Google Maps. Replace with your Google Maps share link for an exact pin. */
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Naif, Deira, Dubai, UAE"),
-  /** Shown on the Contact page and in the footer. */
+  /** Opens the exact office pin in Google Maps (25°16'24.5"N 55°18'54.2"E). */
+  mapUrl: "https://www.google.com/maps/place/25%C2%B016'24.5%22N+55%C2%B018'54.2%22E/",
+  /** Shown in the footer. */
   hours: [
-    { days: "Monday – Saturday", time: "9:00 AM – 12:00 PM" },
-    { days: "Sunday", time: "Closed" },
     { days: "Online Order", time: "24/7" },
   ],
-  instagramUrl: "https://www.instagram.com/",
-  facebookUrl: "https://www.facebook.com/",
+  instagramUrl: "https://www.instagram.com/printempire.ae/",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597677984347",
 };
 
 /**
@@ -68,3 +66,6 @@ export const HERO_AUTOPLAY_MS = 3200;
  * so keep this false on the live site unless only staff can see it.
  */
 export const GALLERY_UPLOAD_ENABLED = false;
+
+/** Shows the "Completed Our Previous Work" gallery on the home page and "Past Work" in the menu. Hidden at the client's request. */
+export const SHOW_PAST_WORK = false;

@@ -10,13 +10,6 @@ import { photo } from "../lib/images";
 // (add <key>-480.webp and <key>-960.webp to src/assets/img).
 const STUDIO_PHOTO = photo("indoor");
 
-const stats = [
-  { value: "12+", label: "Years Experience" },
-  { value: "15k+", label: "Happy Clients" },
-  { value: "24-Hour", label: "Production Capacity" },
-  { value: "100%", label: "Quality Guaranteed" },
-];
-
 export function ContactPage() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -44,14 +37,6 @@ export function ContactPage() {
               We run our own production line, so we control the colour, the materials and the deadline. Every job gets a proof,
               a press check and a final quality inspection before it leaves us, whether it's 50 cards or a full fleet of vehicle graphics.
             </p>
-            <dl className="ct-stats">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
             <div className="ct-photo">
               <Photo src={STUDIO_PHOTO} alt="A branded office reception from the Print Empire portfolio" sizes="(min-width: 900px) 46vw, 92vw" loading="lazy" />
             </div>
@@ -75,15 +60,6 @@ export function ContactPage() {
               <a className="ct-contact-line" href={phoneLink} onClick={() => trackEvent("phone_click", { button_location: "contact_page", conversion_type: "primary_lead" })}>{CONTACT.phoneDisplay}</a>
               <a className="ct-contact-line" href={emailLink()} onClick={() => trackEvent("email_click", { button_location: "contact_page", conversion_type: "primary_lead" })}>{CONTACT.emailDisplay}</a>
               <a className="ct-contact-line" href={`mailto:${CONTACT.supportEmail}`} onClick={() => trackEvent("email_click", { button_location: "contact_page_support", conversion_type: "primary_lead" })}>{CONTACT.supportEmail}</a>
-            </li>
-            <li className="ct-card">
-              <span className="ct-card-icon"><Icon name="clock" size={22} /></span>
-              <h3>Production Hours</h3>
-              <dl className="ct-hours">
-                {CONTACT.hours.map((line) => (
-                  <div key={line.days}><dt>{line.days}</dt><dd>{line.time}</dd></div>
-                ))}
-              </dl>
             </li>
             <li className="ct-card ct-map-card">
               <a href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" aria-label="Open our location in Google Maps (opens in a new tab)">

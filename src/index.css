@@ -1749,8 +1749,11 @@ html.modal-open { overflow: hidden; }
   .ct-form-card { position: sticky; top: 100px; }
   .ct-reach { margin-top: 120px; }
 }
+@media (min-width: 640px) and (max-width: 1099px) {
+  .ct-map-card { grid-column: 1 / -1; }
+}
 @media (min-width: 1100px) {
-  .ct-cards { grid-template-columns: repeat(4, 1fr); }
+  .ct-cards { grid-template-columns: repeat(3, 1fr); }
 }
 @media (pointer: coarse) {
   .ct-contact-line { min-height: 44px; }

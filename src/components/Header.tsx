@@ -5,6 +5,7 @@ import { ALL_PRODUCTS_HREF, allProductsHref, CONTACT_HREF, goToProduct, navigate
 import { useSiteActions } from "../lib/siteActions";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
+import { SHOW_PAST_WORK } from "../config";
 
 /**
  * Top navigation. Category items open the All Products catalogue filtered to that
@@ -167,6 +168,7 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
             All Products
           </a>
 
+          {SHOW_PAST_WORK && (
           <a
             href="/#past-work"
             onMouseEnter={() => setProductsMenuOpen(false)}
@@ -179,6 +181,7 @@ export function Header({ activeKey }: { activeKey?: string | null } = {}) {
           >
             Past Work
           </a>
+          )}
 
           <a
             href={CONTACT_HREF}

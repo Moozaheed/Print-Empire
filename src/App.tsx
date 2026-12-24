@@ -13,7 +13,7 @@ import { PopularPicks } from "./components/PopularPicks";
 import { QuoteDialog } from "./components/QuoteDialog";
 import { SearchDialog } from "./components/SearchDialog";
 import { ServiceHighlights } from "./components/ServiceHighlights";
-import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink } from "./config";
+import { COMPANY, CONTACT, emailLink, phoneLink, whatsappLink, SHOW_PAST_WORK } from "./config";
 import { categories, productById, products, sitePhotos } from "./data/catalog";
 import { AllProductsPage } from "./pages/AllProductsPage";
 import { ContactPage } from "./pages/ContactPage";
@@ -223,28 +223,9 @@ function App() {
           <div className="feature-note"><span>Dimensional signs</span><span>Vehicle graphics</span><span>Wayfinding</span></div>
         </section>
 
-        <PastWorkGallery />
+        {SHOW_PAST_WORK && <PastWorkGallery />}
 
         <FaqStack />
-
-        <section className="section support-section" aria-label="Artwork and bulk orders">
-          <div className="section-inner panel-grid">
-            <article className="action-panel upload-panel reveal">
-              <span className="panel-icon"><Icon name="upload" size={26} /></span>
-              <span className="eyebrow">Ready when you are</span>
-              <h2>Already have artwork?</h2>
-              <p>Send your files with a few project details and we'll check them before preparing your quote.</p>
-              <a href="#quote" className="button button-white" onClick={quote({ intent: "artwork" })}>Upload artwork <Icon name="arrow" /></a>
-            </article>
-            <article className="action-panel bulk-panel reveal">
-              <span className="panel-icon"><Icon name="package" size={26} /></span>
-              <span className="eyebrow">More volume, less friction</span>
-              <h2>Planning a bulk order?</h2>
-              <p>Talk to us about multi-item campaigns, repeat orders and coordinated rollouts.</p>
-              <a href="#quote" className="button button-dark" onClick={quote({ intent: "bulk" })}>Discuss bulk orders <Icon name="arrow" /></a>
-            </article>
-          </div>
-        </section>
 
         <section className="final-cta" id="quote" aria-labelledby="quote-heading">
           <div className="cta-glow" aria-hidden="true"><span /><span /></div>
@@ -285,7 +266,6 @@ function App() {
             <h3>Office</h3>
             <p>{CONTACT.address}</p>
             {CONTACT.hours.map((line) => <p key={line.days}>{line.days}: {line.time}</p>)}
-            <a href={phoneLink}>{CONTACT.phoneDisplay}</a>
           </div>
           <nav className="footer-links footer-services" aria-label="Services">
             <h3>Services</h3>
@@ -297,8 +277,6 @@ function App() {
             <h3>Get started</h3>
             <a href="#quote" onClick={quote()}>Request a quote</a>
             <a href="#all-products" onClick={(event) => { event.preventDefault(); showProducts({}); }}>Browse products</a>
-            <a href="#quote" onClick={quote({ intent: "artwork" })}>Upload artwork</a>
-            <a href="#quote" onClick={quote({ intent: "bulk" })}>Bulk orders</a>
           </nav>
         </div>
         <div className="footer-bottom">
