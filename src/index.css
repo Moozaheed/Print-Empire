@@ -3423,3 +3423,77 @@ body {
   background: rgba(233, 54, 114, .12);
   color: #ffffff;
 }
+
+/* ======================================================================
+   Footer: single source of truth for layout and rhythm.
+   One container, one grid, one row height. Earlier footer rules above only
+   supply colours and type sizes; spacing and alignment are decided here.
+   ====================================================================== */
+footer {
+  --footer-max: 1320px;
+  --footer-col-gap: 48px;
+  --footer-row: 28px;           /* every link row is this tall */
+  --footer-heading-gap: 16px;   /* heading to first row, in every column */
+  --footer-divider-space: 36px; /* equal space above and below the divider */
+}
+.footer-inner,
+.footer-bottom { width: 100%; max-width: var(--footer-max); margin-inline: auto; box-sizing: border-box; }
+
+/* Grid: brand + three columns; every column starts on the same line. */
+.footer-inner { display: grid; align-items: start; gap: 0 var(--footer-col-gap); }
+
+/* Brand column: one vertical rhythm for description, contacts and socials. */
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; }
+.footer-brand p { margin: 20px 0 14px; max-width: 280px; }
+.footer-contact { min-height: 36px; margin: 0; display: flex; align-items: center; gap: 12px; line-height: 1.2; }
+.footer-contact svg { flex: 0 0 18px; width: 18px; height: 18px; }
+.footer-socials { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 280px; }
+.footer-social-link { min-height: 40px; padding: 0 14px; box-sizing: border-box; justify-content: center; line-height: 1; }
+
+/* Link columns: heading, then evenly spaced rows. */
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; }
+.footer-links h3 { margin: 0 0 var(--footer-heading-gap); line-height: 1; min-height: 12px; }
+.footer-links a { display: flex; align-items: center; min-height: var(--footer-row); padding: 0; margin: 0; line-height: 1.3; }
+.footer-links p { margin: 0; max-width: 240px; line-height: 1.6; }
+.footer-links p + p { margin-top: 8px; }
+.footer-services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; width: 100%; }
+.footer-services-grid a { min-width: 0; }
+
+/* Bottom row: divider spans the container, equal space both sides, items centred. */
+.footer-bottom { margin-top: var(--footer-divider-space); padding-top: var(--footer-divider-space); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; line-height: 1.4; }
+.footer-bottom .footer-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .5ch; }
+.footer-bottom .footer-credit { min-height: 0; }
+.footer-bottom .back-to-top { display: inline-flex; align-items: center; gap: 6px; min-height: 0; }
+
+/* Desktop (>= 1100px): brand + Office + Services + Get started. */
+@media (min-width: 1100px) {
+  .footer-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.1fr) minmax(0, 1.55fr) minmax(0, .8fr); }
+  .footer-brand, .footer-inner > .footer-links { grid-column: auto; grid-row: auto; }
+}
+/* Tablet (640 to 1099px): a tidy 2 x 2 grid, Services wide enough for two columns. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
+  .footer-brand, .footer-visit, .footer-services, .footer-inner > .footer-links:last-child { grid-column: auto; }
+  .footer-brand { grid-column: 1; grid-row: 1; }
+  .footer-visit { grid-column: 2; grid-row: 1; }
+  .footer-services { grid-column: 1; grid-row: 2; }
+  .footer-inner > .footer-links:last-child { grid-column: 2; grid-row: 2; }
+}
+/* Phones and touch screens: roomier rows for fingers, same rhythm everywhere. */
+@media (max-width: 899px), (pointer: coarse) { footer { --footer-row: 40px; } }
+@media (max-width: 639px) {
+  footer { --footer-col-gap: 20px; }
+  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .footer-brand, .footer-visit { grid-column: 1 / -1; }
+  .footer-services, .footer-inner > .footer-links:last-child { grid-column: auto; }
+  .footer-brand p { max-width: 320px; }
+  .footer-socials { max-width: none; }
+  .footer-services-grid { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .footer-bottom { --footer-divider-space: 28px; flex-wrap: nowrap; gap: 12px; letter-spacing: .06em; font-size: 10px; }
+  .footer-bottom .footer-copy { min-width: 0; }
+}
+
+/* The logo artwork has ~15% empty space on its left; pull it back so the mark's edge
+   sits on the same line as the text and buttons below it. */
+.footer-brand .wordmark { --footer-logo-h: clamp(44px, 4.2vw, 54px); margin-left: calc(var(--footer-logo-h) * -.148); }
+.footer-brand .wordmark img { height: var(--footer-logo-h); }
