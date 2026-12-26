@@ -1,5 +1,5 @@
 import { photo } from "../lib/images";
-// Single source of truth for categories and every individual product (6 categories, 93 products).
+// Single source of truth for categories and every individual product (6 categories, 94 products).
 // Photos are Print Empire's own product images from D:\Personal\Print Empire\Items,
 // stored as optimised WebP in src/assets/img (see src/lib/images.ts).
 
@@ -133,6 +133,7 @@ export const products: Product[] = [
   p("wooden-engraving", "Wooden Engraving", "corporate-gifts-engraving", photo("wooden-engraving"), "96%"),
   p("pen-engraving", "Pen Engraving", "corporate-gifts-engraving", photo("pen-engraving"), "97%"),
   p("engraving-plates", "Engraving Plates", "corporate-gifts-engraving", photo("engraving-plates"), "98%"),
+  p("awards-and-trophies", "Awards and Trophies", "corporate-gifts-engraving", photo("awards-and-trophies"), "99%"),
 ];
 
 /** Products shown in the Popular picks strip, by id. */
