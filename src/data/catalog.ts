@@ -118,6 +118,7 @@ export const products: Product[] = [
   p("embroidery-towels", "Embroidery Towels", "branding-packaging", photo("embroidery-towels"), "80%"),
   p("custom-embroidery-patches", "Custom Embroidery Patches", "branding-packaging", photo("custom-embroidery-patches"), "81%"),
   p("custom-ribbons", "Custom Ribbons", "branding-packaging", photo("custom-ribbons"), "82%"),
+  p("awards-and-trophies", "Awards and Trophies", "corporate-gifts-engraving", photo("awards-and-trophies"), "99%"),
   p("puzzle-printing", "Puzzle Printing", "corporate-gifts-engraving", photo("puzzle-printing"), "83%"),
   p("notebook-printing", "Notebook Printing", "corporate-gifts-engraving", photo("notebook-printing"), "84%"),
   p("journals", "Journals", "corporate-gifts-engraving", photo("journals"), "85%"),
@@ -133,7 +134,6 @@ export const products: Product[] = [
   p("wooden-engraving", "Wooden Engraving", "corporate-gifts-engraving", photo("wooden-engraving"), "96%"),
   p("pen-engraving", "Pen Engraving", "corporate-gifts-engraving", photo("pen-engraving"), "97%"),
   p("engraving-plates", "Engraving Plates", "corporate-gifts-engraving", photo("engraving-plates"), "98%"),
-  p("awards-and-trophies", "Awards and Trophies", "corporate-gifts-engraving", photo("awards-and-trophies"), "99%"),
 ];
 
 /** Products shown in the Popular picks strip, by id. */
